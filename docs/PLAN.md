@@ -98,7 +98,7 @@ Client secret이 대화 기록에 남지 않도록 사용자가 브라우저에�
 | P3-1 | 깃허브 Settings → Developer settings → OAuth Apps → New: Homepage URL = 배포 주소, Authorization callback URL = `https://<프로젝트ID>.supabase.co/auth/v1/callback` | **[사용자]** |
 | P3-2 | Supabase → Authentication → Sign In / Providers → GitHub 켜기, Client ID와 Client secret 입력 | **[사용자]** |
 | P3-3 | Supabase → Authentication → URL Configuration: Site URL = 배포 주소, Redirect URLs = `<배포 주소>/auth/callback`, `http://localhost:3000/auth/callback` | **[사용자]** |
-| P3-4 | Supabase → Authentication → Email: 이메일 가입(Allow new users to sign up) 끄기, 이메일 로그인은 켜 둠(D-29) | **[사용자]** |
+| P3-4 | ~~이메일 가입(Allow new users to sign up) 끄기~~ → **12/11 보류, P6-4로 옮김**. 이 설정은 깃허브 새 사용자의 첫 로그인(가입)까지 막을 수 있어 하지 않음. 이메일 로그인은 켜 둠 | **[사용자]** |
 
 - **끝났다고 판단하는 기준**: 사용자가 설정 화면 캡처를 보관(Client secret이 보이지 않게). 실제 로그인 동작 확인은 P6에서 함
 - **커밋 단위**: 없음(코드 변경 없음). 보고서 「깃허브 로그인을 설정한 과정」(3.3절 7번)용 캡처를 `report/captures/`에 둠
@@ -147,11 +147,13 @@ Client secret이 대화 기록에 남지 않도록 사용자가 브라우저에�
 | P6-1 | Supabase 서버·브라우저 클라이언트, 미들웨어(세션 갱신) |
 | P6-2 | 로그인 부품(`login-email`, `login-password`, `login-submit`, `login-github`, `result`)을 `/`와 `/login`에, 로그인 상태면 `logout` |
 | P6-3 | `/auth/callback`(코드 교환, 앱 안 경로로만 이동), `/onboarding`(역할 선택 → `qz_choose_role`, D-15·D-28) |
+| P6-4 | **이메일 가입 막는 방법 다시 정하기(D-29 보류분, DESIGN 10장 9번)**. ① 사용자가 자기 깃허브 계정으로 배포 앱에 처음 로그인해 `/onboarding`까지 가는지 먼저 확인 ② 그 뒤 후보 가운데 하나를 사용자가 고름: (가) Allow new users to sign up을 끄고 깃허브 새 사용자 첫 로그인이 되는지 다시 확인, (나) 가입 설정은 켜 두고 Auth Hook(Before User Created)으로 이메일 공급자 가입만 거절, (다) 그 밖의 방법 ③ 고른 방법을 적용하고 TEST-PLAN A-15를 시크릿 창 콘솔에서 시험 **[사용자 결정]** |
 
 - **끝났다고 판단하는 기준**
   - 배포 앱에서 `login-github` → 깃허브 인증 화면 → 배포 주소로 복귀(기본 기능 ⑦)
   - 깃허브 새 사용자 → `/onboarding` → 역할 선택 뒤 첫 화면, 다시 로그인하면 `/onboarding`이 나오지 않음
   - 채점용 계정 5개로 이메일 로그인 성공 **[사용자가 입력]**
+  - P6-4에서 고른 방법으로 이메일 가입이 막히고(A-15), 깃허브 새 사용자 첫 로그인은 됨
   - TEST-PLAN의 B-7, R-04~R-06 항목 통과
 - **커밋 단위**: `feat: Supabase 클라이언트와 미들웨어 [P6-1]` / `feat: 로그인 화면 [P6-2]` / `feat: 깃허브 복귀와 역할 선택 [P6-3]`
 

@@ -497,7 +497,7 @@ T-4와 RPC `qz_approve_question`이 함께 씀. 어긴 규칙의 설명을 배�
 | A-12 | `private` 스키마 함수(`qz_question_violations` 등)나 트리거 함수를 RPC로 부르기 | `private` 스키마는 REST에 노출되지 않음, 실행 권한 없음 | R-54 |
 | A-13 | `/graphql/v1`로 테이블 우회 조회 | pg_graphql도 같은 grant·RLS 적용 | R-54 |
 | A-14 | `auth.users`에서 이메일 읽기 | `auth` 스키마는 REST에 노출되지 않음 | R-47 |
-| A-15 | 이메일 가입(`/auth/v1/signup`)으로 계정을 마구 만들어 출제자가 되기 | Supabase Auth 설정에서 이메일 가입을 끔(채점용 계정은 대시보드에서 만듦). 깃허브로 가입한 사용자는 정상 사용자임 | R-93 |
+| A-15 | 이메일 가입(`/auth/v1/signup`)으로 계정을 마구 만들어 출제자가 되기 | Supabase Auth 설정에서 이메일 가입을 막음(채점용 계정은 대시보드에서 만듦). 깃허브로 가입한 사용자는 정상. **막는 방법은 12/11 보류, P6에서 정함(10장 9번)** 사용자임 | R-93 |
 
 ### 9.2 다른 응시자 (로그인한 player)
 
@@ -617,7 +617,7 @@ T-4와 RPC `qz_approve_question`이 함께 씀. 어긴 규칙의 설명을 배�
 
 ## 10. PRD와 달라진 점
 
-1차 설계에서 PRD와 달랐던 점은 2차 개정 때 사용자가 정해 PRD 결정 사항(D-06 개정, D-12 개정, D-21~D-29)에 반영했음. 따라서 지금은 이 설계와 PRD 결정 사항이 서로 다른 곳이 없음. 아래는 무엇이 언제 바뀌었는지의 기록임.
+1차 설계에서 PRD와 달랐던 점은 2차 개정 때 사용자가 정해 PRD 결정 사항(D-06 개정, D-12 개정, D-21~D-29)에 반영했음. 따라서 지금은 아래 9번(D-29 보류) 말고는 이 설계와 PRD 결정 사항이 서로 다른 곳이 없음. 아래는 무엇이 언제 바뀌었는지의 기록임.
 
 | # | 내용 | 1차 설계 때 PRD | 설계 | 지금 PRD |
 |---|---|---|---|---|
@@ -629,6 +629,7 @@ T-4와 RPC `qz_approve_question`이 함께 씀. 어긴 규칙의 설명을 배�
 | 6 | 2.7.3항 구조에 테이블 2개와 열을 더함 | R-96·R-97 | `qz_contest_sources`, `qz_attempt_questions` 추가. `qz_questions`에 `setter_id`, `criterion`, `evidence`, `evidence_source`, `origin`, `created_at`, `approved_at`. `qz_attempts`에 `is_late`, `leave_count`. `qz_profiles`·`qz_contests`에 `created_at` | README.md에 적어야 함(S-11) |
 | 7 | 초안 삭제 허용 | D-06 "초안 삭제 없음" | `qz_questions`에 delete grant, RLS delete 정책, T-4 before delete. 대회 삭제·승인 취소는 여전히 없음 | D-06 개정, D-25 |
 | 8 | 정답 열을 두 겹으로 막음 | 없음 | `correct_choice` 열 select grant 없음 + RLS. 정답은 `qz_setter_questions`, `qz_my_answers`로만(1차 설계는 RLS 한 겹) | D-21 |
+| 9 | 이메일 가입을 막는 방법 **보류**(12/11, P3) | D-29 「이메일 가입 끔」 | Supabase의 Allow new users to sign up을 끄면 깃허브 새 사용자의 첫 로그인(가입)까지 막힐 수 있어 P3에서 끄지 않았음. **P6에서 사용자가 자기 깃허브로 먼저 로그인해 본 뒤** 막는 방법을 다시 정함(PLAN P6-4). 후보: 가입 설정 끄기 뒤 깃허브 첫 로그인 재확인, Auth Hook(Before User Created)으로 이메일 공급자 가입만 거절. 정할 때까지 A-15는 막히지 않은 상태임 | D-29 그대로(P6-4에서 정한 뒤 고침) |
 
 ---
 
@@ -656,7 +657,7 @@ T-4와 RPC `qz_approve_question`이 함께 씀. 어긴 규칙의 설명을 배�
 1. 사용자가 Supabase 대시보드에서 5개 계정을 이메일·비밀번호로 만듦(Auto Confirm 켬. 가입 확인 메일 없음) [S-01, S-03]
 2. 비밀번호는 사용자만 입력하고, 저장소·채팅·코드 어디에도 적지 않음 [S-02]
 3. `qz_profiles` 행은 이메일로 `auth.users`의 id를 찾아 넣는 SQL 마이그레이션으로 만듦(이메일·표시 이름·역할만 들어감) [S-04]
-4. 이메일 가입은 Auth 설정에서 끔(A-15). 대시보드의 사용자 추가는 가입 설정과 무관하게 됨
+4. 이메일 가입은 막음(A-15). 막는 방법은 12/11 보류, P6에서 깃허브 첫 로그인을 확인한 뒤 정함(10장 9번). 대시보드의 사용자 추가는 가입 설정과 무관하게 됨
 5. 깃허브 OAuth 앱의 복귀 주소와 Supabase의 Site URL·Redirect URLs에 Vercel 배포 주소를 넣음 [R-72]
 
 ---
@@ -687,7 +688,7 @@ T-4와 RPC `qz_approve_question`이 함께 씀. 어긴 규칙의 설명을 배�
 | 7 | 응시 문항 고정 시점 | 그대로(응시 시작 순간 복사) | PRD D-26 |
 | 8 | 이탈 전송 시점 | 그대로(나갈 때 전송) | PRD D-27 |
 | 9 | 역할 고르기 전 화면 | 그대로(대회 목록만, 나머지는 `/onboarding`) | PRD D-28 |
-| 10 | 이메일 가입 | 그대로(끔) | PRD D-29 |
+| 10 | 이메일 가입 | 그대로(끔). **12/11 P3에서 방법 보류**(깃허브 첫 로그인까지 막힐 수 있음) → P6에서 다시 정함 | PRD D-29, 10장 9번, PLAN P6-4 |
 
 ### 12.2 2차 개정에서 새로 생긴 애매한 점
 
