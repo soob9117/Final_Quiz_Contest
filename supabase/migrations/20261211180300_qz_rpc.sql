@@ -26,7 +26,11 @@ begin
   end if;
 
   -- 표시 이름: 깃허브 사용자 이름. 이메일과 그 일부는 쓰지 않음
-  select u.raw_user_meta_data into v_meta from auth.users u where u.id = v_uid;
+  -- auth.users.raw_user_meta_data는 사용자가 updateUser({ data })로 바꿀 수 있으므로 쓰지 않고,
+  -- 깃허브가 로그인할 때 채우는 auth.identities.identity_data를 읽음(리뷰 지적 1)
+  select i.identity_data into v_meta from auth.identities i
+  where i.user_id = v_uid and i.provider = 'github'
+  limit 1;
   v_name := coalesce(
     nullif(btrim(v_meta ->> 'user_name'), ''),
     nullif(btrim(v_meta ->> 'preferred_username'), ''),
@@ -53,6 +57,7 @@ declare
   v_uid        uuid := auth.uid();
   v_q          public.qz_questions;
   v_contest    public.qz_contests;
+  v_source     text;
   v_violations text[];
 begin
   if v_uid is null then
@@ -77,10 +82,12 @@ begin
     raise exception '막힘: 이미 승인한 문항';
   end if;
 
-  v_violations := private.qz_question_violations(
-    v_q,
-    (select s.source_text from public.qz_contest_sources s where s.contest_id = v_q.contest_id)
-  );
+  -- 자료 행을 잠그고 읽음: 자료 변경(T-3)과 동시에 승인해 근거 없는 승인 문항이 생기지 않게 함(리뷰 지적 4)
+  select s.source_text into v_source from public.qz_contest_sources s
+  where s.contest_id = v_q.contest_id
+  for update;
+
+  v_violations := private.qz_question_violations(v_q, v_source);
   if cardinality(v_violations) > 0 then
     raise exception '막힘: %', array_to_string(v_violations, ', ');
   end if;
@@ -304,6 +311,10 @@ begin
        or jsonb_typeof(v_item -> 'shown') is distinct from 'number'
        or (v_item ->> 'shown') not in ('1', '2', '3', '4') then
       raise exception '막힘: 답안 형식이 맞지 않음(선택지 자리는 1~4)';
+    end if;
+    -- uuid 모양이 아니면 형 변환 오류(22P02) 대신 「막힘」으로 끝냄(리뷰 지적 5)
+    if (v_item ->> 'question_id') !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
+      raise exception '막힘: 답안 형식이 맞지 않음(문항 id)';
     end if;
     v_qid := (v_item ->> 'question_id')::uuid;
     v_shown := (v_item ->> 'shown')::integer;
