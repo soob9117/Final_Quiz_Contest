@@ -30,6 +30,8 @@
 
 각 창의 콘솔에 먼저 붙여 넣음. `SB_URL`, `SB_KEY`는 공개 값(프로젝트 주소와 publishable 키)이며 P4 뒤에 채움.
 
+> **`qz_questions`에 쓰는 시험은 반드시 `headers:{Prefer:'return=minimal'}`를 넣음.** 아래 `sb()`의 기본값 `return=representation`은 `RETURNING *`라서, `correct_choice` select 권한이 없는 `qz_questions`에서는 RLS·트리거까지 가기 전에 `42501`(G)로 끝남. 그러면 기대가 W·B·Z인 시험(A-50, A-58, A-60, A-96~A-99 등)이 엉뚱한 까닭으로 「막힘」처럼 보임. `return=minimal`이면 성공은 201/204로 오므로, Z 판정은 이어서 출제자 창의 `rpc('qz_setter_questions', …)`로 값이 그대로인지 봄(P4 리뷰 지적 3)
+
 ```js
 // 기말 과제 공격 시험 준비 코드 (TEST-PLAN 1.2절)
 const SB_URL = '<https://프로젝트ID.supabase.co>';

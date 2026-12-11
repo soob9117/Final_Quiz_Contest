@@ -29,7 +29,7 @@
 | 하려는 일 | secret 키 없이 하는 방법 |
 |---|---|
 | 앱의 모든 DB 읽기·쓰기 | publishable 키 + 사용자 세션. 규칙 검사가 필요한 쓰기는 `security definer` RPC가 함수 안에서 `auth.uid()`와 역할을 검사함 |
-| 깃허브 사용자의 표시 이름 읽기(D-16) | `auth.users`의 `raw_user_meta_data`를 `security definer` 함수 `qz_choose_role` 안에서 읽음 |
+| 깃허브 사용자의 표시 이름 읽기(D-16) | `auth.identities`(provider = 'github')의 `identity_data`를 `security definer` 함수 `qz_choose_role` 안에서 읽음. `auth.users.raw_user_meta_data`는 사용자가 `updateUser({ data })`로 바꿀 수 있어 쓰지 않음(P4 리뷰 지적 1) |
 | 채점용 계정 5개 만들기(S-01) | 사용자가 Supabase 대시보드(Authentication → Users → Add user, Auto Confirm)에서 직접 만듦. 비밀번호는 사용자가 그 화면에만 입력함. `qz_profiles` 행은 이메일로 사용자를 찾아 넣는 SQL로 만듦(11.3절) |
 | AI 초안 저장 | 서버가 OpenRouter를 부른 뒤, 그 출제자의 세션으로 `qz_questions`에 insert함(RLS 적용) |
 
@@ -381,7 +381,7 @@ T-4와 RPC `qz_approve_question`이 함께 씀. 어긴 규칙의 설명을 배�
 
 | RPC | 인자 → 반환 | 하는 일 | 검사하는 규칙 |
 |---|---|---|---|
-| `qz_choose_role` | `p_role text` → void | 첫 로그인 뒤 역할을 고름. `display_name`은 `auth.users.raw_user_meta_data`의 깃허브 사용자 이름(`user_name`, 없으면 `preferred_username`)으로 정함. 둘 다 없으면 `사용자-` + uid 앞 6자. 이메일과 그 일부는 쓰지 않음 | 로그인 필수. `p_role in ('setter','player')`. 이미 프로필이 있으면 `막힘: 역할은 바꿀 수 없음` [R-04, R-05, R-06, D-15, D-16] |
+| `qz_choose_role` | `p_role text` → void | 첫 로그인 뒤 역할을 고름. `display_name`은 `auth.identities`(provider = 'github')의 `identity_data`에 있는 깃허브 사용자 이름(`user_name`, 없으면 `preferred_username`)으로 정함(사용자가 바꿀 수 있는 `raw_user_meta_data`는 쓰지 않음). 둘 다 없으면 `사용자-` + uid 앞 6자. 이메일과 그 일부는 쓰지 않음 | 로그인 필수. `p_role in ('setter','player')`. 이미 프로필이 있으면 `막힘: 역할은 바꿀 수 없음` [R-04, R-05, R-06, D-15, D-16] |
 | `qz_approve_question` | `p_question_id uuid` → void | 초안을 승인함 | 역할 setter. 문항의 대회 주인이 본인. 대회 시작 전(`now() < starts_at`). 아직 승인 전. `qz_question_violations()`가 비어야 함(아니면 `막힘: 판단 기준 필요` 등 이유를 이어 보임). 승인 개수 제한 없음 [R-10, R-11, R-18, R-58~R-62, R-75, D-05, D-07~D-10] |
 | `qz_setter_questions` | `p_contest_id uuid` → table(`id`, `body`, `choices`, `correct_choice`, `criterion`, `evidence`, `evidence_source`, `origin`, `approved`, `created_at`) | 출제자의 대회 화면용 문항 목록(초안 카드·승인 문항). 정답을 돌려주는 유일한 출제자용 길 | 역할 setter, 그 대회의 주인. 시각 제한 없음(출제자는 언제든 자기 대회 정답을 봄) [R-39, D-21] |
 | `qz_start_attempt` | `p_contest_id uuid` → `attempt_id uuid` | 새 응시를 만들고, 그 순간 승인된 문항을 무작위 순서로 뽑아 `qz_attempt_questions`에 문항 순서와 선택지 순서를 저장함. 이미 응시가 있으면 새로 만들지 않고 그 응시 id를 돌려줌(이어 풀기) | 역할 player(출제자는 어느 대회도 응시 불가이므로 자기 대회 응시도 막힘). `starts_at <= now() < ends_at`. 승인 문항 수 5~20. unique `(contest_id, player_id)` + `on conflict do nothing`으로 동시 요청에도 응시 1개 [R-07, R-15, R-16, R-19, R-20, R-22, R-28, R-32, D-05] |
@@ -612,6 +612,8 @@ T-4와 RPC `qz_approve_question`이 함께 씀. 어긴 규칙의 설명을 배�
 - 응시자가 다른 기기로 검색하는 것: 웹 앱이 알 수 없음. 제한 시간(5분)과 섞기로 기회를 줄이고, 이탈 횟수를 기록함 [1.2절]
 - 응시자가 이탈 기록 요청을 막는 것(개발자 도구로 네트워크 차단): 이탈 횟수는 브라우저가 알려야 셀 수 있으므로 완전히 막을 수 없음. 공고도 이탈은 "기록만" 요구함 [R-34]
 - 응시자가 자기 이탈 횟수를 늘리는 것: 자기에게만 불리하므로 막지 않음
+- 계정 여러 개로 답을 바꿔 가며 제출해 점수로 정답을 짐작하는 것: R-40이 제출 직후 점수를 보이라고 하므로 막을 수 없음. 깃허브 계정 하나에 프로필 하나, 대회마다 응시 1번으로 줄일 뿐임. 이메일 가입이 열려 있으면 더 쉬워지므로 P6-4에서 가입을 막음(P4 리뷰 지적 7)
+- 대회 시작 직전에 시작한 승인 트랜잭션이 시작 직후에 끝나는 경우: 시작 판단은 트랜잭션 시작 시각 `now()`로 하므로 밀리초 단위의 틈이 있음. 그 사이 응시를 시작한 사람과 문항 수가 다를 수 있으나, 응시 시작 순간의 승인 문항을 복사하므로(D-26) 한 응시 안에서는 문항이 바뀌지 않음(P4 리뷰 지적 4 가운데 시각 부분)
 
 ---
 
@@ -639,11 +641,11 @@ T-4와 RPC `qz_approve_question`이 함께 씀. 어긴 규칙의 설명을 배�
 
 - DB를 바꾸는 SQL은 모두 `supabase/migrations/<YYYYMMDDHHMMSS>_<이름>.sql` 파일로 저장소에 남김. 대시보드에서 손으로 바꾸지 않음
 - 적용은 Supabase MCP의 마이그레이션 적용 또는 Supabase CLI로 하고, 파일과 실제 DB가 같은지 확인함
-- 예정한 파일 순서(구현 계획에서 확정)
-  1. 테이블·제약·인덱스
-  2. grant 회수·부여, RLS 켜기, 정책
-  3. `private` 스키마 함수와 트리거
-  4. RPC와 실행 권한
+- 파일 순서(P4에서 확정. 정책이 `private.qz_my_role()`을 쓰므로 `private` 파일을 grant·RLS보다 먼저 적용함)
+  1. 테이블·제약·인덱스(`20261211180000_qz_tables.sql`)
+  2. `private` 스키마 함수와 트리거(`20261211180100_qz_private_triggers.sql`)
+  3. grant 회수·부여, RLS 켜기, 정책(`20261211180200_qz_grants_rls.sql`)
+  4. RPC와 실행 권한(`20261211180300_qz_rpc.sql`)
   5. 채점용 계정의 `qz_profiles` 행(11.3절)
 
 ### 11.2 마감 전 `db/schema.sql` 내보내기 [R-94]
