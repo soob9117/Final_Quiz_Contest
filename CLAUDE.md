@@ -17,3 +17,4 @@
 4. 비밀 키(Supabase secret 키, OpenRouter 키, DB 비밀번호)와 채점용 계정 비밀번호는 코드, 커밋, 채팅 어디에도 적지 않습니다. `.env.local`에만 둡니다.
 5. 규칙을 어기는 코드를 일부러 만들지 않습니다.
 6. 한 단계를 마치면 다음 단계로 넘어가지 말고 사용자에게 보고하고 기다립니다.
+7. `qz_questions`에 응시자용 select 정책이나 정답 열(`correct_choice`)의 select grant를 추가하지 않습니다. 정답은 권한을 검사하는 RPC로만 돌려줍니다(PRD D-21, DESIGN 4.3절).
