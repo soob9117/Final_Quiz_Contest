@@ -55,8 +55,8 @@
 | # | 대화 화면 | 세션 이름 | 시각 | 캡처 파일 |
 |---|---|---|---|---|
 | 1 | Playwright MCP로 배포 앱의 기능을 시험한 대화 | | | |
-| 2 | Supabase MCP로 테이블과 접근 설정(RLS 정책, 테이블 권한)을 확인한 대화 | (사용자가 적음) | 12/11 P4, 적용 직후(21:10 KST 무렵) | (캡처 뒤 적음) |
-| 3 | 클로드에게 시켜 Supabase MCP로 접근 설정을 바꾼 대화 | (사용자가 적음) | 12/11 P4, `apply_migration` 4회. DB 기록 버전 20261211120812·120851·120916·121020(UTC) = 21:08~21:10 KST | (캡처 뒤 적음) |
+| 2 | Supabase MCP로 테이블과 접근 설정(RLS 정책, 테이블 권한)을 확인한 대화 | 온라인 퀴즈 대회 웹 앱 초기 설정 | 12/11 P4, 적용 직후(21:10 KST 무렵). `execute_sql` 6회(테이블·RLS, 정책, 테이블 권한, 열 권한, 함수 실행 권한, 트리거) | 핵심 `p4_02c_mcp_query_raw.png`(MCP 조회 원본: 테이블 단위 권한 쿼리와 출력). 보조 `p4_02a_mcp_check_rls.png`(테이블·RLS·정책 표), `p4_02b_mcp_check_grants.png`(권한 표, `correct_choice` 열 SELECT 없음) |
+| 3 | 클로드에게 시켜 Supabase MCP로 접근 설정을 바꾼 대화 | 온라인 퀴즈 대회 웹 앱 초기 설정 | 12/11 P4, `apply_migration` 4회. DB 기록 버전 20261211120812·120851·120916·121020(UTC) = 21:08~21:10 KST | 핵심 `p4_01b_mcp_apply_grant_rls.png`(`qz_grants_rls` 입력의 RLS 켜기 SQL과 `"success": true`). 보조 `p4_01a_mcp_apply_tables.png`(`qz_tables` 적용) |
 
 ### 2.6 서브에이전트와 스킬 (공고 3.3절 3번)
 
