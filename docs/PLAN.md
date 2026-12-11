@@ -7,6 +7,25 @@
 
 ---
 
+## 다음 세션 인수인계 (12/11 23:20 KST 기준)
+
+- **끝난 단계**: P0~P5. 다음은 **P6 로그인과 역할**(P6-1부터)
+- **주소·식별자**: 배포 https://quiz-contest-soob9117.vercel.app (main → Production), Supabase 프로젝트 `final-quiz`(ref `ifcklugwuyulhxqrhjnk`, Supabase MCP 인증됨). `.env.local`에 URL·publishable 키가 있음(OpenRouter 키는 P7에서)
+- **DB 상태**: 마이그레이션 4개 적용(테이블 7·정책 12·트리거 7·RPC 10, 모두 RLS 켜짐). `qz_profiles`에 채점용 5행(출제자1·2 setter, 응시자1~3 player). 그 밖의 행은 없음
+- **쓸 수 있는 보조 파일**: 에이전트 종류 `security-reviewer`, `rules-reviewer`. 스킬 `testid-check`, `evidence`. 명령어 `/check-deploy`, `/attack-test`
+- **열린 일과 주의**
+  1. **P6-4 이메일 가입 막기 방법 미정**(P3-4 보류분, A-15). 함께 Anonymous sign-ins가 꺼져 있는지 확인(P4 리뷰어 언급)
+  2. 깃허브 `auth.identities.identity_data`에 `user_name` 키가 있는지 **확인하지 않음**. P6 첫 깃허브 로그인 뒤 MCP로 확인. 없으면 표시 이름이 `사용자-xxxxxx`가 됨
+  3. **P5-2는 PLAN과 다르게 함**: 마이그레이션 파일 없이 MCP `execute_sql`로 직접 넣음(작업 원칙 5와 다름). 파일로 남길지 정해야 함
+  4. 로컬 마이그레이션 파일 이름(`20261211180000…`)과 원격 기록 버전(`20261211120812…`)이 다름. 내용은 같음
+  5. `get_advisors`(security, 12/11 14:16 UTC) 결과: `rls_enabled_no_policy`(INFO, `qz_attempt_questions`·`qz_responses`) = 설계대로(RPC로만 접근). `anon/authenticated_security_definer_function_executable`(WARN, RPC 10개) = 설계대로(함수 안에서 로그인·역할·주인 검사, `qz_leaderboard`만 anon 공개). `auth_leaked_password_protection`(WARN) = 아직 결정하지 않음
+  6. P4 적용 때 마이그레이션 1~3 사이 약 1분 동안 기본 권한·RLS 꺼짐 상태였음(행 0개). 앞으로 테이블과 권한은 한 마이그레이션에 넣음
+  7. TEST-PLAN: `qz_questions` 쓰기 시험은 `Prefer: return=minimal`로(정답 열 SELECT 권한이 없어 42501로 거짓 「막힘」이 남)
+  8. 보고서 초안: 2.5절 1번(Playwright MCP 대화) 비어 있음. 2.6절 `rules-reviewer`·스킬 행 비어 있음
+  9. Next.js 16.5.1은 학습 자료와 다름. 코드 쓰기 전에 `node_modules/next/dist/docs/` 확인(AGENTS.md)
+
+---
+
 ## 0. 작업 원칙
 
 1. **순서**: 뼈대·바닥글 배포 → DB(migrations) → 기본 기능 8가지(공고 3.1.1항) → 규칙(공고 2장) → 허점 막기
@@ -52,7 +71,7 @@
 - **끝났다고 판단하는 기준**: 파일이 있고 사례 표에 가·나·다 칸이 모두 있음
 - **커밋 단위**: `docs: 보고서 초안 틀 [P0]`
 
-### P1. Next.js 뼈대와 바닥글, 첫 배포
+### P1. Next.js 뼈대와 바닥글, 첫 배포 — **완료(12/11)**
 
 깃허브 로그인 설정(P3)에 배포 주소가 필요하므로 가장 먼저 배포함.
 
@@ -71,7 +90,7 @@
   - 첫 화면에서 공고 2.6.11항 점검 코드 ① 줄에 `build-sha, submitter`, ② 줄 `없음`
 - **커밋 단위**: `chore: Next.js 뼈대 [P1-1]` / `feat: 바닥글 build-sha·submitter [P1-2]` / `chore: 환경 변수 예시 [P1-3]`
 
-### P2. 클로드 보조 파일 (공고 3.3절 3번, 3.2절 7번)
+### P2. 클로드 보조 파일 (공고 3.3절 3번, 3.2절 7번) — **완료(12/11)**
 
 이후 단계에서 실제로 쓰고 보고서에 사용 기록을 남기기 위해 일찍 만듦.
 
@@ -89,7 +108,7 @@
 - **끝났다고 판단하는 기준**: 파일 6개가 있고, `security-reviewer`를 P1 결과에 한 번 실행해 응답을 받음(대화 기록에 남음)
 - **커밋 단위**: `chore: 보안·규칙 리뷰어 서브에이전트 [P2]` / `chore: testid-check, evidence 스킬 [P2]` / `chore: check-deploy, attack-test 명령어 [P2]`
 
-### P3. 깃허브 로그인 설정 [사용자] (강의 8.5.2.1목)
+### P3. 깃허브 로그인 설정 [사용자] (강의 8.5.2.1목) — **완료(12/11, P3-4는 P6-4로 보류)**
 
 Client secret이 대화 기록에 남지 않도록 사용자가 브라우저에서 직접 함. 클로드는 화면에 넣을 **주소만** 안내함.
 
@@ -103,7 +122,7 @@ Client secret이 대화 기록에 남지 않도록 사용자가 브라우저에�
 - **끝났다고 판단하는 기준**: 사용자가 설정 화면 캡처를 보관(Client secret이 보이지 않게). 실제 로그인 동작 확인은 P6에서 함
 - **커밋 단위**: 없음(코드 변경 없음). 보고서 「깃허브 로그인을 설정한 과정」(3.3절 7번)용 캡처를 `report/captures/`에 둠
 
-### P4. DB 마이그레이션 (DESIGN 3~6장)
+### P4. DB 마이그레이션 (DESIGN 3~6장) — **완료(12/11)**
 
 | # | 파일 | 내용 |
 |---|---|---|
@@ -127,7 +146,7 @@ Client secret이 대화 기록에 남지 않도록 사용자가 브라우저에�
 
 ## 3. 12/12(토)
 
-### P5. 채점용 계정 5개 [사용자] (공고 4.2절 1번)
+### P5. 채점용 계정 5개 [사용자] (공고 4.2절 1번) — **완료(12/11, P5-2는 파일 없이 적용: 인수인계 3번)**
 
 | # | 할 일 | 하는 사람 |
 |---|---|---|
