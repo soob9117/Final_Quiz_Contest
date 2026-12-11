@@ -5,6 +5,8 @@
 node_modules
 .next
 *.zip
+Screenshots/
+desktop.ini
 
 # Next.js 기본 항목(create-next-app)
 /.pnp
