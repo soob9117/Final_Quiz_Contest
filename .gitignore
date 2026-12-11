@@ -1,5 +1,6 @@
 # 과제 지정 항목
 .env*
+.claude/settings.local.json
 !.env.local.example
 node_modules
 .next

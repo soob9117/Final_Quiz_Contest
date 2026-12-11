@@ -64,7 +64,7 @@
 
 | 종류 | 파일 | 맡긴 일 | 지적 내용 | 받아들였는지 | 그 근거(직접 실행한 결과) |
 |---|---|---|---|---|---|
-| 서브에이전트 | `.claude/agents/security-reviewer.md` | | | | |
+| 서브에이전트 | `.claude/agents/security-reviewer.md` | 12/11 P2: P1 결과(뼈대·바닥글·.gitignore·.env.local.example) 리뷰. 이 세션 도중 만든 파일이라 에이전트 종류로 등록되지 않아(`Agent type 'security-reviewer' not found`), 일반 에이전트에게 이 파일을 읽고 그대로 따르게 함 | 지적 1건(낮음, A-80): 「`.claude/settings.local.json`이 .gitignore에 없고 이미 커밋돼 있을 것(추측)」. 그 밖에 「앞으로 주의」 10건(열린 리디렉션 `//evil.com`, 서버에서 `getUser()` 사용, `select('*')` 금지 등) | 커밋돼 있다는 추측은 받아들이지 않음. 저장소 `.gitignore`에 한 줄을 더하는 것만 받아들임 | `git ls-files .claude/settings.local.json` → 출력 없음, `git check-ignore -v` → 전역 ignore 파일 1줄이 무시함(커밋 72ed6c9 시점, 이 세션 12/11) |
 | 서브에이전트 | `.claude/agents/rules-reviewer.md` | | | | |
 | 스킬 | `.claude/skills/testid-check/SKILL.md` | | | | |
 | 스킬 | `.claude/skills/evidence/SKILL.md` | | | | |
