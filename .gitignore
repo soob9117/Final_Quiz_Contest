@@ -1,5 +1,6 @@
 # 과제 지정 항목
 .env*
+!.env.local.example
 node_modules
 .next
 *.zip
