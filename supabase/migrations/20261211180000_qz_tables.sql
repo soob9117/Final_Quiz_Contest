@@ -45,8 +45,10 @@ create table public.qz_questions (
   created_at      timestamptz not null default now(),
   approved_at     timestamptz,
   -- 선택지: 1차원, 1번부터 4개, null 없음, 각 1~300자
+  -- cardinality를 맨 앞에 둠: 빈 배열이면 다른 식이 모두 null이 되어 check가 통과해 버리기 때문(리뷰 지적 2)
   constraint qz_questions_choices check (
-    array_ndims(choices) = 1
+    cardinality(choices) = 4
+    and array_ndims(choices) = 1
     and array_lower(choices, 1) = 1
     and array_length(choices, 1) = 4
     and array_position(choices, null) is null
