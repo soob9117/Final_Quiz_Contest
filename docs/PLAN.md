@@ -16,9 +16,9 @@
 - **열린 일과 주의**
   1. **P6-4 이메일 가입 막기 방법 미정**(P3-4 보류분, A-15). 함께 Anonymous sign-ins가 꺼져 있는지 확인(P4 리뷰어 언급)
   2. 깃허브 `auth.identities.identity_data`에 `user_name` 키가 있는지 **확인하지 않음**. P6 첫 깃허브 로그인 뒤 MCP로 확인. 없으면 표시 이름이 `사용자-xxxxxx`가 됨
-  3. **P5-2는 PLAN과 다르게 함**: 마이그레이션 파일 없이 MCP `execute_sql`로 직접 넣음(작업 원칙 5와 다름). 파일로 남길지 정해야 함
+  3. **P5-2는 PLAN과 다르게 함**: 마이그레이션 파일 없이 MCP `execute_sql`로 직접 넣음(작업 원칙 5와 다름). 12/11 사용자 결정: 파일로 남기지 않고 다시 적용하지 않음
   4. 로컬 마이그레이션 파일 이름(`20261211180000…`)과 원격 기록 버전(`20261211120812…`)이 다름. 내용은 같음
-  5. `get_advisors`(security, 12/11 14:16 UTC) 결과: `rls_enabled_no_policy`(INFO, `qz_attempt_questions`·`qz_responses`) = 설계대로(RPC로만 접근). `anon/authenticated_security_definer_function_executable`(WARN, RPC 10개) = 설계대로(함수 안에서 로그인·역할·주인 검사, `qz_leaderboard`만 anon 공개). `auth_leaked_password_protection`(WARN) = 아직 결정하지 않음
+  5. `get_advisors`(security, 12/11 14:16 UTC) 결과: `rls_enabled_no_policy`(INFO, `qz_attempt_questions`·`qz_responses`) = 설계대로(RPC로만 접근). `anon/authenticated_security_definer_function_executable`(WARN, RPC 10개) = 설계대로(함수 안에서 로그인·역할·주인 검사, `qz_leaderboard`만 anon 공개). `auth_leaked_password_protection`(WARN) = 켜지 않기로 함(12/11 사용자 결정)
   6. P4 적용 때 마이그레이션 1~3 사이 약 1분 동안 기본 권한·RLS 꺼짐 상태였음(행 0개). 앞으로 테이블과 권한은 한 마이그레이션에 넣음
   7. TEST-PLAN: `qz_questions` 쓰기 시험은 `Prefer: return=minimal`로(정답 열 SELECT 권한이 없어 42501로 거짓 「막힘」이 남)
   8. 보고서 초안: 2.5절 1번(Playwright MCP 대화) 비어 있음. 2.6절 `rules-reviewer`·스킬 행 비어 있음
