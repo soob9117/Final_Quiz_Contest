@@ -1,4 +1,18 @@
+# 과제 지정 항목
 .env*
 node_modules
 .next
 *.zip
+
+# Next.js 기본 항목(create-next-app)
+/.pnp
+.pnp.*
+/coverage
+/out/
+/build
+.DS_Store
+*.pem
+npm-debug.log*
+.vercel
+*.tsbuildinfo
+next-env.d.ts
