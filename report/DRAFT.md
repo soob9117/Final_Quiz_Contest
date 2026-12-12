@@ -142,12 +142,13 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 | 틀린 곳(파일과 줄) | `next.config.ts` 5행 `cacheComponents: true`(커밋 a1a6d3f). 링크 이동은 `src/components/ContestList.tsx` 26행 `<Link data-testid="contest-link">`(커밋 9816f6e) |
 | 관련 시험 번호 | TID-5(대회 화면 시크릿). 같은 일이 모든 화면 사이 이동에서 생길 수 있음 |
 | **가.** 세션 이름 | 기말 과제 퀴즈 앱 상태 검토 |
-| **가.** 시각 | 2026-12-12 17시대(P7-5·6 배포 확인 중) |
-| **가.** 대화 화면 캡처 파일 | (학생이 넣을 때 적음) |
+| **가.** 시각 | 틀린 보고: 2026-12-12 16:27(KST, P7-0 보고). 발견: 같은 날 17:15 무렵(P7-5·6 배포 확인 중) |
+| **가.** 클로드의 보고 문장 | P7-0 보고(12/12 16:27 KST): 「로컬에서 원본 HTML을 curl로 확인했습니다. `/`: 숨은 상자 0개, 「로그인」 제목 1개. `/login`: 숨은 상자 0개, 「로그인」 제목 1개.」 이 확인은 처음 연 화면의 curl 원본 HTML만 본 것이고, 링크로 이동한 뒤의 화면(브라우저 문서)은 확인하지 않았음. P7-1(16:43 KST)에도 curl 도구 출력 `첫 화면: 숨은상자=0`, `/contests/new 숨은상자=0`만 확인했고, P7-1 최종 보고문에는 숨은 상자 문장이 없음 |
+| **가.** 대화 화면 캡처 파일 | (학생이 P7-0 보고 화면을 캡처하면 적음) |
 | **가.** 틀린 판의 커밋 번호 | a1a6d3f(`cacheComponents: true`를 켠 뼈대), 9816f6e(첫 화면에서 대회 화면으로 가는 `<Link>`), 확인한 배포 b6cab0a |
-| **가.** 규칙을 알린 곳 | 해당 없음으로 봄: 2장 규칙을 어긴 것이 아니라, 클로드가 만든 설계(DESIGN 7장 화면별 표지)와 실제 동작이 다른 것 |
-| **나.** 확인한 방법 | 클로드가 내장 브라우저로 배포 앱(시크릿과 같은 로그아웃 상태)을 열어 첫 화면 → `[시험] K1 문항용` 링크 클릭 → 대회 화면에서 콘솔 코드 실행 |
-| **나.** 명령과 출력 원문 또는 캡처 파일 | 공고 2.6.11항 코드 출력: `/contests/f38d2f3c-4336-4ba2-b7c8-7f1ab6677f57` / `① 이 화면에 있는 공고 표지 7개: login-email, login-password, login-submit, login-github, contest-link, build-sha, submitter` / `② 공고에 없는 이름(오타 의심) 0개: 없음`. 보이는지 검사 출력: `login-email visible=false hiddenAncestor=-` … `contest-link visible=false hiddenAncestor=-`, `build-sha visible=true`, `h1=[시험] K1 문항용(true) / 공정한 퀴즈 대회(false)`. 학생 캡처: (넣을 때 적음, 예: `TID-5_1212_b6cab0a.png`) |
+| **가.** 규칙을 알린 곳 | 해당 문장 없음(12/12 확인): 커밋 7b37337의 공고(261204.pdf) 2.6절·3.2절에 「표지는 하나만」이나 「숨은 요소」에 관한 문장은 없음. 가까운 문장(알린 곳으로 쓰지 않고 참고만): 2.6.10항 「그 본문이 보이는 초안의 question-approve를 누름」·「그 카드 안에 다른 초안의 본문을 두지 않음」, 2.6.6항 「attempt-question: 응시 화면의 각 문항(보이는 순서대로)」, 3.2절 5번(표지를 따르지 않아 채점 프로그램이 멈추면 실패). 이 사례는 2장 규칙 위반이 아니라 클로드의 보고(숨은 상자 0개)와 설계(DESIGN 7장 화면별 표지)가 실제 동작과 다른 것 |
+| **나.** 확인한 방법 | 학생이 시크릿 창 콘솔로 직접 확인(캡처 2개). 먼저 클로드가 내장 브라우저로 배포 앱(시크릿과 같은 로그아웃 상태)을 열어 첫 화면 → `[시험] K1 문항용` 링크 클릭 → 대회 화면에서 콘솔 코드 실행 |
+| **나.** 명령과 출력 원문 또는 캡처 파일 | 공고 2.6.11항 코드 출력: `/contests/f38d2f3c-4336-4ba2-b7c8-7f1ab6677f57` / `① 이 화면에 있는 공고 표지 7개: login-email, login-password, login-submit, login-github, contest-link, build-sha, submitter` / `② 공고에 없는 이름(오타 의심) 0개: 없음`. 보이는지 검사 출력: `login-email visible=false hiddenAncestor=-` … `contest-link visible=false hiddenAncestor=-`, `build-sha visible=true`, `h1=[시험] K1 문항용(true) / 공정한 퀴즈 대회(false)`. 학생 캡처: `report/captures/TID-5_1212_b6cab0a.png`(시크릿 창, 로그아웃, 첫 화면 → `[시험] K1 문항용` 링크 → 새로 고침 없이 점검 코드: `① 이 화면에 있는 공고 표지 7개: login-email, login-password, login-submit, login-github, contest-link, build-sha, submitter`, 바닥글 `b6cab0a`). 비교: `report/captures/TID-5_1212_b6cab0a_after_F5.png`(같은 화면에서 F5 뒤: `① 이 화면에 있는 공고 표지 2개: build-sha, submitter`) |
 | **나.** 고치기 전 상태임을 보이는 것 | 배포 `build-sha` b6cab0a(같은 화면 바닥글). 확인할 때의 `git log -1 --oneline`: `b6cab0a feat: 대회 화면 순위표(외부인도 봄) [P7-5·6]`(작업 트리 깨끗함) |
 | **다.** 고친 커밋 번호 | (아직 고치지 않음) |
 | **다.** 고친 뒤 다시 확인한 결과 | (아직 고치지 않음) |

@@ -497,7 +497,7 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 | TID-2 | 필수 | `/login` 시크릿 | `login-email, login-password, login-submit, login-github, build-sha, submitter` | 없음 | | | | |
 | TID-3 | 필수 | `/` 출제자1 | `logout, contest-new, contest-link, build-sha, submitter` | 없음 | | | | |
 | TID-4 | 필수 | `/contests/new` 출제자1 | `contest-title, contest-starts, contest-ends, contest-save` (+ 바닥글) | 없음 | | | | |
-| TID-5 | 필수 | 대회 화면 시크릿 | `leaderboard-row, rank, name, score, elapsed` (+ 바닥글) | 없음 | 실패 | 12/12 | b6cab0a | 첫 화면 → `contest-link`로 들어오면 ①에 첫 화면의 `login-email, login-password, login-submit, login-github, contest-link`가 함께 나옴(숨은 채 남음, Cache Components의 Activity). 순위표는 제출이 없어 「아직 … 없습니다」라 `leaderboard-row` 미확인. DRAFT 사례 2 |
+| TID-5 | 필수 | 대회 화면 시크릿 | `leaderboard-row, rank, name, score, elapsed` (+ 바닥글) | 없음 | 실패 | 12/12 | b6cab0a | 첫 화면 → `contest-link`로 들어오면 ①에 첫 화면의 `login-email, login-password, login-submit, login-github, contest-link`가 함께 나옴(숨은 채 남음, Cache Components의 Activity). 순위표는 제출이 없어 「아직 … 없습니다」라 `leaderboard-row` 미확인. 학생 캡처 `TID-5_1212_b6cab0a.png`(F5 뒤 비교 `TID-5_1212_b6cab0a_after_F5.png`). DRAFT 사례 2 |
 | TID-6 | 필수 | 대회 화면 출제자1(시작 전, 초안 있음) | `source-text, source-save, ai-draft, question-body, question-choice-1~4, question-correct, question-criterion, question-evidence, question-evidence-source, question-save, question-approve` | 없음 | | | | |
 | TID-7 | 필수 | 대회 화면 출제자1(진행 중, 응시 있음) | `leave-count, leaderboard-row` | 없음 | | | | |
 | TID-8 | 필수 | 대회 화면 응시자3(진행 중, 미응시) | `start-attempt` | 없음 | | | | |
