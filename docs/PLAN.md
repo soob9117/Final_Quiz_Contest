@@ -189,6 +189,7 @@ Client secret이 대화 기록에 남지 않도록 사용자가 브라우저에�
 | P7-7 | ⑦ 깃허브 로그인 | P6에서 완료, 재확인 | `login-github` |
 | P7-8 | ⑧ AI 초안 | `ai-draft` 서버 액션(OpenRouter, 5개, 20초 제한), 실패하면 `result` 「실패: …」와 손으로 넣는 칸 안내. **[사용자]** Vercel·`.env.local`에 `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` 입력 | `ai-draft`, `result` |
 
+- **덧붙인 할 일(12/12 학생 발견)**: `/login` 화면에 「로그인」 제목이 두 번 나옴(페이지의 `h1`과 `LoginForm`의 `h2`). 하나로 정리
 - **끝났다고 판단하는 기준**: 기능마다 배포 앱에서 TEST-PLAN B-1~B-8 해당 항목 통과(캡처에 `build-sha`가 보임). 화면마다 표지 점검 코드(TEST-PLAN 5장) 통과. `rules-reviewer`, `security-reviewer` 리뷰 1회
 - **커밋 단위**: 기능 하나에 커밋 하나 이상(`feat: 대회 개최 [P7-1]` … `feat: AI 초안 [P7-8]`). 리뷰 지적을 고치면 `fix: … [P7-x]`
 
