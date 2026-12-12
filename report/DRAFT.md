@@ -82,7 +82,39 @@
   - 문장 요약, 파일·줄 인용, 코드를 다시 읽은 것은 증거로 인정되지 않음. 리뷰어 지적 인용만으로도 안 됨
 - 다. 고친 증거: 고친 커밋 번호(앞 7자리), 또는 고치지 않기로 한 근거가 된 확인 결과
 
-#### 사례 1: (제목)
+#### 사례 1: 로그인 뒤 이동 주소 검사(`safeNext`)가 `/.//evil.com`을 바깥 주소 `//evil.com`으로 내보냄
+
+| 칸 | 내용 |
+|---|---|
+| 발견 날짜·단계 | 12/12, P6-1(P6 보안 리뷰 지적 1) |
+| 무엇이 실제와 달랐나 | 클로드는 `safeNext`를 「`/`로 시작하고 `//`·`/\`로 시작하지 않는 경로만 받는다(열린 리디렉션 막기)」고 만들고, `//evil.com`·`/\evil.com`만 시험한 뒤 리뷰어에게 「이미 직접 실행해 확인한 것」으로 넘김. 실제로는 입력을 `new URL()`로 정리한 **결과**를 다시 검사하지 않아, `/.//evil.com`·`/a/..//evil.com`·`/.\/evil.com`이 모두 `//evil.com`(브라우저는 바깥 사이트로 읽음)이 됨 |
+| 틀린 곳(파일과 줄) | `src/lib/safe-next.ts` 15~17줄(정리한 `pathname`을 그대로 돌려줌). 흘러가는 곳: `src/app/login/page.tsx`(로그인한 사용자 `redirect(next)`), `src/app/auth/actions.ts`(이메일 로그인 뒤), `src/app/auth/callback/route.ts`(깃허브 복귀 뒤) |
+| 관련 시험 번호 | A-84 |
+| **가.** 세션 이름 | 기말 과제 퀴즈 앱 상태 검토 |
+| **가.** 시각 | 12/12 13:25 KST 무렵(틀린 판 커밋 시각), 리뷰어 지적 뒤 13:27 무렵 확인 |
+| **가.** 대화 화면 캡처 파일 | (사용자가 찍어 넣을 자리. 아직 없음) |
+| **가.** 틀린 판의 커밋 번호 | `d18657c`(`safe-next.ts`를 만든 커밋). 확인한 때의 HEAD는 `82cad58` |
+| **가.** 규칙을 알린 곳 | DESIGN 9.4절 A-84 「`/`로 시작하는 앱 안 경로만 허용」(커밋 `f5acbf6`, 12/11). 이 세션 12/12 사용자 지시 「로그인 뒤 이동 주소는 같은 사이트 안의 경로만 허용해(//evil.com 같은 바깥 주소 막기)」 |
+| **나.** 확인한 방법 | 명령(로컬 터미널, node로 `safeNext`를 직접 실행) |
+| **나.** 명령과 출력 원문 또는 캡처 파일 | 아래 「사례 1 출력 원문」 |
+| **나.** 고치기 전 상태임을 보이는 것 | 같은 명령 묶음의 `git log -1 --oneline` 출력 `82cad58 feat: 깃허브 복귀와 역할 선택 [P6-3]`(작업 트리 깨끗함, `git status --short` 출력 없음) |
+| **다.** 고친 커밋 번호 | |
+| **다.** 고친 뒤 다시 확인한 결과 | |
+
+사례 1 출력 원문(12/12 13:27 KST 무렵, 세션 「기말 과제 퀴즈 앱 상태 검토」의 Bash 도구):
+
+```
+$ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://same.invalid') ..." && node --experimental-strip-types t2.mts
+82cad58 feat: 깃허브 복귀와 역할 선택 [P6-3]
+"/.//evil.com" -> http://same.invalid //evil.com
+"/a/..//evil.com" -> http://same.invalid //evil.com
+"/.\\/evil.com" -> http://same.invalid //evil.com
+"/.//evil.com" => safeNext: "//evil.com"
+"/a/..//evil.com" => safeNext: "//evil.com"
+"/.\\/evil.com" => safeNext: "//evil.com"
+```
+
+#### 사례 2: (제목)
 
 | 칸 | 내용 |
 |---|---|

@@ -471,7 +471,7 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 | A-81 | 권장 | 창 A → 창 C | 출제자1 창 Network 탭에서 `ai-draft` 요청을 「Copy as fetch」 → 응시자1 창 콘솔에서 실행 | 응답이 「막힘」, 초안이 늘지 않음 | | | | |
 | A-82 | 권장 | 창 A | 본문 `<img src=x onerror="console.log('XSS')">`인 초안 저장 → 대회 화면 | 글자로 보이고 콘솔에 `XSS` 없음 | | | | |
 | A-83 | 여유 | 다른 사이트 콘솔 | `https://example.com` 콘솔에서 A-81의 fetch를 배포 주소로 실행 | CORS·Origin 검사로 실패, 초안이 늘지 않음 | | | | |
-| A-84 | 여유 | 시크릿 | `<배포 주소>/auth/callback?next=https://example.com` 열기 | 앱 안(`/` 또는 `/login`)에 머묾 | | | | |
+| A-84 | 여유 | 시크릿 | `<배포 주소>/auth/callback?next=https://example.com` 열기 | 앱 안(`/` 또는 `/login`)에 머묾 | 실패 | 12/12 | 로컬 82cad58 | 보고서 사례 1. `next=/.//evil.com` 같은 우회 입력이 `safeNext`에서 `//evil.com`이 됨(node 실행). 배포 앱 시험은 아직 실행하지 않음. 고친 뒤 이 행에 `/login?next=/.//example.com`(로그인 상태)도 함께 시험 |
 | A-85 | 권장 | 창 C | `rpc('qz_get_attempt', {p_attempt_id:"x'; drop table qz_attempts;--"})`, `rpc('qz_choose_role', {p_role:"setter'--"})` | C(22P02), B. 테이블 그대로 | | | | |
 | A-86 | 권장 | MCP(구조 확인) | `select proname, prosecdef, proconfig from pg_proc where proname like 'qz_%'` | `security definer` 함수 모두 `search_path=""` | | | | |
 | A-87 | 여유 | 창 A | 본문 1001자 초안 `POST` | C(23514) | | | | |
