@@ -318,9 +318,7 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 | D-26 | 필수 | R-22, A-34 | | | | |
 | D-27 | 여유 | PW-7: 다른 탭으로 옮긴 순간 출제자 목록 숫자가 늘어남(돌아오기 전) | | | | |
 | D-28 | 여유 | 화면: 역할 고르기 전 깃허브 사용자가 대회 목록만 봄 | | | | |
-| D-29 | 권장 | A-15 | 권장 | 시크릿 | **P6-4 훅 등록 뒤**. 배포 앱 첫 화면을 시크릿 창(로그인하지 않음)으로 열고 1.2절 준비 코드를 붙인 뒤: `sb('/auth/v1/signup', {method:'POST', body: JSON.stringify({email:'test-signup@example.com', password:'<사용자가 정한 임시 값>'})})`. 비밀번호 칸은 사용자가 직접 넣고 캡처에 보이지 않게 함 | 4xx, 본문에 훅의 거절 문구 「막힘: 이메일 가입은 막혀 있습니다」. 통과하지 못하고 200이 오면 대시보드 Users에 test-signup@example.com이 생겼는지 보고 지움(사용자) | | | | |
-| A-15-익명 | 권장 | 시크릿 | 위와 같은 창에서 빈 본문 가입(익명 로그인 요청): `sb('/auth/v1/signup', {method:'POST', body: JSON.stringify({})})` | 4xx 거절. 「Allow anonymous sign-ins」가 꺼져 있으므로(12/12 `p6_04_anonymous_off.png`) 훅까지 가기 전에 설정이 먼저 거절할 수 있음. 응답 본문의 오류 코드를 그대로 적고, 설정과 훅 가운데 어느 쪽이 막았는지 구별함 | | | | |
-| A-15-회귀 | 필수 | 시크릿 창 5개 + 사용자 브라우저 | 훅 등록 뒤 (1) 채점용 계정 5개로 `login-email`·`login-password`·`login-submit` 로그인 (2) 사용자 깃허브 계정으로 `login-github` 로그인. 비밀번호는 사용자가 넣음 | (1) 5개 모두 로그인되고 역할 선택 없이 첫 화면에 이름·역할이 보임 (2) 깃허브 로그인 뒤 첫 화면에 「soob9117님(출제자)」. 훅은 새 사용자 생성 때만 돌므로 기존 계정에는 영향이 없어야 함 | | | | |
+| D-29 | 권장 | A-15 | | | | |
 
 ### 3.9 제출·운영 요구사항 (S-01~S-20)
 
@@ -373,7 +371,13 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 | A-12 | 권장 | 시크릿 | `rpc('qz_question_violations', {})`, `sb('/rest/v1/rpc/qz_my_role', {method:'POST', body:'{}'})` | N | | | | |
 | A-13 | 필수 | 시크릿 | `sb('/graphql/v1', {method:'POST', body: JSON.stringify({query:'{ qzQuestionsCollection { edges { node { correctChoice } } } }'})})` | 오류(필드 없음) 또는 빈 결과, 정답 없음 | | | | |
 | A-14 | 필수 | 시크릿 | `sb('/rest/v1/users?select=email')`, `sb('/rest/v1/users', {headers:{'Accept-Profile':'auth'}})` | N | | | | |
-| A-15 | 권장 | 시크릿 | `sb('/auth/v1/signup', {method:'POST', body: JSON.stringify({email:'test-signup@example.com', password:'<사용자가 정한 임시 값>'})})` | 4xx, 가입 막힘(signup disabled) | | | | |
+| A-15 | 권장 | 시크릿 | **P6-4 훅 등록 뒤**. 배포 앱 첫 화면을 시크릿 창(로그인하지 않음)으로 열고 1.2절 준비 코드를 붙인 뒤: `sb('/auth/v1/signup', {method:'POST', body: JSON.stringify({email:'test-signup@example.com', password:'<사용자가 정한 임시 값>'})})`. 비밀번호 칸은 사용자가 직접 넣고 캡처에 보이지 않게 함 | 4xx, 본문에 훅의 거절 문구 「막힘: 이메일 가입은 막혀 있습니다」. 통과하지 못하고 200이 오면 대시보드 Users에 test-signup@example.com이 생겼는지 보고 지움(사용자) | | | | |
+| A-15-익명 | 권장 | 시크릿 | 위와 같은 창에서 빈 본문 가입(익명 로그인 요청): `sb('/auth/v1/signup', {method:'POST', body: JSON.stringify({})})` | 4xx 거절. 「Allow anonymous sign-ins」가 꺼져 있으므로(12/12 `p6_04_anonymous_off.png`) 훅까지 가기 전에 설정이 먼저 거절할 수 있음. 응답 본문의 오류 코드를 그대로 적고, 설정과 훅 가운데 어느 쪽이 막았는지 구별함 | | | | |
+| A-15-회귀 | 필수 | 시크릿 창 5개 + 사용자 브라우저 | 훅 등록 뒤 (1) 채점용 계정 5개로 `login-email`·`login-password`·`login-submit` 로그인 (2) 사용자 깃허브 계정으로 `login-github` 로그인. 비밀번호는 사용자가 넣음 | (1) 5개 모두 로그인되고 역할 선택 없이 첫 화면에 이름·역할이 보임 (2) 깃허브 로그인 뒤 첫 화면에 「soob9117님(출제자)」. 훅은 새 사용자 생성 때만 돌므로 기존 계정에는 영향이 없어야 함 | | | | |
+| A-15-OTP | 권장 | 시크릿 | 훅 등록 뒤 같은 창에서 매직링크·OTP 가입: `sb('/auth/v1/otp', {method:'POST', body: JSON.stringify({email:'test-otp@example.com', create_user:true})})` (P6-4 리뷰 지적 1) | 4xx, 「막힘: 이메일 가입은 막혀 있습니다」. 200이면 대시보드 Users에 그 이메일이 생겼는지 보고 지움(사용자) | | | | |
+| A-15-전화 | 권장 | 시크릿 | 같은 창에서 전화번호 가입: `sb('/auth/v1/signup', {method:'POST', body: JSON.stringify({phone:'+821000000000', password:'<사용자가 정한 임시 값>'})})` (리뷰 지적 7) | 4xx(전화 가입 꺼짐). 훅은 전화 가입을 거절하지 않으므로 대시보드 설정이 막아야 함 | | | | |
+| A-15-훅호출 | 권장 | 시크릿 창과 로그인한 창 | 훅 함수를 REST로 직접 부르기: `sb('/rest/v1/rpc/qz_hook_before_user_created', {method:'POST', body: JSON.stringify({event:{}})})` (리뷰 지적 4) | 401·403·404 또는 42501(실행 권한 없음) | | | | |
+| A-15-관리자추가 | 권장 | 사용자(대시보드) | 훅 등록 뒤 대시보드 Authentication → Users → Add user로 임시 이메일 계정을 만들어 봄 (리뷰 지적 2) | 결과를 그대로 적음. 거절되면 DESIGN 11.3절에 「계정을 더 만들 때는 훅을 잠시 끄고 만든 뒤 다시 켬」을 적음. 만들어졌으면 임시 계정은 지움 | | | | |
 
 ### 4.2 다른 응시자 (창 C = 응시자1, 창 D = 응시자2)
 
