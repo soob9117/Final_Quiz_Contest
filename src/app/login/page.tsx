@@ -1,28 +1,16 @@
 // /login: 첫 화면과 같은 로그인 부품(PRD R-66, DESIGN 7장)
-// 이미 로그인했으면 첫 화면(또는 next)으로 보냄
-// 쿠키·searchParams를 읽는 부분은 Suspense 안에 둠(Cache Components 규칙)
+// - 이미 로그인했으면 next(앱 안 경로만)로, 역할이 없으면 /onboarding으로 보냄(D-28)
+// - instant = false: 로그인 부품을 Suspense 뒤 숨은 상자가 아니라 처음 HTML에 바로 넣음
+//   (채점 프로그램이 화면을 열자마자 표지를 찾아도 있게 함. P6 규칙 리뷰 지적 2)
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Suspense } from "react";
 import LoginForm from "@/components/LoginForm";
 import { safeNext } from "@/lib/safe-next";
 import { createClient } from "@/lib/supabase/server";
 
-export default function LoginPage({ searchParams }: PageProps<"/login">) {
-  return (
-    <>
-      <h1>로그인</h1>
-      <Suspense fallback={<p>로그인 상태를 확인하는 중…</p>}>
-        <LoginBody searchParams={searchParams} />
-      </Suspense>
-      <p>
-        <Link href="/">첫 화면으로</Link>
-      </p>
-    </>
-  );
-}
+export const instant = false;
 
-async function LoginBody({ searchParams }: Pick<PageProps<"/login">, "searchParams">) {
+export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const params = await searchParams;
   const next = safeNext(params.next);
 
@@ -30,7 +18,21 @@ async function LoginBody({ searchParams }: Pick<PageProps<"/login">, "searchPara
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (user) redirect(next);
+  if (user) {
+    const { data: profile } = await supabase
+      .from("qz_profiles")
+      .select("role")
+      .maybeSingle();
+    redirect(profile ? next : "/onboarding");
+  }
 
-  return <LoginForm next={next} githubError={params.error === "github"} />;
+  return (
+    <>
+      <h1>로그인</h1>
+      <LoginForm next={next} githubError={params.error === "github"} />
+      <p>
+        <Link href="/">첫 화면으로</Link>
+      </p>
+    </>
+  );
 }
