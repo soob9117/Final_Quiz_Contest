@@ -25,5 +25,8 @@ export async function GET(request: NextRequest) {
     .select("role")
     .maybeSingle();
 
-  return NextResponse.redirect(new URL(profile ? next : "/onboarding", origin));
+  const response = NextResponse.redirect(new URL(profile ? next : "/onboarding", origin));
+  // 새 세션 쿠키를 싣는 응답이므로 CDN이 저장하지 않게 함(P6 보안 리뷰 지적 5)
+  response.headers.set("Cache-Control", "private, no-store");
+  return response;
 }
