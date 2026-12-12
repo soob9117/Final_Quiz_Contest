@@ -130,7 +130,29 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 | **나.** 확인한 방법 | 학생이 찍은 앱 대화 화면 캡처 `report/captures/c1_ga2_claude_admits.png`와 비교 |
 | **다.** | 고칠 코드 없음. 앞으로 화면 문구를 물으면 캡처를 보고 답함 |
 
-#### 사례 2: (제목)
+#### 사례 2: 링크로 화면을 옮겨도 앞 화면의 채점용 표지가 숨은 채 문서에 남음(Cache Components의 Activity)
+
+> 보고서에 넣을지는 학생이 정함. 다 칸은 고친 뒤 채움.
+
+| 칸 | 내용 |
+|---|---|
+| 발견 날짜·단계 | 12/12, P7-5·6(배포 b6cab0a에서 표지 점검 코드를 돌리던 중) |
+| 무엇이 실제와 달랐나 | DESIGN 7장은 화면마다 둘 표지를 정했고, 대회 화면(시크릿)에는 `leaderboard-row` 등과 바닥글만 있어야 함(TEST-PLAN TID-5). 실제로는 첫 화면에서 `contest-link`를 눌러 대회 화면으로 가면, 첫 화면의 `login-email`, `login-password`, `login-submit`, `login-github`, `contest-link`가 `display:none`으로 문서에 남고 `h1`도 2개가 됨. 표지 점검 코드 ①에 이 표지가 나옴. 채점 프로그램이 숨은 요소까지 찾으면 `result`, `leaderboard-row` 같은 표지가 2개 잡혀 엉뚱한 값을 읽거나 멈출 수 있음(공고 3.2절 5번) |
+| 원인(문서 확인) | `next.config.ts`의 `cacheComponents: true`. Next 문서 `node_modules/next/dist/docs/app/guides/preserving-ui-state.md` 17행: 이동한 화면을 지우지 않고 `<Activity>`로 숨김(`display: none`), 최대 3개 보존. 같은 문서 417행 이후: Playwright 등에서 숨은 요소가 찾혀 strict mode violation이 날 수 있음 |
+| 틀린 곳(파일과 줄) | `next.config.ts` 5행 `cacheComponents: true`(커밋 a1a6d3f). 링크 이동은 `src/components/ContestList.tsx` 26행 `<Link data-testid="contest-link">`(커밋 9816f6e) |
+| 관련 시험 번호 | TID-5(대회 화면 시크릿). 같은 일이 모든 화면 사이 이동에서 생길 수 있음 |
+| **가.** 세션 이름 | 기말 과제 퀴즈 앱 상태 검토 |
+| **가.** 시각 | 2026-12-12 17시대(P7-5·6 배포 확인 중) |
+| **가.** 대화 화면 캡처 파일 | (학생이 넣을 때 적음) |
+| **가.** 틀린 판의 커밋 번호 | a1a6d3f(`cacheComponents: true`를 켠 뼈대), 9816f6e(첫 화면에서 대회 화면으로 가는 `<Link>`), 확인한 배포 b6cab0a |
+| **가.** 규칙을 알린 곳 | 해당 없음으로 봄: 2장 규칙을 어긴 것이 아니라, 클로드가 만든 설계(DESIGN 7장 화면별 표지)와 실제 동작이 다른 것 |
+| **나.** 확인한 방법 | 클로드가 내장 브라우저로 배포 앱(시크릿과 같은 로그아웃 상태)을 열어 첫 화면 → `[시험] K1 문항용` 링크 클릭 → 대회 화면에서 콘솔 코드 실행 |
+| **나.** 명령과 출력 원문 또는 캡처 파일 | 공고 2.6.11항 코드 출력: `/contests/f38d2f3c-4336-4ba2-b7c8-7f1ab6677f57` / `① 이 화면에 있는 공고 표지 7개: login-email, login-password, login-submit, login-github, contest-link, build-sha, submitter` / `② 공고에 없는 이름(오타 의심) 0개: 없음`. 보이는지 검사 출력: `login-email visible=false hiddenAncestor=-` … `contest-link visible=false hiddenAncestor=-`, `build-sha visible=true`, `h1=[시험] K1 문항용(true) / 공정한 퀴즈 대회(false)`. 학생 캡처: (넣을 때 적음, 예: `TID-5_1212_b6cab0a.png`) |
+| **나.** 고치기 전 상태임을 보이는 것 | 배포 `build-sha` b6cab0a(같은 화면 바닥글). 확인할 때의 `git log -1 --oneline`: `b6cab0a feat: 대회 화면 순위표(외부인도 봄) [P7-5·6]`(작업 트리 깨끗함) |
+| **다.** 고친 커밋 번호 | (아직 고치지 않음) |
+| **다.** 고친 뒤 다시 확인한 결과 | (아직 고치지 않음) |
+
+#### 사례 3: (제목)
 
 | 칸 | 내용 |
 |---|---|
