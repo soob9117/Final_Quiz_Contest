@@ -4,7 +4,7 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { logout } from "@/app/auth/actions";
-import { createClient } from "@/lib/supabase/server";
+import { getViewer } from "@/lib/viewer";
 import RoleForm from "./RoleForm";
 
 export default function OnboardingPage() {
@@ -19,17 +19,9 @@ export default function OnboardingPage() {
 }
 
 async function OnboardingBody() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login?next=/onboarding");
-
-  const { data: profile } = await supabase
-    .from("qz_profiles")
-    .select("role")
-    .maybeSingle();
-  if (profile) redirect("/");
+  const viewer = await getViewer();
+  if (!viewer) redirect("/login?next=/onboarding");
+  if (viewer.profile) redirect("/");
 
   return (
     <>

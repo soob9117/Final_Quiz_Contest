@@ -11,17 +11,20 @@ const initialState: LoginState = { message: "" };
 export default function LoginForm({
   next = "/",
   githubError = false,
+  showTitle = true,
 }: {
   next?: string;
   githubError?: boolean;
+  // /login처럼 화면에 이미 「로그인」 제목이 있으면 false
+  showTitle?: boolean;
 }) {
   const [state, formAction, pending] = useActionState(loginWithPassword, initialState);
   const message =
     state.message || (githubError ? "실패: 깃허브 로그인을 시작하지 못했습니다." : "");
 
   return (
-    <section aria-labelledby="login-title" className="login-box">
-      <h2 id="login-title">로그인</h2>
+    <section aria-label="로그인" className="login-box">
+      {showTitle && <h2>로그인</h2>}
 
       <form action={formAction}>
         <input type="hidden" name="next" value={next} />

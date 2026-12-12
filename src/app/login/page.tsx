@@ -6,7 +6,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import LoginForm from "@/components/LoginForm";
 import { safeNext } from "@/lib/safe-next";
-import { createClient } from "@/lib/supabase/server";
+import { getViewer } from "@/lib/viewer";
 
 export const instant = false;
 
@@ -14,22 +14,14 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const params = await searchParams;
   const next = safeNext(params.next);
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (user) {
-    const { data: profile } = await supabase
-      .from("qz_profiles")
-      .select("role")
-      .maybeSingle();
-    redirect(profile ? next : "/onboarding");
-  }
+  const viewer = await getViewer();
+  if (viewer) redirect(viewer.profile ? next : "/onboarding");
 
   return (
     <>
       <h1>로그인</h1>
-      <LoginForm next={next} githubError={params.error === "github"} />
+      {/* 제목은 위 h1 하나만 둠(12/12 학생 발견: 「로그인」 제목이 두 번 나옴) */}
+      <LoginForm next={next} githubError={params.error === "github"} showTitle={false} />
       <p>
         <Link href="/">첫 화면으로</Link>
       </p>

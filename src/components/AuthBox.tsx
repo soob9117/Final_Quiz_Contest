@@ -4,24 +4,15 @@
 import Link from "next/link";
 import { logout } from "@/app/auth/actions";
 import LoginForm from "@/components/LoginForm";
-import { createClient } from "@/lib/supabase/server";
+import { getViewer } from "@/lib/viewer";
 
 const ROLE_NAME: Record<string, string> = { setter: "출제자", player: "응시자" };
 
 export default async function AuthBox() {
-  const supabase = await createClient();
-  // 서버에서는 쿠키 내용을 그대로 믿는 getSession() 대신, Auth 서버에 확인하는 getUser()를 씀
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  if (!user) return <LoginForm />;
-
-  // RLS로 자기 행만 읽힘
-  const { data: profile } = await supabase
-    .from("qz_profiles")
-    .select("display_name, role")
-    .maybeSingle();
+  // getUser()로 확인한 사용자와 자기 프로필(src/lib/viewer.ts)
+  const viewer = await getViewer();
+  if (!viewer) return <LoginForm />;
+  const { profile } = viewer;
 
   return (
     <section aria-label="로그인 상태" className="login-box">
