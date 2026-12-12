@@ -182,12 +182,12 @@ Client secret이 대화 기록에 남지 않도록 사용자가 브라우저에�
 |---|---|---|---|
 | P7-1 | ① 대회 개최 | `/contests/new`, 서버 액션(시각 +09:00 해석, DESIGN 2.3절), 첫 화면 대회 목록(전체, 쪽 나누기 없음) | `contest-new`, `contest-title`, `contest-starts`, `contest-ends`, `contest-save`, `contest-link` |
 | P7-2 | ② 문항 넣고 승인 | 대회 화면(출제자): 자료·문항 한 양식, `source-save`·`question-save`, 초안 카드(본문 글자 + 승인 + 삭제), `qz_setter_questions`, `qz_approve_question` | `source-text`, `source-save`, `question-*`, `question-approve` |
+| P7-8 | ⑧ AI 초안 | `ai-draft` 서버 액션(OpenRouter, 5개, 20초 제한), 실패하면 `result` 「실패: …」와 손으로 넣는 칸 안내. **[사용자]** Vercel·`.env.local`에 `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` 입력 | `ai-draft`, `result` |
 | P7-3 | ③ 응시·제출 → 「제출」 | `start-attempt` → `/attempts/[id]`(문항 전체 한 화면, 선택지는 문항 안) → `submit-answers` | `start-attempt`, `attempt-question`, `answer-choice`, `submit-answers`, `result` |
 | P7-4 | ④ 내 답안과 점수 | 대회 화면(응시자)의 내 답안(본문은 행 밖, 정답은 공개 뒤) | `my-answers`, `my-score`, `my-answer-row`, `my-choice`, `correct-choice` |
 | P7-5 | ⑤ 순위표 | 대회 화면의 순위표(`qz_leaderboard`) | `leaderboard-row`, `rank`, `name`, `score`, `elapsed` |
 | P7-6 | ⑥ 외부인이 순위표 확인 | 로그아웃 상태로 첫 화면 → 대회 링크 → 순위표 | (⑤와 같음) |
 | P7-7 | ⑦ 깃허브 로그인 | P6에서 완료, 재확인 | `login-github` |
-| P7-8 | ⑧ AI 초안 | `ai-draft` 서버 액션(OpenRouter, 5개, 20초 제한), 실패하면 `result` 「실패: …」와 손으로 넣는 칸 안내. **[사용자]** Vercel·`.env.local`에 `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` 입력 | `ai-draft`, `result` |
 
 - **P7-2에 더함(공고 2.6.10항, 12/04 더함)**: 채점 프로그램은 `source-text`에 자료를 먼저 넣고, `source-save`가 있으면 누른 뒤 같은 양식에 문항을 채워 `question-save`를 누름
   - `source-text`(textarea)·`source-save`·문항 칸·`question-save`를 한 `<form>`에 둠. `source-save`와 `question-save`는 같은 양식의 다른 단추(`formAction`)
@@ -200,6 +200,7 @@ Client secret이 대화 기록에 남지 않도록 사용자가 브라우저에�
   - 서버: `qz_get_attempt`는 미제출이면 300초가 지나도 문항을 돌려주고, `qz_submit_attempt`는 300초를 넘긴 제출을 지각으로 접수함(이미 있는 RPC, 마이그레이션 `20261211180300_qz_rpc.sql`). 서버 액션도 시간이 지났다고 막지 않음. 대회 종료 시각이 지나도 제출 전 응시 화면은 열림(2.2절 5번 「종료 시각이 지나도」 불릿)
   - `result`: 지각이면 「지각」으로 시작(예: 「지각: 제한 시간이 지나 0점으로 기록했습니다」), 제시간이면 「제출」로 시작
   - [직접 확인] TEST-PLAN R-26·T-2와 같음: 응시자2로 시작 → 다른 탭에서 5분 15초쯤 기다림 → 응시 화면을 새로 열기 → `attempt-question`·`answer-choice`가 보이는지 → 답을 고르고 `submit-answers` → `result`가 「지각」으로 시작하는지. 그 뒤 순위표에 응시자2가 없고, 내 답안 점수가 0인지
+- **순서 바꿈(12/12 학생 결정)**: 만드는 순서는 P7-0 → P7-1 → P7-5·6 → P7-2 → **P7-8** → P7-3 → P7-4. 학생이 OpenRouter 키를 `.env.local`과 Vercel(Production·Preview)에 넣었으므로 P7-8을 P7-2 바로 뒤로 당김. `OPENROUTER_MODEL`은 학생이 직접 넣음
 - **덧붙인 할 일(12/12 학생 발견)**: `/login` 화면에 「로그인」 제목이 두 번 나옴(페이지의 `h1`과 `LoginForm`의 `h2`). 하나로 정리
 - **끝났다고 판단하는 기준**: 기능마다 배포 앱에서 TEST-PLAN B-1~B-8 해당 항목 통과(캡처에 `build-sha`가 보임). 화면마다 표지 점검 코드(TEST-PLAN 5장) 통과. `rules-reviewer`, `security-reviewer` 리뷰 1회
 - **커밋 단위**: 기능 하나에 커밋 하나 이상(`feat: 대회 개최 [P7-1]` … `feat: AI 초안 [P7-8]`). 리뷰 지적을 고치면 `fix: … [P7-x]`
