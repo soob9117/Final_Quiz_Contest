@@ -189,6 +189,17 @@ Client secret이 대화 기록에 남지 않도록 사용자가 브라우저에�
 | P7-7 | ⑦ 깃허브 로그인 | P6에서 완료, 재확인 | `login-github` |
 | P7-8 | ⑧ AI 초안 | `ai-draft` 서버 액션(OpenRouter, 5개, 20초 제한), 실패하면 `result` 「실패: …」와 손으로 넣는 칸 안내. **[사용자]** Vercel·`.env.local`에 `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` 입력 | `ai-draft`, `result` |
 
+- **P7-2에 더함(공고 2.6.10항, 12/04 더함)**: 채점 프로그램은 `source-text`에 자료를 먼저 넣고, `source-save`가 있으면 누른 뒤 같은 양식에 문항을 채워 `question-save`를 누름
+  - `source-text`(textarea)·`source-save`·문항 칸·`question-save`를 한 `<form>`에 둠. `source-save`와 `question-save`는 같은 양식의 다른 단추(`formAction`)
+  - `question-save`도 `source-text` 값을 함께 받아, 저장된 자료와 다르면 자료부터 저장함(DESIGN 7.2절). 그래서 `source-save`를 누르지 않아도 자료가 빠지지 않음
+  - 저장 뒤 화면이 다시 그려져도 `source-text`에 저장된 자료가 그대로 남아야 함(다음 문항을 넣을 때 자료가 비면 안 됨)
+  - 초안 카드 하나에 본문 글자와 `question-approve`가 함께 있고, 다른 초안의 본문은 넣지 않음. 본문은 입력 칸이 아니라 글자로 보임
+  - [직접 확인] 자료 → `source-save` → 문항 → `question-save` 순서대로 했을 때 초안 카드가 생기는지. 저장 뒤 `source-text`에 자료가 남아 있는지. `source-save`를 누르지 않고 자료와 문항을 한꺼번에 `question-save`해도 자료가 저장되는지(새로 고침 뒤 `source-text`에 남아 있는지)
+- **P7-3에 더함(공고 2.2절 5번, 12/04 더함)**: 「제한 시간이 지난 뒤 응시 화면에 다시 들어와도 응시 문항(attempt-question)과 선택지가 남아 있어, 답을 고르고 submit-answers로 낼 수 있어야 함」, 「채점 프로그램은 응시를 시작한 지 제한 시간(300초)이 지나고 15초쯤 뒤에 이 화면에서 답을 고르고 제출함」
+  - 화면: 남은 시간이 0이 되어도 문항·선택지를 숨기지 않고, `submit-answers`를 끄지 않음. 남은 시간 자리에 「제한 시간이 지났습니다. 지금 내면 지각(0점)입니다.」처럼 안내만 함
+  - 서버: `qz_get_attempt`는 미제출이면 300초가 지나도 문항을 돌려주고, `qz_submit_attempt`는 300초를 넘긴 제출을 지각으로 접수함(이미 있는 RPC, 마이그레이션 `20261211180300_qz_rpc.sql`). 서버 액션도 시간이 지났다고 막지 않음. 대회 종료 시각이 지나도 제출 전 응시 화면은 열림(2.2절 5번 「종료 시각이 지나도」 불릿)
+  - `result`: 지각이면 「지각」으로 시작(예: 「지각: 제한 시간이 지나 0점으로 기록했습니다」), 제시간이면 「제출」로 시작
+  - [직접 확인] TEST-PLAN R-26·T-2와 같음: 응시자2로 시작 → 다른 탭에서 5분 15초쯤 기다림 → 응시 화면을 새로 열기 → `attempt-question`·`answer-choice`가 보이는지 → 답을 고르고 `submit-answers` → `result`가 「지각」으로 시작하는지. 그 뒤 순위표에 응시자2가 없고, 내 답안 점수가 0인지
 - **덧붙인 할 일(12/12 학생 발견)**: `/login` 화면에 「로그인」 제목이 두 번 나옴(페이지의 `h1`과 `LoginForm`의 `h2`). 하나로 정리
 - **끝났다고 판단하는 기준**: 기능마다 배포 앱에서 TEST-PLAN B-1~B-8 해당 항목 통과(캡처에 `build-sha`가 보임). 화면마다 표지 점검 코드(TEST-PLAN 5장) 통과. `rules-reviewer`, `security-reviewer` 리뷰 1회
 - **커밋 단위**: 기능 하나에 커밋 하나 이상(`feat: 대회 개최 [P7-1]` … `feat: AI 초안 [P7-8]`). 리뷰 지적을 고치면 `fix: … [P7-x]`
