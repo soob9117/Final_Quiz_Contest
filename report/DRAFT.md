@@ -93,14 +93,14 @@
 | 관련 시험 번호 | A-84 |
 | **가.** 세션 이름 | 기말 과제 퀴즈 앱 상태 검토 |
 | **가.** 시각 | 12/12 13:25 KST 무렵(틀린 판 커밋 시각), 리뷰어 지적 뒤 13:27 무렵 확인 |
-| **가.** 대화 화면 캡처 파일 | (사용자가 찍어 넣을 자리. 아직 없음) |
+| **가.** 대화 화면 캡처 파일 | `report/captures/c1_ga_claude_report.png`: 클로드가 `safeNext`에 `//evil.com`, `/\evil.com` 등만 넣어 시험하고 「외부로 나가지 않습니다」라고 보고한 화면(우회 입력 `/.//evil.com`은 시험하지 않음). `report/captures/c1_ga2_claude_admits.png`: 리뷰어 지적 뒤 클로드가 「앞서 외부 주소를 막았다고 한 제 보고는 틀렸습니다」라고 인정한 화면 |
 | **가.** 틀린 판의 커밋 번호 | `d18657c`(`safe-next.ts`를 만든 커밋). 확인한 때의 HEAD는 `82cad58` |
 | **가.** 규칙을 알린 곳 | DESIGN 9.4절 A-84 「`/`로 시작하는 앱 안 경로만 허용」(커밋 `f5acbf6`, 12/11). 이 세션 12/12 사용자 지시 「로그인 뒤 이동 주소는 같은 사이트 안의 경로만 허용해(//evil.com 같은 바깥 주소 막기)」 |
 | **나.** 확인한 방법 | 명령(로컬 터미널, node로 `safeNext`를 직접 실행) |
-| **나.** 명령과 출력 원문 또는 캡처 파일 | 아래 「사례 1 출력 원문」 |
+| **나.** 명령과 출력 원문 또는 캡처 파일 | `report/captures/c1_na_node_output.png`(같은 명령 안의 `git log -1 --oneline` 출력 `82cad58`과 `"/.//evil.com" => safeNext: "//evil.com"` 출력이 함께 보임). 출력 원문은 아래 「사례 1 출력 원문」 |
 | **나.** 고치기 전 상태임을 보이는 것 | 같은 명령 묶음의 `git log -1 --oneline` 출력 `82cad58 feat: 깃허브 복귀와 역할 선택 [P6-3]`(작업 트리 깨끗함, `git status --short` 출력 없음) |
 | **다.** 고친 커밋 번호 | `fb6b1ab` (정리한 결과가 `//`·`/\`로 시작하면 `/`) |
-| **다.** 고친 뒤 다시 확인한 결과 | 로컬(`git log -1` = `97521c2`, 고친 파일 적용): `/.//evil.com`, `/a/..//evil.com`, `/.\/evil.com`, `/./\evil.com`, `/..//evil.com`, `/%2e//evil.com` → 모두 `"/"`. 앱 안 경로 `/contests/1?a=b#c`, `/onboarding`은 그대로. 로컬 `next start`의 `/login?next=/.//evil.com` HTML 숨은 `next` 값 `/`. 배포 앱(`build-sha` 641fb43, 로그아웃 상태, curl): `/auth/callback?next=https://example.com`, `?next=/.//example.com`, `?code=bogus&next=/.//example.com` → 모두 307 `/login?error=github`. `/login?next=/.//example.com`의 숨은 `next` 값 `/`. 로그인한 상태의 `/login?next=/.//example.com`과 깃허브 복귀 성공 경로는 **실행하지 않음**(로그인 필요, 사용자 시험 뒤 적음) |
+| **다.** 고친 뒤 다시 확인한 결과 | 로컬(`git log -1` = `97521c2`, 고친 파일 적용): `/.//evil.com`, `/a/..//evil.com`, `/.\/evil.com`, `/./\evil.com`, `/..//evil.com`, `/%2e//evil.com` → 모두 `"/"`. 앱 안 경로 `/contests/1?a=b#c`, `/onboarding`은 그대로. 로컬 `next start`의 `/login?next=/.//evil.com` HTML 숨은 `next` 값 `/`. 배포 앱(`build-sha` 641fb43, 로그아웃 상태, curl): `/auth/callback?next=https://example.com`, `?next=/.//example.com`, `?code=bogus&next=/.//example.com` → 모두 307 `/login?error=github`. `/login?next=/.//example.com`의 숨은 `next` 값 `/`. **학생이 직접 재시험(배포 641fb43)**: 깃허브 계정으로 로그인한 상태에서 `https://quiz-contest-soob9117.vercel.app/login?next=/.//example.com`을 열었더니 example.com으로 가지 않고 앱 첫 화면(「soob9117님(출제자)으로 로그인했습니다」, 바닥글 `커밋 641fb43`)에 머묾. 캡처 `report/captures/c1_da_retest_input.png`(주소창에 넣은 주소), `report/captures/c1_da_retest_by_me.png`(이동한 결과 화면, `build-sha` 641fb43 보임). 깃허브 복귀(`/auth/callback`) 성공 경로에 우회 `next`를 넣는 시험은 **실행하지 않음** |
 
 사례 1 출력 원문(12/12 13:27 KST 무렵, 세션 「기말 과제 퀴즈 앱 상태 검토」의 Bash 도구):
 
