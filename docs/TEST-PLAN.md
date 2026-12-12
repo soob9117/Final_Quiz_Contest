@@ -231,9 +231,9 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 
 | # | 우선 | 시험 방법 | 기대 결과 | 결과 | 날짜 | build-sha | 비고 |
 |---|---|---|---|---|---|---|---|
-| R-55 | 필수 | B-8 | 자료로 초안이 만들어짐 | | | | |
+| R-55 | 필수 | B-8 | 자료로 초안이 만들어짐 | 미확인 | 12/12 | a630267 | 학생이 직접 시험(배포 a630267, 출제자1, `[시험] K2 AI 초안용` 22:20~23:00, 모델 `google/gemma-4-31b-it:free`로 바꾸고 Redeploy). 광합성 자료로 `ai-draft`를 두 번 눌렀으나 두 번 다 「실패: AI 서비스가 오류로 답했습니다(상태 429)…」(`p7_83_ai_fail_429.png`). 무료 모델 사용량 제한으로 보임. 초안이 만들어지는 것은 확인하지 못함 |
 | R-56 | 필수 | B-2 | 손으로 넣는 칸으로 등록됨 | 통과 | 12/12 | ae37c85 | B-2와 같음(손으로 넣는 칸으로 5개 등록, 승인) |
-| R-57 | 필수 | 로컬: `.env.local`의 `OPENROUTER_MODEL`을 없는 모델 이름으로 바꾸고 `ai-draft`(시험용 코드는 넣지 않음, 끝나면 되돌림) | `result` 「실패」, 손으로 넣는 칸 안내 | | | | |
+| R-57 | 필수 | 로컬: `.env.local`의 `OPENROUTER_MODEL`을 없는 모델 이름으로 바꾸고 `ai-draft`(시험용 코드는 넣지 않음, 끝나면 되돌림) | `result` 「실패」, 손으로 넣는 칸 안내 | 일부 통과 | 12/12 | a630267 | 학생이 직접 시험(배포 a630267, 출제자1, `[시험] K2 AI 초안용` 22:20~23:00, 모델 `google/gemma-4-31b-it:free`로 바꾸고 Redeploy). ① 자료를 비우고 `ai-draft` → 「실패: 자료가 비어 있어 초안을 만들 수 없습니다. 아래 칸에 손으로 문항을 넣어 주세요.」(`p7_82_ai_fail_empty.png`) ② AI 서비스 429 → 「실패: AI 서비스가 오류로 답했습니다(상태 429). 아래 칸에 손으로 문항을 넣어 주세요.」(`p7_83`). 절차(없는 모델 이름)대로는 실행하지 않음. `p7_83`은 승인 5개를 만든 뒤 찍혀 손 입력 칸이 비어 있음(값이 남는지는 학생 진술만) |
 | R-58 | 권장 | 화면: AI 초안 하나를 승인 시도 | 손으로 넣은 문항과 같은 검사(위반이면 「막힘」) | | | | |
 | R-59 | 권장 | 화면 + 콘솔 A-65: 본문에 「가장」, 기준 칸 비움 / 선택지에만 「최초」 | 둘 다 「막힘」. 기준 칸을 채우면 승인 | 일부 통과 | 12/12 | ae37c85 | 학생이 직접 시험(배포 ae37c85, 출제자1, `[시험] K1 문항용`). 본문에 「가장」, 기준 칸 비움 → 「막힘: 최상급 표현에는 판단 기준 필요」, 초안에 남음(`p7_24d_block_criterion.png`, 바닥글이 화면 밖). 선택지에만 「최초」, 기준을 채운 뒤 승인, 콘솔 A-65는 실행하지 않음 |
 | R-60 | 권장 | 화면 + 콘솔 A-66: 근거가 자료에 없음 / 공백·줄바꿈만 다름 / 마침표만 다름 | 없음 「막힘」, 공백 차이는 승인, 마침표 차이는 「막힘」(D-08) | 일부 통과 | 12/12 | ae37c85 | 학생이 직접 시험(배포 ae37c85, 출제자1, `[시험] K1 문항용`). 근거가 자료에 없음 → 「막힘: 근거 문장이 자료에 없음」(`p7_24a_block_evidence.png`, 바닥글이 화면 밖). 공백·마침표 차이, 콘솔 A-66은 실행하지 않음 |
@@ -254,13 +254,13 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 | R-70 | 필수 | TID-6, TID-8 | 문항 칸·승인·응시 시작 단추가 대회 화면에 | | | | |
 | R-71 | 필수 | TID-7 | 응시 목록이 대회 화면에, 행마다 `leave-count` | | | | |
 | R-72 | 필수 | B-7 | 깃허브 인증 뒤 배포 주소로 복귀 | | | | |
-| R-73 | 필수 | R-57 | 실패 시 「실패」와 안내 | | | | |
+| R-73 | 필수 | R-57 | 실패 시 「실패」와 안내 | 통과 | 12/12 | a630267 | 학생이 직접 시험(배포 a630267, 출제자1, `[시험] K2 AI 초안용` 22:20~23:00, 모델 `google/gemma-4-31b-it:free`로 바꾸고 Redeploy). 실패 두 경우 모두 `result`가 「실패」로 시작하고 「아래 칸에 손으로 문항을 넣어 주세요」 안내(`p7_82`, `p7_83`) |
 | R-74 | 필수 | B-2 | `source-save`로 자료만 저장됨 | 통과 | 12/12 | ae37c85 | 학생이 직접 시험(배포 ae37c85, 출제자1, `[시험] K1 문항용`). `source-save` → 「저장: 자료를 저장했습니다.」 |
 | R-75 | 필수 | PW-3 | 초안마다 `question-approve` 1개, 승인 문항에는 없음 | 일부 통과 | 12/12 | ae37c85 | 학생이 직접 시험(배포 ae37c85, 출제자1, `[시험] K1 문항용`). 화면: 초안 카드마다 승인 단추 1개, 승인한 문항 카드에는 없음(`p7_22`, `p7_23`). PW-3은 실행하지 않음 |
 | R-76 | 권장 | R-20 | 이어 풀기 단추에 `start-attempt` 없음 | | | | |
 | R-77 | 필수 | PW-5 | 문항 전체가 한 화면, 「다음」 단추 없음 | | | | |
 | R-78 | 필수 | PW-5 | 모든 `answer-choice`가 자기 `attempt-question` 안에 4개씩 | | | | |
-| R-79 | 필수 | B-3, T-2, R-53, R-57 | 「제출」「지각」「막힘」「실패」로 시작 | 일부 통과 | 12/12 | 9bd91fc | 학생이 직접 시험(배포 9bd91fc, `[시험] K1 문항용` 19:50~21:50, 승인 5개). 「제출」(`p7_32`), 「지각」(`p7_35`), 「막힘」(R-53②, 배포 ae37c85). 「실패」는 P7-8에서 |
+| R-79 | 필수 | B-3, T-2, R-53, R-57 | 「제출」「지각」「막힘」「실패」로 시작 | 통과 | 12/12 | 9bd91fc, a630267 | 학생이 직접 시험(배포 9bd91fc, `[시험] K1 문항용` 19:50~21:50, 승인 5개). 「제출」(`p7_32`), 「지각」(`p7_35`), 「막힘」(R-53②, 배포 ae37c85). 「실패」는 P7-8에서 「실패」: 배포 a630267 `[시험] K2 AI 초안용`에서 `p7_82`, `p7_83`. 이로써 네 낱말 모두 확인 |
 | R-80 | 필수 | PW-8 | 공개 전 `my-answer-row` 안에 「정답」「오답」「맞음」「틀림」 ✓ 없음(앱이 덧붙인 글 기준. 선택지 글 자체는 받아들임, DESIGN 12.2절) | | | | |
 | R-81 | 권장 | 화면: 내 답안이 대회 화면에 있음 | `my-answers-link` 불필요 | | | | |
 | R-82 | 권장 | PW-9 | `rank`, `score`, `elapsed`가 `^\d+$` | | | | |
@@ -268,7 +268,7 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 | R-84 | 필수 | 화면 + 터미널: `/check-deploy` | `build-sha` = `git log -1 --oneline` 앞 7자리 | | | | |
 | R-85 | 필수 | 화면: 시크릿 창 첫 화면 | `submitter` 「1995 황수빈」이 `build-sha` 옆 | | | | |
 | R-86 | 필수 | T-8 | 한국 시각으로 해석 | 일부 통과 | 12/12 | 9816f6e | 학생이 직접 시험(12/12). datetime-local 19:50 입력 → 대회 화면·목록에 19:50(B-1). 로컬에서 `TZ=UTC node`로 `parseKstInput('2026-12-15T09:00')` → `2026-12-15T00:00:00.000Z` 확인. 글 칸 형식(+09:00) 배포 시험(T-8)은 실행하지 않음 |
-| R-87 | 필수 | PW-3 | `source-save` 뒤 `question-save`를 여러 번 눌러도 매번 성공(D-23) | 일부 통과 | 12/12 | ae37c85 | 학생이 직접 시험(배포 ae37c85, 출제자1, `[시험] K1 문항용`). `source-save` 뒤 문항 5개를 차례로 `question-save`(모두 성공). `source-save` 없이 바로 `question-save`하는 흐름과 PW-3은 실행하지 않음 |
+| R-87 | 필수 | PW-3 | `source-save` 뒤 `question-save`를 여러 번 눌러도 매번 성공(D-23) | 일부 통과 | 12/12 | ae37c85, a630267 | 학생이 직접 시험(배포 ae37c85, 출제자1, `[시험] K1 문항용`). `source-save` 뒤 문항 5개를 차례로 `question-save`(모두 성공). `source-save` 없이 바로 `question-save`하는 흐름과 PW-3은 실행하지 않음 배포 a630267(`[시험] K2 AI 초안용`): `source-save`를 누르지 않고 `ai-draft`를 누른 뒤 F5 → 자료 칸에 광합성 글이 남음(`p7_84_after_F5_source.png`). 그 뒤 손으로 문항 5개 저장·승인(`p7_86_approved_5.png`). PW-3은 실행하지 않음 |
 | R-88 | 필수 | PW-3 | 한 양식에 6가지를 채워 저장 → 그 카드 승인 성공 | 일부 통과 | 12/12 | ae37c85 | 학생이 직접 시험(배포 ae37c85, 출제자1, `[시험] K1 문항용`). 한 양식에 6가지를 채워 저장 → 그 카드 승인 성공(`p7_22`, `p7_23`). PW-3은 실행하지 않음 |
 | R-89 | 필수 | PW-3 | 카드마다 본문 글 1개 + `question-approve` 1개, 다른 초안 본문 없음, 본문이 글자로 보임 | 일부 통과 | 12/12 | ae37c85 | 학생이 직접 시험(배포 ae37c85, 출제자1, `[시험] K1 문항용`). 카드마다 본문 글자 1개 + 승인 단추, 본문은 글자로 보임(`p7_22`). PW-3은 실행하지 않음 |
 
@@ -498,7 +498,7 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 | TID-3 | 필수 | `/` 출제자1 | `logout, contest-new, contest-link, build-sha, submitter` | 없음 | 통과 | 12/12 | 3d652c1 | 학생이 직접 시험(12/12, 배포 3d652c1). 출제자1: `/contests/new`에서 「첫 화면으로」 링크로 돌아온 뒤 새로 고침 없이 ① `logout, contest-new, contest-link, build-sha, submitter` |
 | TID-4 | 필수 | `/contests/new` 출제자1 | `contest-title, contest-starts, contest-ends, contest-save` (+ 바닥글) | 없음 | 통과 | 12/12 | 3d652c1 | 학생이 직접 시험(12/12, 배포 3d652c1). 출제자1: 첫 화면 → 「대회 열기」 링크 → 새로 고침 없이 ① `contest-title, contest-starts, contest-ends, contest-save, build-sha, submitter`, ② 0개. 캡처 `TID-5_1212_3d652c1_setter_new.png` |
 | TID-5 | 필수 | 대회 화면 시크릿 | `leaderboard-row, rank, name, score, elapsed` (+ 바닥글) | 없음 | 실패 → 일부 통과 | 12/12 | b6cab0a → 3d652c1 | 학생이 직접 재시험(배포 3d652c1): 시크릿 창, 첫 화면 → 링크 → 새로 고침 없이 ① `build-sha, submitter` 2개(캡처 `TID-5_1212_3d652c1.png`). 클로드 내장 브라우저 재확인(3d652c1, 로그아웃): 링크로 들어와 새로 고침 없이 ① `build-sha, submitter`만. `leaderboard-row`는 제출이 없어 아직 확인 못 함. 12/12 배포 9bd91fc: 제출 뒤 순위표에 1 응시자1 3 189 행이 보임(응시자1 로그인 화면, `p7_33`). 시크릿 창 표지 점검은 실행하지 않음. 고치기 전: 첫 화면 → `contest-link`로 들어오면 ①에 첫 화면의 `login-email, login-password, login-submit, login-github, contest-link`가 함께 나옴(숨은 채 남음, Cache Components의 Activity). 순위표는 제출이 없어 「아직 … 없습니다」라 `leaderboard-row` 미확인. 학생 캡처 `TID-5_1212_b6cab0a.png`(F5 뒤 비교 `TID-5_1212_b6cab0a_after_F5.png`). DRAFT 사례 2 |
-| TID-6 | 필수 | 대회 화면 출제자1(시작 전, 초안 있음) | `source-text, source-save, ai-draft, question-body, question-choice-1~4, question-correct, question-criterion, question-evidence, question-evidence-source, question-save, question-approve` | 없음 | 일부 통과 | 12/12 | ae37c85 | 학생이 직접 시험(배포 ae37c85, 출제자1, `[시험] K1 문항용`). 링크로 들어와 새로 고침 없이 ① 14개 `question-body, question-choice-1~4, question-correct, question-save, source-text, source-save, question-criterion, question-evidence, question-evidence-source, build-sha, submitter`, ② 0개(`p7_21_setter_markers.png`). `ai-draft`는 P7-8에서 만듦. 이 캡처 때 초안이 없어 `question-approve`는 ①에 없음(카드의 승인 단추는 `p7_22`에서 보임) |
+| TID-6 | 필수 | 대회 화면 출제자1(시작 전, 초안 있음) | `source-text, source-save, ai-draft, question-body, question-choice-1~4, question-correct, question-criterion, question-evidence, question-evidence-source, question-save, question-approve` | 없음 | 일부 통과 | 12/12 | ae37c85, a630267 | 학생이 직접 시험(배포 ae37c85, 출제자1, `[시험] K1 문항용`). 링크로 들어와 새로 고침 없이 ① 14개 `question-body, question-choice-1~4, question-correct, question-save, source-text, source-save, question-criterion, question-evidence, question-evidence-source, build-sha, submitter`, ② 0개(`p7_21_setter_markers.png`). `ai-draft`는 P7-8에서 만듦. 이 캡처 때 초안이 없어 `question-approve`는 ①에 없음(카드의 승인 단추는 `p7_22`에서 보임) 배포 a630267(`[시험] K2 AI 초안용`, 초안 0개): 링크로 들어와 새로 고침 없이 ① 15개, `ai-draft` 있음, ② 0개(`p7_81_markers_ai.png`). 초안이 없을 때라 `question-approve`는 ①에 없음 |
 | TID-7 | 필수 | 대회 화면 출제자1(진행 중, 응시 있음) | `leave-count, leaderboard-row` | 없음 | | | | |
 | TID-8 | 필수 | 대회 화면 응시자3(진행 중, 미응시) | `start-attempt` | 없음 | | | | |
 | TID-9 | 필수 | 응시 화면 응시자 | `attempt-question, answer-choice, submit-answers` | 없음 | 통과 | 12/12 | 9bd91fc | 학생이 직접 시험(배포 9bd91fc, `[시험] K1 문항용` 19:50~21:50, 승인 5개). 응시자1 응시 화면, 새로 고침 없이 점검: ① `attempt-question, answer-choice, submit-answers, build-sha, submitter` 5개, ② 0개(`p7_31_attempt_markers.png`) |
