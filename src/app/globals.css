@@ -32,3 +32,15 @@ body {
   font-size: 14px;
   color: #57606a;
 }
+
+/* 표(응시 목록, 순위표): 칸마다 테두리와 여백을 두어 숫자 칸이 붙어 보이지 않게 함 */
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid #d0d7de;
+  padding: 4px 12px;
+  text-align: left;
+}

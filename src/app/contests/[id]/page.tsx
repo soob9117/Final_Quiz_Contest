@@ -1,7 +1,7 @@
 // /contests/[id]: 대회 화면(DESIGN 7장)
 // 모두가 보는 부분: 제목, 시작·종료 시각, 상태, 순위표(P7-5·6)
 // 이 대회를 연 출제자에게만: 자료·문항 넣기와 초안 승인(P7-2, SetterPanel), 응시 목록(P7-3, leave-count)
-// 응시자에게만: 응시 시작(start-attempt) 또는 이어 풀기 링크(P7-3). 내 답안(P7-4)은 다음 단계에서 붙임
+// 응시자에게만: 응시 시작(start-attempt) 또는 이어 풀기 링크(P7-3), 제출 뒤 내 답안(P7-4, my-answers)
 // - 외부인도 볼 수 있음(공고 2.1절, 2.6.1항). 문항 본문은 보이지 않음(D-12)
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,6 +9,7 @@ import Leaderboard from "@/components/Leaderboard";
 import { createClient } from "@/lib/supabase/server";
 import { contestStatus, formatKst } from "@/lib/time";
 import { getViewer } from "@/lib/viewer";
+import MyAnswers from "./MyAnswers";
 import SetterPanel, { type SetterQuestion } from "./SetterPanel";
 import StartAttempt from "./StartAttempt";
 
@@ -92,7 +93,10 @@ export default async function ContestPage({ params }: PageProps<"/contests/[id]"
           <h2 id="attempt-title">응시</h2>
           {myAttempt ? (
             myAttempt.submitted_at ? (
-              <p>이 대회에 이미 답안을 냈습니다. 한 대회에는 한 번만 응시할 수 있습니다.</p>
+              <>
+                <p>이 대회에 이미 답안을 냈습니다. 한 대회에는 한 번만 응시할 수 있습니다.</p>
+                <MyAnswers contestId={contest.id} endsAt={contest.ends_at} />
+              </>
             ) : (
               <p>
                 응시를 시작했고 아직 내지 않았습니다. <Link href={`/attempts/${myAttempt.id}`}>이어 풀기</Link>
