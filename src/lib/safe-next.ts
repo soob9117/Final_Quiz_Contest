@@ -14,7 +14,10 @@ export function safeNext(value: unknown): string {
   try {
     const url = new URL(value, base);
     if (url.origin !== base) return "/";
-    return url.pathname + url.search + url.hash;
+    const out = url.pathname + url.search + url.hash;
+    // 정리한 결과도 다시 검사함: "/.//evil.com"은 "." 정리 뒤 "//evil.com"이 됨(사례 1, A-84)
+    if (out.startsWith("//") || out.startsWith("/\\")) return "/";
+    return out;
   } catch {
     return "/";
   }
