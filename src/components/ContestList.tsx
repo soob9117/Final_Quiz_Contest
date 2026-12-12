@@ -2,7 +2,6 @@
 // - 시작 전·진행 중·끝난 대회를 모두, 쪽 나누기나 개수 제한 없이 보임
 // - 외부인(anon)도 qz_contests를 읽을 수 있음(DESIGN 4.2절). 보여 주는 열은 제목과 시각뿐
 import Link from "next/link";
-import { io } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { contestStatus, formatKst } from "@/lib/time";
 
@@ -15,9 +14,6 @@ export default async function ContestList() {
 
   if (error) return <p>대회 목록을 불러오지 못했습니다.</p>;
   if (!contests || contests.length === 0) return <p>아직 열린 대회가 없습니다.</p>;
-
-  // 상태 표시에 쓰는 지금 시각은 요청마다 새로 읽음(Cache Components 규칙)
-  await io();
 
   return (
     <ul className="contest-list">

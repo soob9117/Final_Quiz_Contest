@@ -42,7 +42,7 @@ export function formatKst(iso: string): string {
 }
 
 // 화면에 보이는 대회 상태(표시용). 시작·종료 판단은 DB의 now()로 함(DESIGN 2.4절)
-// 서버 컴포넌트에서는 await io() 뒤에 불러야 함(요청마다 지금 시각을 새로 읽음)
+// 지금 시각은 요청마다 서버에서 새로 읽음(쿠키를 읽는 화면이라 요청마다 새로 그림)
 export function contestStatus(startsAt: string, endsAt: string): string {
   const now = Date.now();
   if (now < new Date(startsAt).getTime()) return "시작 전";

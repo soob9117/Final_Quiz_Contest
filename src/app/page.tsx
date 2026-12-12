@@ -1,12 +1,9 @@
 // 첫 화면: 로그인 칸(AuthBox), 출제자의 대회 열기 링크(contest-new), 대회 목록(contest-link)
-// instant = false: 로그인 부품과 목록을 Suspense 뒤 숨은 상자가 아니라 처음 HTML에 바로 넣음
-// (채점 프로그램이 화면을 열자마자 표지를 찾아도 있게 함. P6 규칙 리뷰 지적 2)
+// Suspense를 쓰지 않아 로그인 부품과 목록이 처음 HTML에 바로 들어감(P6 규칙 리뷰 지적 2)
 import Link from "next/link";
 import AuthBox from "@/components/AuthBox";
 import ContestList from "@/components/ContestList";
 import { getViewer } from "@/lib/viewer";
-
-export const instant = false;
 
 export default async function Home() {
   const viewer = await getViewer();
