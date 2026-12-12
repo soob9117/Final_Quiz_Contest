@@ -1,7 +1,7 @@
 "use client";
 
 // 대회 화면의 출제자 부분(공고 2.6.4·2.6.5·2.6.10항, DESIGN 7장)
-// - source-text와 문항 칸을 한 양식에 두고 단추 둘: source-save(자료만), question-save(자료+문항)
+// - source-text와 문항 칸을 한 양식에 두고 단추 셋: source-save(자료만), ai-draft(자료+AI 초안 5개), question-save(자료+문항)
 // - source-text는 제어 칸이라 저장 뒤 양식이 초기화되어도 넣은 자료가 남음
 // - 초안 카드 하나에 본문 글자와 question-approve를 함께 둠(다른 초안의 본문은 넣지 않음)
 // - result는 화면에 하나만 둠(양식과 카드 단추가 같은 상태를 씀)
@@ -67,8 +67,12 @@ export default function SetterPanel({
           <p>
             <button data-testid="source-save" type="submit" name="intent" value="source" disabled={pending}>
               자료 저장
+            </button>{" "}
+            <button data-testid="ai-draft" type="submit" name="intent" value="ai" disabled={pending}>
+              이 자료로 AI 초안 5개 만들기
             </button>
           </p>
+          <p>AI 초안은 20초쯤 걸릴 수 있습니다. 만든 초안도 승인 규칙을 똑같이 거칩니다.</p>
 
           <fieldset>
             <legend>문항 넣기(저장하면 초안이 됨)</legend>

@@ -3,12 +3,14 @@
 // 대회 화면(출제자)의 서버 액션 하나: 단추마다 intent 값으로 나눔(DESIGN 7.2절)
 // - source: 자료만 저장(source-save)
 // - question: 자료가 바뀌었으면 자료부터 저장하고 문항을 초안으로 저장(question-save)
+// - ai: 자료를 저장하고 그 자료로 AI 초안 5개를 만들어 저장(ai-draft, D-11)
 // - approve: 초안 승인(question-approve). 규칙 검사는 RPC qz_approve_question과 트리거 T-4가 함
 // - delete: 시작 전 초안 삭제(D-06)
 // 화면은 숨기기만 하고, 실제로 막는 것은 RLS·트리거·RPC임(공고 2.4절)
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getViewer } from "@/lib/viewer";
+import { makeAiDrafts } from "@/lib/ai-draft";
 
 export type QuestionValues = {
   body: string;
@@ -54,6 +56,8 @@ export async function setterAction(_prev: PanelState, formData: FormData): Promi
     result = { message: r ?? "저장: 자료를 저장했습니다." };
   } else if (intent === "question") {
     result = await saveQuestion(supabase, contestId, formData);
+  } else if (intent === "ai") {
+    result = await aiDraft(supabase, contestId, viewer.userId, formData);
   } else if (intent === "approve" || intent === "delete") {
     const questionId = text(formData, "question_id");
     if (!UUID.test(questionId)) return { message: "막힘: 문항을 찾을 수 없습니다." };
@@ -67,6 +71,18 @@ export async function setterAction(_prev: PanelState, formData: FormData): Promi
 
   revalidatePath(`/contests/${contestId}`);
   return result;
+}
+
+// 양식의 문항 칸 값(막히거나 실패했을 때 칸을 되살리는 데 씀)
+function questionValues(formData: FormData): QuestionValues {
+  return {
+    body: text(formData, "body"),
+    choices: [1, 2, 3, 4].map((n) => text(formData, `choice${n}`)),
+    correct: text(formData, "correct"),
+    criterion: text(formData, "criterion"),
+    evidence: text(formData, "evidence"),
+    evidenceSource: text(formData, "evidence_source"),
+  };
 }
 
 // 자료 저장. 막히면 「막힘…」/「실패…」 글을, 성공하면 null을 돌려줌
@@ -99,14 +115,7 @@ async function saveSource(supabase: Supabase, contestId: string, source: string)
 }
 
 async function saveQuestion(supabase: Supabase, contestId: string, formData: FormData): Promise<PanelState> {
-  const values: QuestionValues = {
-    body: text(formData, "body"),
-    choices: [1, 2, 3, 4].map((n) => text(formData, `choice${n}`)),
-    correct: text(formData, "correct"),
-    criterion: text(formData, "criterion"),
-    evidence: text(formData, "evidence"),
-    evidenceSource: text(formData, "evidence_source"),
-  };
+  const values = questionValues(formData);
   const blocked = (message: string): PanelState => ({ message, values });
 
   const body = values.body.trim();
@@ -138,6 +147,65 @@ async function saveQuestion(supabase: Supabase, contestId: string, formData: For
   });
   if (error) return blocked(dbMessage(error, "실패: 문항을 저장하지 못했습니다."));
   return { message: "저장: 초안을 저장했습니다. 아래 초안 카드에서 승인하세요." };
+}
+
+// AI 초안: 출제자·자기 대회·시작 전인지 먼저 확인한 뒤에만 OpenRouter를 부름(A-81, 크레딧 보호)
+// 실패하면 「실패: …」와 손으로 넣는 칸 안내(R-73). 저장은 RLS·트리거 T-4가 다시 막음
+async function aiDraft(
+  supabase: Supabase,
+  contestId: string,
+  userId: string,
+  formData: FormData,
+): Promise<PanelState> {
+  const values = questionValues(formData);
+  const failed = (reason: string): PanelState => ({
+    message: `실패: ${reason}. 아래 칸에 손으로 문항을 넣어 주세요.`,
+    values,
+  });
+
+  const { data: contest } = await supabase
+    .from("qz_contests")
+    .select("setter_id, starts_at")
+    .eq("id", contestId)
+    .maybeSingle();
+  if (!contest || contest.setter_id !== userId) {
+    return { message: "막힘: 자기 대회에서만 AI 초안을 만들 수 있습니다.", values };
+  }
+  if (new Date(contest.starts_at).getTime() <= Date.now()) {
+    return { message: "막힘: 대회가 시작되어 AI 초안을 만들 수 없습니다.", values };
+  }
+
+  const source = text(formData, "source");
+  if (source.trim() === "") return failed("자료가 비어 있어 초안을 만들 수 없습니다");
+
+  // 근거 문장을 이 자료로 검사하므로 자료부터 저장함(바뀌었을 때만)
+  const sourceError = await saveSource(supabase, contestId, source);
+  if (sourceError) return { message: sourceError, values };
+
+  const ai = await makeAiDrafts(source);
+  if (!ai.ok) return failed(ai.reason);
+
+  // 5개를 한 번에 넣음(하나라도 막히면 모두 안 들어감). 돌려받는 열 없음(DESIGN 4.3절)
+  const { error } = await supabase.from("qz_questions").insert(
+    ai.drafts.map((d) => ({
+      contest_id: contestId,
+      body: d.body,
+      choices: d.choices,
+      correct_choice: d.correct,
+      criterion: d.criterion,
+      evidence: d.evidence,
+      evidence_source: d.evidenceSource,
+      origin: "ai",
+    })),
+  );
+  if (error) {
+    const blocked = dbMessage(error, "");
+    return blocked ? { message: blocked, values } : failed("AI 초안을 저장하지 못했습니다");
+  }
+  return {
+    message: `저장: AI 초안 ${ai.drafts.length}개를 저장했습니다. 아래 초안 카드에서 확인하고 승인하세요.`,
+    values,
+  };
 }
 
 async function approveQuestion(supabase: Supabase, questionId: string): Promise<PanelState> {
