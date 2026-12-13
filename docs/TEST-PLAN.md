@@ -511,6 +511,8 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 
 배포 앱의 각 화면에서 공고 2.6.11항 코드를 콘솔에 붙여 넣어 실행함(`.claude/skills/testid-check`). 캡처에 `build-sha`가 보이게 함.
 
+- 12/13 리뷰 R1을 고친 뒤부터는 로그인한 창의 모든 화면(TID-3, TID-4, TID-6~TID-11)에서 ① 줄에 `logout`이 하나 더 나와야 함(화면 위쪽 공통 단추, 화면마다 1개). 시크릿 창(TID-1, TID-2, TID-5)에는 없어야 함. 아래 표의 12/12 결과는 고치기 전 배포 기준
+
 | # | 우선 | 화면(창) | ① 줄에 있어야 할 표지 | ② 줄 | 결과 | 날짜 | build-sha | 비고 |
 |---|---|---|---|---|---|---|---|---|
 | TID-1 | 필수 | `/` 시크릿 | `login-email, login-password, login-submit, login-github, contest-link, build-sha, submitter` | 없음 | | | | |

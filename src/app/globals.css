@@ -22,6 +22,16 @@ body {
   padding: 24px 16px;
 }
 
+/* 위쪽 줄: 로그인했을 때 로그아웃 단추를 오른쪽에 둠 */
+.site-header {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 8px 16px 0;
+}
+
 /* 바닥글: 커밋 번호와 제출자를 화면 아래에 나란히 보임 */
 .site-footer {
   display: flex;

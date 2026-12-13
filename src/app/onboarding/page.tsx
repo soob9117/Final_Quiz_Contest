@@ -1,7 +1,7 @@
 // /onboarding: 깃허브로 처음 로그인한 사용자가 역할을 한 번 고르는 화면(PRD R-05, D-15, D-28)
 // - 로그인하지 않았으면 /login으로, 이미 역할이 있으면 첫 화면으로 보냄(역할은 바꿀 수 없음)
+// - logout 단추는 레이아웃의 LogoutBar가 그림(12/13 리뷰 R1)
 import { redirect } from "next/navigation";
-import { logout } from "@/app/auth/actions";
 import { getViewer } from "@/lib/viewer";
 import RoleForm from "./RoleForm";
 
@@ -18,11 +18,6 @@ export default async function OnboardingPage() {
         <strong>역할은 한 번 고르면 바꿀 수 없습니다.</strong>
       </p>
       <RoleForm />
-      <form action={logout}>
-        <button data-testid="logout" type="submit">
-          로그아웃
-        </button>
-      </form>
     </>
   );
 }

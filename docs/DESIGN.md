@@ -398,14 +398,16 @@ T-4와 RPC `qz_approve_question`이 함께 씀. 어긴 규칙의 설명을 배�
 
 ## 7. 화면 목록과 data-testid
 
+로그인한 사용자에게는 모든 화면 위쪽에 `logout` 단추를 하나 둠(레이아웃의 `LogoutBar`, 한 화면에 하나뿐, 12/13 리뷰 R1). 아래 표에서는 따로 적지 않음.
+
 모든 화면 아래에 공통 바닥글을 둠: `build-sha`(`NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA` 앞 7자리, 없으면 `local`), 그 옆 `submitter`(「1995 황수빈」) [R-84, R-85, D-19].
 
 | 경로 | 화면 | 보는 사람 | data-testid | 비고 |
 |---|---|---|---|---|
-| `/` | 첫 화면 | 모두 | `contest-link`(대회마다), `login-email`, `login-password`, `login-submit`, `login-github`(로그아웃 상태), `logout`(로그인 상태), `contest-new`(출제자), `result`(로그인 실패 안내), `build-sha`, `submitter` | 대회 목록은 시작 전·진행 중·끝난 대회를 모두, 쪽 나누기 없이 [R-66, R-67, R-69]. 대회마다 제목, 시작·종료 시각(한국 시각), 상태 |
+| `/` | 첫 화면 | 모두 | `contest-link`(대회마다), `login-email`, `login-password`, `login-submit`, `login-github`(로그아웃 상태), `logout`(로그인 상태, 위쪽 공통), `contest-new`(출제자), `result`(로그인 실패 안내), `build-sha`, `submitter` | 대회 목록은 시작 전·진행 중·끝난 대회를 모두, 쪽 나누기 없이 [R-66, R-67, R-69]. 대회마다 제목, 시작·종료 시각(한국 시각), 상태 |
 | `/login` | 로그인 | 외부인 | `login-email`, `login-password`, `login-submit`, `login-github`, `result` | 첫 화면과 같은 로그인 부품. 채점 프로그램이 어느 쪽을 찾든 있게 둠 [R-66] |
 | `/auth/callback` | 깃허브 인증 복귀 | - | 없음 | 코드 교환 뒤 프로필이 없으면 `/onboarding`, 있으면 `/` [R-72] |
-| `/onboarding` | 역할 선택 | 프로필 없는 로그인 사용자 | `logout`, `result`(역할 저장 실패 안내) | 출제자·응시자 중 한 번 선택 → `qz_choose_role`. 프로필이 있으면 `/`로 보냄 [D-15] |
+| `/onboarding` | 역할 선택 | 프로필 없는 로그인 사용자 | `logout`(위쪽 공통), `result`(역할 저장 실패 안내) | 출제자·응시자 중 한 번 선택 → `qz_choose_role`. 프로필이 있으면 `/`로 보냄 [D-15] |
 | `/contests/new` | 대회 개최 | 출제자 | `contest-title`, `contest-starts`(datetime-local), `contest-ends`(datetime-local), `contest-save`, `result` | 저장하면 그 대회 화면으로 이동 |
 | `/contests/[id]` | 대회 화면 (모두) | 모두 | `leaderboard-row`(안에 `rank`, `name`, `score`, `elapsed`), `result` | 제목, 시작·종료 시각, 상태, 순위표. 문항 본문은 없음 [R-12, R-68, D-12, D-13] |
 | `/contests/[id]` | 대회 화면 (출제자, 자기 대회) | 출제자 | `source-text`, `source-save`, `ai-draft`, `question-body`, `question-choice-1`, `question-choice-2`, `question-choice-3`, `question-choice-4`, `question-correct`, `question-criterion`, `question-evidence`, `question-evidence-source`, `question-save`, `question-approve`(초안 카드마다), `leave-count`(응시 목록 행마다), `result` | `source-text`와 문항 넣기 칸은 한 `<form>` 안에 두고 제출 단추를 둘 둠: `source-save`는 자료만 저장, `question-save`는 자료(바뀌었을 때만)와 문항을 함께 저장(7.2절). 문항 넣기 양식은 하나. 초안 카드에는 본문 글자 + 정답·기준·근거·출처 + `question-approve` + 「삭제」 단추(표지 없음, 확인 창 없이 바로 삭제)를 함께 둠(카드 하나에 초안 하나). 승인한 문항 카드에는 `question-approve`와 「삭제」를 두지 않음. 수정 화면은 없음(D-25). 시작 뒤에는 양식과 단추를 숨김. 응시 목록(D-14)도 이 화면에 둠. 문항 목록은 `qz_setter_questions`로 읽음 [R-70, R-71, R-73, R-75, R-87~R-89, D-06, D-23] |
