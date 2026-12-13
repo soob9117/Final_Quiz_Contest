@@ -58,10 +58,12 @@ erDiagram
     AUTH_USERS ||--o| QZ_PROFILES : "user_id"
     QZ_PROFILES ||--o{ QZ_CONTESTS : "setter_id (출제자)"
     QZ_CONTESTS ||--o| QZ_CONTEST_SOURCES : "contest_id"
+    QZ_PROFILES ||--o{ QZ_CONTEST_SOURCES : "setter_id (출제자)"
     QZ_CONTESTS ||--o{ QZ_QUESTIONS : "contest_id"
+    QZ_PROFILES ||--o{ QZ_QUESTIONS : "setter_id (출제자)"
     QZ_CONTESTS ||--o{ QZ_ATTEMPTS : "contest_id"
     QZ_PROFILES ||--o{ QZ_ATTEMPTS : "player_id (응시자)"
-    QZ_ATTEMPTS ||--|{ QZ_ATTEMPT_QUESTIONS : "attempt_id"
+    QZ_ATTEMPTS ||--o{ QZ_ATTEMPT_QUESTIONS : "attempt_id"
     QZ_QUESTIONS ||--o{ QZ_ATTEMPT_QUESTIONS : "question_id"
     QZ_ATTEMPT_QUESTIONS ||--o| QZ_RESPONSES : "(attempt_id, question_id)"
 ```
@@ -81,9 +83,11 @@ erDiagram
 | auth.users – qz_profiles | 1 : 0..1 | 역할을 고르기 전에는 프로필이 없음 |
 | qz_profiles(setter) – qz_contests | 1 : N | 출제자가 여러 대회를 엶 |
 | qz_contests – qz_contest_sources | 1 : 0..1 | 대회마다 자료 하나 |
+| qz_profiles(setter) – qz_contest_sources | 1 : N | 자료를 저장한 출제자(본인 확인용) |
 | qz_contests – qz_questions | 1 : N | 초안 + 승인 문항 |
+| qz_profiles(setter) – qz_questions | 1 : N | 문항을 넣은 출제자(본인 확인용) |
 | qz_contests – qz_attempts / qz_profiles(player) – qz_attempts | 1 : N | 응시자는 대회마다 최대 1번 |
-| qz_attempts – qz_attempt_questions | 1 : N | 응시 시작 때의 승인 문항 5~20개 |
+| qz_attempts – qz_attempt_questions | 1 : N | DB 제약은 0개 이상. 응시 시작 RPC가 그때의 승인 문항 5~20개를 함께 만듦 |
 | qz_attempt_questions – qz_responses | 1 : 0..1 | 안 고른 문항은 행이 없음(틀린 것으로 채점) |
 
 더한 까닭:
@@ -91,7 +95,7 @@ erDiagram
 - `qz_attempt_questions`: 응시자마다 문항·선택지 순서를 섞고, 새로 고침·재입장에도 같은 순서를 보여야 하므로 섞은 결과를 저장
 - `is_late`, `leave_count`: 지각 제출(0점)과 화면 이탈 횟수 기록. `criterion`·`evidence`·`evidence_source`·`origin`: 승인 조건(판단 기준, 자료 속 근거 문장, 출처)과 AI 초안 구분
 
-(빈 칸: ER 그림을 PDF에 넣을 이미지로 그리기.) 12/13 밤 `db/schema.sql`을 내보내며 실제 DB의 외래 키 11개와 대조함: 그림의 관계 9개는 모두 DB에 있음. 그림에 없는 외래 키 2개 `qz_contest_sources.setter_id → qz_profiles`, `qz_questions.setter_id → qz_profiles`(출제자 본인 확인용 열). 그림에 넣을지 학생이 정함. `qz_attempts ||--|{ qz_attempt_questions`의 「1개 이상」은 DB 제약이 아니라 응시 시작 RPC가 승인 문항 5~20개를 함께 만드는 것
+(빈 칸: ER 그림을 PDF에 넣을 이미지로 그리기.) 12/13 밤 `db/schema.sql`을 내보내며 실제 DB의 외래 키 11개와 대조함. 처음 그림에는 9개만 있어 빠진 2개(`qz_contest_sources.setter_id → qz_profiles`, `qz_questions.setter_id → qz_profiles`)를 넣었고, `qz_attempts`–`qz_attempt_questions`는 DB 제약대로 「0개 이상」(`o{`)으로 고침. 지금 그림의 관계 11개 = DB의 외래 키 11개
 
 ### 2.3 접근 제한 방식 (강의 7장 방식 + 8장 방식)
 
