@@ -55,6 +55,9 @@
     return t ? JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub : null;
   };
 
+  const EXPIRED_HELP = '출입증(JWT)이 만료됨(401 PGRST303). 이 결과는 쓰지 말고, 같은 창에서 새 탭으로 배포 앱 첫 화면을 한 번 열어 쿠키를 갱신한 뒤 이 탭에서 같은 명령을 다시 실행하세요.';
+  let expiredWarned = false;
+
   async function call(path, opt = {}) {
     const t = token();
     const r = await fetch(CONFIG.SB_URL + path, {
@@ -70,6 +73,11 @@
     const text = await r.text();
     let json = null;
     try { json = text ? JSON.parse(text) : null; } catch { /* 글 응답 */ }
+    // 출입증(JWT) 만료: 쿠키의 토큰은 매번 다시 읽지만, 쿠키 자체는 앱 화면을 새로 열어야(서버가) 갱신함(12/13 P6)
+    if (r.status === 401 && /PGRST303|JWT expired/.test(text) && !expiredWarned) {
+      expiredWarned = true;
+      console.warn(EXPIRED_HELP);
+    }
     return { status: r.status, text, json };
   }
   const get = (p, headers) => call(p, { headers });
@@ -109,7 +117,7 @@
       get(`/rest/v1/qz_contests?id=eq.${cid}&select=title,starts_at,ends_at`),
     ]);
     const bad = [q, s, c].find((r) => r.status !== 200);
-    if (bad) throw new Error(`준비 읽기 실패(${short(bad)})`);
+    if (bad) throw new Error(`준비 읽기 실패(${short(bad)})` + (bad.status === 401 && /PGRST303|JWT expired/.test(bad.text) ? ' → ' + EXPIRED_HELP : ''));
     return JSON.stringify({ q: q.json, s: s.json, c: c.json });
   }
   const sameAfter = async (cid, attack) => {
