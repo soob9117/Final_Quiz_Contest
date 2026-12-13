@@ -15,6 +15,9 @@ import StartAttempt from "./StartAttempt";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+// 이 화면의 서버 액션(AI 초안)은 OpenRouter를 20초까지 기다림. 함수가 그보다 먼저 끊기지 않게 30초로 둠(12/13 리뷰 R6)
+export const maxDuration = 30;
+
 export default async function ContestPage({ params }: PageProps<"/contests/[id]">) {
   const { id } = await params;
   if (!UUID.test(id)) notFound();
