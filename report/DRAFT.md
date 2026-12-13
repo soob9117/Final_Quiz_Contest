@@ -54,7 +54,7 @@
 
 | # | 대화 화면 | 세션 이름 | 시각 | 캡처 파일 |
 |---|---|---|---|---|
-| 1 | Playwright MCP로 배포 앱의 기능을 시험한 대화 | | | |
+| 1 | Playwright MCP로 배포 앱의 기능을 시험한 대화 | 기말 과제 퀴즈 앱 상태 검토 | 12/13 17:45~18:34 KST(PW-1~PW-9, 배포 `c83622f`). 로그인은 학생이 Playwright 창에서 직접 함. PW-7은 Playwright가 탭 전환 때 visibilitychange/blur를 만들지 않는 도구 한계가 있어, 이벤트를 직접 보내 셈·서버 기록 경로를 확인하고 실제 브라우저의 셈은 Brave 캡처(`TID-9_1213_ee74e75.png`, `p9_k2_p2_open_1213_ee74e75.png`)로 보완함 | 대화 화면 `PW-1_chat_1213_c83622f.png` ~ `PW-8_chat_1213_c83622f.png`(학생 저장). 앱 화면 `PW-1_page_…`, `PW-3-4_page_…`, `PW-7_setter_page_…`, `PW-8_page_1213_c83622f.png` |
 | 2 | Supabase MCP로 테이블과 접근 설정(RLS 정책, 테이블 권한)을 확인한 대화 | 온라인 퀴즈 대회 웹 앱 초기 설정 | 12/11 P4, 적용 직후(21:10 KST 무렵). `execute_sql` 6회(테이블·RLS, 정책, 테이블 권한, 열 권한, 함수 실행 권한, 트리거) | 핵심 `p4_02c_mcp_query_raw.png`(MCP 조회 원본: 테이블 단위 권한 쿼리와 출력). 보조 `p4_02a_mcp_check_rls.png`(테이블·RLS·정책 표), `p4_02b_mcp_check_grants.png`(권한 표, `correct_choice` 열 SELECT 없음) |
 | 3 | 클로드에게 시켜 Supabase MCP로 접근 설정을 바꾼 대화 | 온라인 퀴즈 대회 웹 앱 초기 설정 | 12/11 P4, `apply_migration` 4회. DB 기록 버전 20261211120812·120851·120916·121020(UTC) = 21:08~21:10 KST | 핵심 `p4_01b_mcp_apply_grant_rls.png`(`qz_grants_rls` 입력의 RLS 켜기 SQL과 `"success": true`). 보조 `p4_01a_mcp_apply_tables.png`(`qz_tables` 적용) |
 
