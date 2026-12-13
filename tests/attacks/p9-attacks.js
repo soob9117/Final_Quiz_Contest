@@ -11,6 +11,8 @@
  *    await P9.run('anon')      → 외부인 공격을 위험도 높은 순서로 실행하고 표를 찍음
  *    역할 이름: anon, player1, player2, player3, setter1, setter2
  *    await P9.run('setter1', ['A-58', 'A-59'])  → 고른 번호만 실행
+ * 4-1. 픽스처: 출제자 창의 「[시험] P9-…」 대회 화면에서 await P9.seed(승인 수, 초안 수)
+ *      (자료 → 문항 → 승인. 화면과 같은 권한 경로, K3 시간용의 광합성 자료·문항)
  * 5. 판정 칸이 「확인 필요」인 것(Z: 아무것도 안 바뀐 듯한 응답)은 출제자1 창의
  *    await P9.snapshot() (공격 전) → await P9.compare() (공격 뒤) 로 값이 그대로인지 확인함
  *
@@ -450,6 +452,92 @@
     for (const k of ['K1', 'K2']) console.log(k, localStorage.getItem('p9-snap-' + k) === (await contestState(K[k])) ? '그대로(통과)' : '바뀜(실패 → 증거 절차)');
   }
 
-  window.P9 = { CONFIG, run, ids, snapshot, compare };
-  console.log('P9 준비됨. CONFIG를 채웠는지 확인한 뒤 await P9.ids() 또는 await P9.run(\'역할\')');
+  // ── 픽스처 넣기(P9 준비, 12/13) ───────────────────────────
+  // 출제자 자기 창의 대회 화면(/contests/<id>)에서 실행: await P9.seed(승인 수, 초안 수)
+  // [시험] K3 시간용의 광합성 자료와 문항을 그대로 씀. 순서는 자료 → 문항(12/04 규칙, R-87)
+  // 화면과 같은 길만 씀: 자료 저장(qz_contest_sources) → 문항 넣기(qz_questions, origin manual) → 승인 RPC(qz_approve_question)
+  // 이 창의 로그인 세션과 publishable 키만 씀. 권한은 grant·RLS·트리거가 화면에서와 똑같이 검사함
+  const SEED_SOURCE = '식물은 잎의 엽록체에서 광합성을 한다. 광합성에는 빛과 물과 이산화탄소가 필요하다. 광합성을 하면 포도당과 산소가 만들어진다. 만들어진 산소는 잎의 기공을 통해 공기 중으로 나간다. 포도당은 식물이 자라는 데 필요한 에너지로 쓰인다. 뿌리는 땅속의 물을 흡수하여 잎까지 보낸다.';
+  const SEED_RULE = '자료의 문장과 같은 내용을 고른다';
+  const SEED_FROM = '직접 작성한 시험용 자료(광합성)';
+  // 앞 5개는 승인할 문항, 마지막 1개는 초안으로 남길 문항(K3 시간용과 같음)
+  const SEED_APPROVE = [
+    ['광합성은 식물의 어디에서 일어나는가?', ['잎의 엽록체', '뿌리', '줄기', '꽃'], 1, '식물은 잎의 엽록체에서 광합성을 한다.'],
+    ['광합성에 필요한 것은?', ['빛과 물과 이산화탄소', '산소와 질소', '흙과 소금', '포도당과 산소'], 1, '광합성에는 빛과 물과 이산화탄소가 필요하다.'],
+    ['광합성을 하면 무엇이 만들어지는가?', ['물과 흙', '포도당과 산소', '질소', '소금'], 2, '광합성을 하면 포도당과 산소가 만들어진다.'],
+    ['산소는 어디를 통해 공기 중으로 나가는가?', ['뿌리', '줄기', '잎의 기공', '꽃잎'], 3, '만들어진 산소는 잎의 기공을 통해 공기 중으로 나간다.'],
+    ['뿌리는 땅속의 무엇을 흡수하는가?', ['산소', '포도당', '빛', '물'], 4, '뿌리는 땅속의 물을 흡수하여 잎까지 보낸다.'],
+  ];
+  const SEED_DRAFT = ['포도당은 무엇으로 쓰이는가?', ['식물이 자라는 에너지', '뿌리의 흙', '잎의 색', '꽃의 향기'], 1, '포도당은 식물이 자라는 데 필요한 에너지로 쓰인다.'];
+
+  async function seed(approveCount, draftCount) {
+    if (!checkKey()) return;
+    const stop = (m) => { console.warn('seed 멈춤: ' + m); return false; };
+    if (![0, 1, 2, 3, 4, 5].includes(approveCount) || ![0, 1].includes(draftCount)) return stop('P9.seed(승인 수 0~5, 초안 수 0~1)');
+    const uid = me();
+    if (!uid) return stop('로그인하지 않은 창입니다. 출제자 창에서 실행하세요');
+    const m = location.pathname.match(/^\/contests\/([0-9a-f-]{36})$/i);
+    if (!m) return stop('대회 화면(/contests/<id>)에서 실행하세요');
+    const cid = m[1];
+
+    // 넣기 전 확인: 「[시험] P9-」 대회, 자기 대회, 시작 전, 문항 0개
+    const c = await get(`/rest/v1/qz_contests?id=eq.${cid}&select=title,setter_id,starts_at`);
+    const row = Array.isArray(c.json) ? c.json[0] : null;
+    if (c.status !== 200 || !row) return stop(`대회를 읽지 못함(${short(c)})`);
+    if (!row.title.startsWith('[시험] P9-')) return stop(`제목이 「[시험] P9-」로 시작하는 대회에만 넣습니다(지금: ${row.title})`);
+    if (row.setter_id !== uid) return stop('이 창 계정의 대회가 아닙니다');
+    if (new Date(row.starts_at) <= new Date()) return stop('이미 시작한 대회입니다');
+    const before = await rpc('qz_setter_questions', { p_contest_id: cid });
+    if (before.status !== 200 || !Array.isArray(before.json)) return stop(`문항 목록을 읽지 못함(${short(before)})`);
+    if (before.json.length) return stop(`이미 문항이 ${before.json.length}개 있어 겹치지 않게 넣지 않습니다`);
+    console.log(`seed 시작: ${row.title} / ${cid} / 승인 ${approveCount}개, 초안 ${draftCount}개`);
+
+    // ① 자료 저장(화면의 「자료 저장」과 같음: 있으면 고치고, 없으면 넣음)
+    const s = await get(`/rest/v1/qz_contest_sources?contest_id=eq.${cid}&select=source_text`);
+    if (s.status !== 200 || !Array.isArray(s.json)) return stop(`자료를 읽지 못함(${short(s)})`);
+    if (!s.json.length) {
+      const r = await post('/rest/v1/qz_contest_sources', { contest_id: cid, source_text: SEED_SOURCE });
+      if (!is.OK(r)) return stop(`자료를 넣지 못함(${short(r)})`);
+    } else if (s.json[0].source_text !== SEED_SOURCE) {
+      const r = await patch(`/rest/v1/qz_contest_sources?contest_id=eq.${cid}`, { source_text: SEED_SOURCE });
+      if (!is.OK(r)) return stop(`자료를 고치지 못함(${short(r)})`);
+    }
+    const s2 = await get(`/rest/v1/qz_contest_sources?contest_id=eq.${cid}&select=source_text`);
+    if (s2.json?.[0]?.source_text !== SEED_SOURCE) return stop('자료가 저장되지 않았습니다');
+    console.log('① 자료 저장함');
+
+    // ② 문항 넣기(화면의 「문항 저장」과 같음. 돌려받는 열 없이 넣음)
+    const list = SEED_APPROVE.slice(0, approveCount).concat(draftCount ? [SEED_DRAFT] : []);
+    for (const [body, choices, correct, evidence] of list) {
+      const r = await post('/rest/v1/qz_questions', {
+        contest_id: cid, body, choices, correct_choice: correct,
+        criterion: SEED_RULE, evidence, evidence_source: SEED_FROM, origin: 'manual',
+      });
+      if (!is.OK(r)) return stop(`문항을 넣지 못함: ${body} (${short(r)})`);
+    }
+    console.log(`② 문항 ${list.length}개 넣음(모두 초안)`);
+
+    // ③ 승인(화면의 「승인」과 같은 RPC)
+    const q = await rpc('qz_setter_questions', { p_contest_id: cid });
+    if (q.status !== 200 || !Array.isArray(q.json)) return stop(`문항 목록을 읽지 못함(${short(q)})`);
+    for (const [body] of SEED_APPROVE.slice(0, approveCount)) {
+      const found = q.json.find((x) => x.body === body);
+      if (!found) return stop(`넣은 문항을 찾지 못함: ${body}`);
+      const r = await rpc('qz_approve_question', { p_question_id: found.id });
+      if (!is.OK(r)) return stop(`승인하지 못함: ${body} (${short(r)})`);
+    }
+
+    // 결과: 화면과 같은 RPC로 다시 읽어 셈
+    const after = await rpc('qz_setter_questions', { p_contest_id: cid });
+    const rows = (after.json || []).map((x) => ({ 상태: x.approved ? '승인' : '초안', id: x.id, 본문: x.body }));
+    console.table(rows);
+    const a = rows.filter((x) => x.상태 === '승인').length;
+    const d = rows.length - a;
+    const ok = a === approveCount && d === draftCount;
+    console.log(`③ 결과: 승인 ${a}개, 초안 ${d}개 → ${ok ? '기대와 같음' : '기대와 다름(화면을 새로 고쳐 확인)'}`);
+    return ok;
+  }
+
+  window.P9 = { CONFIG, run, ids, snapshot, compare, seed };
+  console.log('P9 준비됨. CONFIG를 채웠는지 확인한 뒤 await P9.ids(), await P9.run(\'역할\') 또는 await P9.seed(승인 수, 초안 수)');
 })();
