@@ -178,6 +178,8 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 |---|---|
 | | |
 
+- 보안 메모(12/13): P9 준비 중 학생의 안내 실수로 OpenRouter 키의 앞부분이 Claude Code 대화에 남았음. 같은 날 키를 새로 발급해 `.env.local`과 Vercel 환경 변수를 바꾸고(새 배포 `240145b`) 옛 키는 OpenRouter에서 삭제함. 새 키로 AI 초안을 눌러 401이 아닌 429(무료 모델 사용량 제한)를 확인함(`p8_key_rotated_ai_check.png`). 커밋 기록 전체에 키 문자열 없음(`git log -p --all | grep -c "sk-or-v1"` → 0)
+
 ---
 
 ## 3. 결론: 배운 점, 느낀 점, 다짐한 점 (공고 3.3절 8번)
