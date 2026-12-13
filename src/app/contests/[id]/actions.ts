@@ -175,6 +175,16 @@ async function aiDraft(
     return { message: "막힘: 대회가 시작되어 AI 초안을 만들 수 없습니다.", values };
   }
 
+  // 크레딧 보호(12/13 리뷰 S1): 이 대회의 문항(초안+승인)이 20개 이상이면 AI를 부르지 않음. 새 테이블 없이 개수만 셈
+  const { count, error: countError } = await supabase
+    .from("qz_questions")
+    .select("id", { count: "exact", head: true })
+    .eq("contest_id", contestId);
+  if (countError) return failed("문항 수를 확인하지 못했습니다");
+  if ((count ?? 0) >= 20) {
+    return { message: "막힘: 이 대회의 문항이 20개 이상이라 AI 초안을 더 만들 수 없습니다.", values };
+  }
+
   const source = text(formData, "source");
   if (source.trim() === "") return failed("자료가 비어 있어 초안을 만들 수 없습니다");
 

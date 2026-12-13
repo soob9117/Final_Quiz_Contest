@@ -467,7 +467,7 @@ T-4와 RPC `qz_approve_question`이 함께 씀. 어긴 규칙의 설명을 배�
 | 문항 저장(`question-save`) | 4개 선택지, 정답 1~4 모양 확인. 같이 온 `source-text`가 저장된 자료와 다르면 자료부터 저장(7.2절) | grant + RLS + check + T-3·T-4 |
 | 초안 삭제 | 자기 대회·시작 전·초안인지 확인 | grant + RLS(`using`) + T-4 [D-06 개정] |
 | 출제자 문항 목록 | 출제자인지 확인 | `qz_setter_questions` |
-| AI 초안 | 출제자·자기 대회·시작 전인지 확인. 자료를 읽어 OpenRouter 호출(시간 제한 20초). 응답 JSON을 검사(5개, 선택지 4개, 정답 1~4). 실패하면 `result`에 「실패: …. 위 칸에 손으로 문항을 넣어 주세요」 | 성공하면 `origin='ai'`로 5개 insert. grant + RLS + T-4. 승인은 손으로 넣은 문항과 같은 검사 [R-57, R-73, D-11] |
+| AI 초안 | 출제자·자기 대회·시작 전인지 확인. 그 대회의 문항(초안+승인)이 20개 이상이면 OpenRouter를 부르지 않고 「막힘」(크레딧 보호, 12/13 리뷰 S1). 자료를 읽어 OpenRouter 호출(시간 제한 20초). 응답 JSON을 검사(5개, 선택지 4개, 정답 1~4). 실패하면 `result`에 「실패: …. 위 칸에 손으로 문항을 넣어 주세요」 | 성공하면 `origin='ai'`로 5개 insert. grant + RLS + T-4. 승인은 손으로 넣은 문항과 같은 검사 [R-57, R-73, D-11] |
 | 승인 | - | `qz_approve_question` |
 | 응시 시작 / 화면 / 제출 / 이탈 | 로그인 확인 | `qz_start_attempt` / `qz_get_attempt` / `qz_submit_attempt` / `qz_record_leave` |
 | 순위표 / 내 답안 / 응시 목록 | - | `qz_leaderboard` / `qz_my_answers` / `qz_list_attempts` |
