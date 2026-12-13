@@ -91,7 +91,7 @@ erDiagram
 - `qz_attempt_questions`: 응시자마다 문항·선택지 순서를 섞고, 새로 고침·재입장에도 같은 순서를 보여야 하므로 섞은 결과를 저장
 - `is_late`, `leave_count`: 지각 제출(0점)과 화면 이탈 횟수 기록. `criterion`·`evidence`·`evidence_source`·`origin`: 승인 조건(판단 기준, 자료 속 근거 문장, 출처)과 AI 초안 구분
 
-(빈 칸: ER 그림을 PDF에 넣을 이미지로 그리기. 실제 DB와 같은지 Supabase MCP `list_tables`로 다시 확인 — TEST-PLAN R-95·R-96·R-98, 12/13 밤 (나))
+(빈 칸: ER 그림을 PDF에 넣을 이미지로 그리기.) 12/13 밤 `db/schema.sql`을 내보내며 실제 DB의 외래 키 11개와 대조함: 그림의 관계 9개는 모두 DB에 있음. 그림에 없는 외래 키 2개 `qz_contest_sources.setter_id → qz_profiles`, `qz_questions.setter_id → qz_profiles`(출제자 본인 확인용 열). 그림에 넣을지 학생이 정함. `qz_attempts ||--|{ qz_attempt_questions`의 「1개 이상」은 DB 제약이 아니라 응시 시작 RPC가 승인 문항 5~20개를 함께 만드는 것
 
 ### 2.3 접근 제한 방식 (강의 7장 방식 + 8장 방식)
 
