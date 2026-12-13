@@ -492,17 +492,17 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 
 | # | 지적 요약 | 확인 방법 | 결과 | 날짜 | 비고 |
 |---|---|---|---|---|---|
-| S1 | AI 초안 호출 횟수 제한 없음 | | 결정 전 | | |
+| S1 | AI 초안 호출 횟수 제한 없음 | 학생 결정(12/13) | 고침 | 12/13 | `972f9a4`: 대회의 문항(초안+승인)이 20개 이상이면 OpenRouter를 부르기 전에 「막힘」. 초안을 지우면 다시 부를 수 있음은 보고서 2.8절 한계 |
 | S2 | 깃허브 로그인 `redirectTo`를 Host 머리글로 만듦. Redirect URLs가 넓으면 위험 | 학생이 대시보드 Authentication → URL Configuration 확인 | 대시보드로 확인, 문제 없음 | 12/13 | Site URL `https://quiz-contest-soob9117.vercel.app`. Redirect URLs는 `https://quiz-contest-soob9117.vercel.app/auth/callback`, `http://localhost:3000/auth/callback` 2개뿐이고 와일드카드 없음. 목록에 없는 주소는 Supabase가 받지 않고 Site URL로 돌려보냄(`p6_s2_redirect_urls.png`). 코드는 고치지 않음 |
 | S3 | 훅은 이메일·익명 가입만 막음. 다른 가입 경로는 대시보드 설정에 달림 | 학생이 대시보드 Authentication → Sign In / Providers 확인 | 대시보드로 확인, 문제 없음 | 12/13 | 켜짐은 Email, GitHub 2개뿐. Phone, SAML 2.0, Web3 Wallet, Apple~Zoom OAuth 모두 꺼짐(`p6_s3_providers.png`, `p6_s3_providers_2.png`). Custom Providers가 비어 있다는 것은 학생 진술(캡처에는 제목만 보임). Email은 켜져 있으나 Before User Created 훅이 이메일 가입을 403으로 막음(12/12 A-15-OTP, A-15-전화 행) |
-| S4 | 출제자가 REST로 대회를 무제한 개최, 삭제 없음 | | 결정 전 | | |
-| S5 | 외부인이 `qz_contests.setter_id`를 읽음 | | 결정 전 | | |
-| R1 | `logout`이 `/`·`/onboarding`에만 있음(PRD와 DESIGN이 다름) | | 결정 전 | | |
-| R2 | AI 실패 안내는 「아래 칸」인데 입력 칸이 위에 있음 | 학생이 화면 확인(배포 240145b) | 지적이 맞음, 결정 전 | 12/13 | `p8_key_rotated_ai_check.png` |
-| R3 | F5·주소창·개발자 도구로도 이탈이 셀 수 있음 | | 결정 전 | | |
-| R4 | 예전 탭의 응시 시작을 제출 뒤 누르면 「막힘」 대신 「제출: 이미 낸 응시입니다」 | | 결정 전 | | |
-| R5 | 고른 답이 서버에 없어 F5 하면 사라짐 | | 결정 전 | | |
-| R6 | `maxDuration` 없음 | | 결정 전 | | |
+| S4 | 출제자가 REST로 대회를 무제한 개최, 삭제 없음 | 학생 결정(12/13) | 고치지 않음 | 12/13 | 보고서 2.8절 한계 |
+| S5 | 외부인이 `qz_contests.setter_id`를 읽음 | 학생 결정(12/13) | 고치지 않음 | 12/13 | 보고서 2.8절 한계 |
+| R1 | `logout`이 `/`·`/onboarding`에만 있음(PRD와 DESIGN이 다름) | 학생 결정(12/13) | 고침 | 12/13 | `6115c5d`: 레이아웃 위쪽 `LogoutBar`에 하나만 둠(로그인했을 때만). AuthBox·onboarding의 단추는 뺌. PRD 4장·DESIGN 7장도 맞춤 |
+| R2 | AI 실패 안내는 「아래 칸」인데 입력 칸이 위에 있음 | 학생이 화면 확인(배포 240145b) | 고침 | 12/13 | `p8_key_rotated_ai_check.png`. `8a8716f`: 「위 칸에 손으로…」, DESIGN 문구도 맞춤 |
+| R3 | F5·주소창·개발자 도구로도 이탈이 셀 수 있음 | 학생 결정(12/13) | 고치지 않음 | 12/13 | D-17과 연결. 보고서 2.8절 한계 |
+| R4 | 예전 탭의 응시 시작을 제출 뒤 누르면 「막힘」 대신 「제출: 이미 낸 응시입니다」 | 공고 2.4절·2.6.6항 대조 | 고침 | 12/13 | `e7dd231`: 이미 낸 응시면 응시 화면으로 보내지 않고 「막힘: 이미 낸 응시입니다…」. DESIGN도 맞춤 |
+| R5 | 고른 답이 서버에 없어 F5 하면 사라짐 | 공고 2.2절 4번 대조 | 고치지 않음 | 12/13 | 위반 아님(같은 응시를 이어 풀게만 정함). 사용성 문제로 보고서 2.8절 한계 |
+| R6 | `maxDuration` 없음 | 학생 결정(12/13) | 고침 | 12/13 | `b9cdac6`: 대회 화면 `maxDuration = 30` |
 | R7 | 성공 안내가 「저장:」 등으로 시작(위반 아님) | | 고치지 않음 | 12/13 | 공고는 제출·지각·막힘·AI 실패 4가지만 첫 낱말을 정함 |
 
 ---
