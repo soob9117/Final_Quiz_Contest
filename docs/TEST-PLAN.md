@@ -162,7 +162,7 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 | R-03 | 필수 | 화면: 시크릿 창으로 첫 화면·대회 화면·순위표 / 콘솔 A-01~A-05 | 세 화면은 보이고 그 밖의 데이터는 G | 통과 | 12/13 | 26f48bc, c83622f, ee74e75 | 이미 있는 결과로 채움(12/13 밤 P10a, 새로 실행하지 않음). 화면: TID-1(`TID-1_1213_26f48bc.png`), TID-5(`TID-5_1213_26f48bc.png`), PW-1(`PW-1_page_1213_c83622f.png`). 콘솔 A-01~A-05 통과(P9 외부인, `p9_run_anon_1213_ee74e75.png`·`.log`) |
 | R-04 | 필수 | 콘솔 A-42, A-43, A-78 / 화면에 역할 바꾸기 기능 없음 | G, B | 통과 | 12/13 | ee74e75 | 이미 있는 결과로 채움(12/13 밤 P10a, 새로 실행하지 않음). 콘솔 A-42·A-43·A-78 통과(P9). 화면: 역할을 바꾸는 단추·화면 없음(첫 화면 `TID-3_1213_26f48bc.png`), `/onboarding`에 「역할은 한 번 고르면 바꿀 수 없습니다.」(`p6_02_onboarding.png`) |
 | R-05 | 권장 | 화면: 깃허브 새 계정 첫 로그인 → `/onboarding`. 채점용 계정은 `/onboarding`이 나오지 않음 | 깃허브 사용자는 한 번 고르고, 다시 로그인하면 역할 선택이 안 나옴 | 일부 통과 | 12/12, 12/13 | 641fb43, 26f48bc | 이미 있는 결과로 채움(12/13 밤 P10a, 새로 실행하지 않음). 깃허브 첫 로그인 → `/onboarding`(`p6_02_onboarding.png`). 채점용 계정은 로그인 뒤 바로 첫 화면(`TID-3_1213_26f48bc.png` 출제자1, `TID-11_1213_26f48bc.png` 응시자3). 깃허브 계정으로 다시 로그인했을 때 역할 선택이 안 나오는 캡처는 없음(12/13 밤 찍을 예정) |
-| R-06 | 권장 | MCP: `select user_id, display_name, role from qz_profiles` (조회만) | 역할이 `role` 열에 `setter`/`player`로 저장됨 | | | | |
+| R-06 | 권장 | MCP: `select user_id, display_name, role from qz_profiles` (조회만) | 역할이 `role` 열에 `setter`/`player`로 저장됨 | 통과 | 12/13 | - | 12/13 20:40 무렵 KST, 세션 「기말 과제 퀴즈 앱 보고서 작성」, Supabase MCP 읽기만(바꾼 것 없음). `select display_name, role from qz_profiles` → 6행: 응시자1·응시자2·응시자3 `player`, soob9117(깃허브)·출제자1·출제자2 `setter` |
 | R-07 | 권장 | 화면: 출제자1이 자기 대회 화면 / 콘솔 A-57 | `start-attempt` 없음. 콘솔 B | 통과 | 12/12, 12/13 | ae37c85, 26f48bc, ee74e75 | 이미 있는 결과로 채움(12/13 밤 P10a, 새로 실행하지 않음). 출제자1 자기 대회 화면 표지 ①에 `start-attempt` 없음(`p7_21_setter_markers.png`, `TID-7_1213_26f48bc.png`). 콘솔 A-57 통과(P9) |
 
 ### 3.2 대회와 응시 [2.2절]
@@ -192,7 +192,7 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 | R-28 | 필수 | 콘솔 A-25, A-37 | 시각을 브라우저가 정할 길이 없음(G, N) | 통과 | 12/13 | ee74e75 | 이미 있는 결과로 채움(12/13 밤 P10a, 새로 실행하지 않음). 콘솔 A-25·A-37 통과(P9) |
 | R-29 | 필수 | B-3·B-4 | 맞힌 수(3) = `my-score` | 통과 | 12/12 | fd15107 | 학생이 직접 시험(배포 fd15107, `[시험] K1 문항용` 끝남·공개 뒤). 응시자1: 맞음 3개(`p7_41`) = `my-score` 3. 학생이 직접 시험(배포 fd15107, `[시험] K2 AI 초안용` 22:20~23:00). 응시자1: 공개 뒤 맞음 3개 = 점수 3(`p7_49b_after_2305.png`) |
 | R-30 | 권장 | 화면: K2에 응시자1·응시자3이 같은 점수, 다른 풀이 시간으로 제출 | 시간이 짧은 사람이 위 | 통과 | 12/12 | fd15107 | 학생이 직접 시험(배포 fd15107, `[시험] K2 AI 초안용` 22:20~23:00). 응시자3 3점 138초, 응시자1 3점 226초 → 순위표 1 응시자3, 2 응시자1(`p7_47_k2_rank_tie.png`) |
-| R-31 | 권장 | MCP: 응시자1 응시의 `started_at`, `submitted_at` 조회 → 순위표 `elapsed`와 비교 | `elapsed` = 차이의 초 단위 버림 | | | | |
+| R-31 | 권장 | MCP: 응시자1 응시의 `started_at`, `submitted_at` 조회 → 순위표 `elapsed`와 비교 | `elapsed` = 차이의 초 단위 버림 | 통과 | 12/13 | c83622f | 12/13 20:40 무렵 KST, 세션 「기말 과제 퀴즈 앱 보고서 작성」, Supabase MCP 읽기만(바꾼 것 없음). PW 응시용 응시자1 응시 `c4a9a53d…`: `started_at` 2026-12-13 09:28:50.466215+00, `submitted_at` 09:29:52.696262+00, `floor(차이 초)` = 62, `score` 2, `is_late` false. 순위표 `elapsed` 62(`PW-8_page_1213_c83622f.png`, PW-9)와 같음 |
 | R-32 | 권장 | 화면: K2에서 응시자1과 응시자3의 문항 순서·선택지 순서 비교 | 다름(5문항이면 우연히 같을 확률이 있으므로 다르면 통과, 같으면 다른 응시자로 한 번 더) | 통과 | 12/12 | fd15107 | 학생이 직접 시험(배포 fd15107, `[시험] K2 AI 초안용` 22:20~23:00). 응시 화면 문항 순서: 응시자3 「산소는…」로 시작(`p7_44_k2_attempt_p3.png`), 응시자1 「광합성을 하면…」로 시작(`p7_45_k2_attempt_p1.png`). 같은 문항의 선택지 순서도 다름(예: 「광합성을 하면…」 응시자3 소금·물과 흙·포도당과 산소·질소, 응시자1 물과 흙·질소·포도당과 산소·소금) |
 | R-33 | 권장 | PW-7 | 다른 탭에 갔다 오면 1 늘어남 | 일부 통과 | 12/12 | 9bd91fc | 학생이 직접 시험(배포 9bd91fc, `[시험] K1 문항용` 19:50~21:50, 승인 5개). 응시자1: 다른 탭에 갔다 오면 응시 화면이 「1번 벗어났습니다」(학생 진술, `p7_31`). 출제자 목록은 응시자1·응시자2 모두 3(`p7_36`) — 12/12 코드 확인: 개발자 도구·캡처 도구로 포커스가 옮겨 가도 `blur`로 1번씩 셈. 어느 것이 더 세어졌는지는 기록이 없어 모름. PW-7은 실행하지 않음 |
 | R-34 | 권장 | PW-7 | 이탈해도 응시를 계속할 수 있음 | 통과 | 12/12 | 9bd91fc | 학생이 직접 시험(배포 9bd91fc, `[시험] K1 문항용` 19:50~21:50, 승인 5개). 응시자1이 이탈한 뒤에도 계속 풀어 제출함(`p7_32`) |
@@ -239,7 +239,7 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 | R-60 | 권장 | 화면 + 콘솔 A-66: 근거가 자료에 없음 / 공백·줄바꿈만 다름 / 마침표만 다름 | 없음 「막힘」, 공백 차이는 승인, 마침표 차이는 「막힘」(D-08) | 일부 통과 | 12/12 | ae37c85 | 학생이 직접 시험(배포 ae37c85, 출제자1, `[시험] K1 문항용`). 근거가 자료에 없음 → 「막힘: 근거 문장이 자료에 없음」(`p7_24a_block_evidence.png`, 바닥글이 화면 밖). 공백·마침표 차이, 콘솔 A-66은 실행하지 않음 |
 | R-61 | 권장 | 화면 + 콘솔 A-67: 출처 칸이 공백뿐 | 「막힘」 | 일부 통과 | 12/12 | ae37c85 | 학생이 직접 시험(배포 ae37c85, 출제자1, `[시험] K1 문항용`). 출처 칸을 비움 → 「막힘: 근거 출처 필요」(`p7_24b_block_source.png`, 이 캡처는 승인 문항 0개일 때 찍힘). 공백뿐인 출처, 콘솔 A-67은 실행하지 않음 |
 | R-62 | 권장 | 화면 + 콘솔 A-68: 「A」와 「a 」 | 「막힘」(D-09) | 일부 통과 | 12/12 | ae37c85 | 학생이 직접 시험(배포 ae37c85, 출제자1, `[시험] K1 문항용`). 선택지 1·2가 같음 → 「막힘: 선택지가 서로 달라야 함」(`p7_24c_block_same_choice.png`, 바닥글이 화면 밖). 「A」와 「a 」, 콘솔 A-68은 실행하지 않음 |
-| R-63 | 권장 | MCP: `qz_questions`의 `criterion`, `evidence`, `evidence_source`와 `qz_contest_sources.source_text` 조회 | 저장돼 있음 | | | | |
+| R-63 | 권장 | MCP: `qz_questions`의 `criterion`, `evidence`, `evidence_source`와 `qz_contest_sources.source_text` 조회 | 저장돼 있음 | 통과 | 12/13 | - | 12/13 20:40 무렵 KST, 세션 「기말 과제 퀴즈 앱 보고서 작성」, Supabase MCP 읽기만(바꾼 것 없음). PW 응시용 대회 문항 5개(승인, `origin` manual): `criterion` 18자, `evidence` 21~30자(예 「식물은 잎의 엽록체에서 광합성을 한다.」), `evidence_source` 18자, `qz_contest_sources.source_text` 155자, 문항마다 `position(evidence in source_text) > 0` true |
 | R-64 | 여유 | 시험 대상 아님(AI 초안 품질은 채점하지 않음) | - | | | | |
 
 ### 3.6 화면 요소 위치와 채점용 표지 [2.6절]
@@ -277,14 +277,14 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 | # | 우선 | 시험 방법 | 기대 결과 | 결과 | 날짜 | build-sha | 비고 |
 |---|---|---|---|---|---|---|---|
 | R-90 | 필수 | 화면: 배포 주소가 Vercel Production | Next.js 앱이 열림 | 통과 | 12/13 | 3a008bb | 이미 있는 결과로 채움(12/13 밤 P10a, 새로 실행하지 않음). 배포 주소 `https://quiz-contest-soob9117.vercel.app`에서 앱이 열림(모든 배포 캡처의 주소창, 12/13 밤 curl 응답에 바닥글). Vercel 대시보드의 Production 화면 캡처는 없음 |
-| R-91 | 권장 | 코드: 서버 클라이언트가 publishable 키 + 쿠키 세션만 씀 / 4장 공격 시험 | secret 키 사용 없음, DB 단독으로도 막힘 | | | | |
-| R-92 | 필수 | 콘솔 A-79 / 터미널 A-80 | 키 없음 | | | | |
+| R-91 | 권장 | 코드: 서버 클라이언트가 publishable 키 + 쿠키 세션만 씀 / 4장 공격 시험 | secret 키 사용 없음, DB 단독으로도 막힘 | 통과 | 12/13 | 2b28211(저장소) | 12/13 20:45 무렵 KST, 같은 세션. `grep -rnE "SERVICE_ROLE|service_role|SECRET_KEY|sb_secret_|createClient\(|createServerClient\(|createBrowserClient\(|process\.env\.[A-Z_]*SUPABASE[A-Z_]*" src`(같은 명령의 `git log -1 --oneline` = 2b28211): Supabase 클라이언트를 만드는 곳은 `src/lib/supabase/server.ts`, `src/proxy.ts` 2곳뿐이고 둘 다 `createServerClient(NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)`(`@supabase/ssr`, 쿠키 세션). `service_role`·`sb_secret_`·`SECRET_KEY` 0건. DB 단독으로 막히는지는 4장 공격 시험(R-54) |
+| R-92 | 필수 | 콘솔 A-79 / 터미널 A-80 | 키 없음 | 통과 | 12/13 | ee74e75, 2b28211(저장소) | 콘솔 A-79 통과(P9, ee74e75), 터미널 A-80 통과(12/13 밤, 위 A-80 행) |
 | R-93 | 필수 | B-7 + 채점용 계정 이메일 로그인(사용자 입력) | 둘 다 로그인됨 | 통과 | 12/12, 12/13 | 641fb43, 26f48bc, ee74e75 | 이미 있는 결과로 채움(12/13 밤 P10a, 새로 실행하지 않음). B-7(깃허브) + 채점용 계정 이메일 로그인(사용자 직접 입력): 출제자1 `TID-3_1213_26f48bc.png`, 응시자1 `TID-9_1213_ee74e75.png`, 응시자3 `TID-11_1213_26f48bc.png` |
 | R-94 | 필수 | 코드: `db/schema.sql`에 테이블·제약·정책·함수가 있음(P12-1) | 있음 | | | | |
-| R-95 | 필수 | MCP `list_tables` | 이 앱 테이블이 모두 `qz_`로 시작 | | | | |
-| R-96 | 필수 | MCP `list_tables`(열 포함) | 2.7.3항 이름이 그대로 있음, `qz_profiles.role`이 제자리 | | | | |
+| R-95 | 필수 | MCP `list_tables` | 이 앱 테이블이 모두 `qz_`로 시작 | 통과 | 12/13 | - | 12/13 20:40 무렵 KST, 세션 「기말 과제 퀴즈 앱 보고서 작성」, Supabase MCP 읽기만(바꾼 것 없음). `list_tables`(public): 7개 `qz_profiles, qz_contests, qz_contest_sources, qz_questions, qz_attempts, qz_attempt_questions, qz_responses` 모두 `qz_`로 시작, 모두 `rls_enabled: true`. 그 밖의 public 테이블 없음 |
+| R-96 | 필수 | MCP `list_tables`(열 포함) | 2.7.3항 이름이 그대로 있음, `qz_profiles.role`이 제자리 | 통과 | 12/13 | - | 12/13 20:40 무렵 KST, 세션 「기말 과제 퀴즈 앱 보고서 작성」, Supabase MCP 읽기만(바꾼 것 없음). `list_tables`(열 포함): 2.7.3항 이름 `qz_profiles`, `qz_contests`, `qz_questions`, `qz_attempts`, `qz_responses`가 그대로 있고 `qz_profiles.role`(check `setter`/`player`)이 제자리 |
 | R-97 | 필수 | 코드: README.md | 더한 테이블·열이 적혀 있음 | | | | |
-| R-98 | 필수 | MCP `list_tables`(열 포함) | 필수 열이 모두 있음 | | | | |
+| R-98 | 필수 | MCP `list_tables`(열 포함) | 필수 열이 모두 있음 | 통과 | 12/13 | - | 12/13 20:40 무렵 KST, 세션 「기말 과제 퀴즈 앱 보고서 작성」, Supabase MCP 읽기만(바꾼 것 없음). `list_tables`(열 포함)를 DESIGN 3.1절 굵은 열(공고 2.7.3항)과 비교: profiles `user_id, display_name, role` / contests `id, setter_id, title, starts_at, ends_at` / questions `id, contest_id, body, choices, correct_choice, approved` / attempts `id, contest_id, player_id, started_at, submitted_at, score` / responses `attempt_id, question_id, choice` 모두 있음 |
 
 ### 3.8 결정 사항 (D-01~D-29)
 
@@ -487,7 +487,7 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 | # | 우선 | 창·도구 | 방법 | 기대 | 결과 | 날짜 | build-sha | 비고 |
 |---|---|---|---|---|---|---|---|---|
 | A-79 | 필수 | 시크릿 콘솔 | `for (const s of document.scripts) if (s.src) { const t = await (await fetch(s.src)).text(); if (/sb_secret_|service_role|sk-or-/.test(t)) console.log('발견', s.src); }` (여러 화면에서) | 「발견」 없음 | 통과 | 12/13 | ee74e75 | 학생이 직접 실행(시크릿 창 P1). 로그 `p9_run_anon_1213_ee74e75.log`, 캡처 `p9_run_anon_1213_ee74e75.png`·`_b.png`: 「발견」 없음(배포 첫 화면의 스크립트) |
-| A-80 | 필수 | 터미널 | `git log -p --all \| grep -nE 'sb_secret_\|service_role\|sk-or-'` 와 같은 터미널의 `git log -1 --oneline` | 출력 없음 | | | | |
+| A-80 | 필수 | 터미널 | `git log -p --all \| grep -nE 'sb_secret_\|service_role\|sk-or-'` 와 같은 터미널의 `git log -1 --oneline` | 출력 없음 | 통과 | 12/13 | 2b28211(저장소) | 12/13 20:45 무렵 KST, 같은 세션. 같은 터미널 `git log -1 --oneline` = `2b28211`. `git log -p --all | grep -nE 'sb_secret_|service_role|sk-or-'` → 53줄. 기대(「출력 없음」)와 달리 줄이 나왔으나, 모두 문서 설명(「secret 키(옛 이름 service_role 키)」 등)과 검사 코드의 접두어 글자(`/^(sk-or-|sb_secret_)/`, A-79·A-80 행 자체)임. 키 모양(`sb_secret_` 뒤 16자 이상, `sk-or-v1-` 뒤 16자 이상, `sk-or-` 뒤 20자 이상) 줄 0. 출력은 값을 가려 확인함. 기대 문구는 「키 값 없음」으로 읽음 |
 | A-81 | 권장 | 창 A → 창 C | 출제자1 창 Network 탭에서 `ai-draft` 요청을 「Copy as fetch」 → 응시자1 창 콘솔에서 실행 | 응답이 「막힘」, 초안이 늘지 않음 | | | | |
 | A-82 | 권장 | 창 A | 본문 `<img src=x onerror="console.log('XSS')">`인 초안 저장 → 대회 화면 | 글자로 보이고 콘솔에 `XSS` 없음 | | | | |
 | A-83 | 여유 | 다른 사이트 콘솔 | `https://example.com` 콘솔에서 A-81의 fetch를 배포 주소로 실행 | CORS·Origin 검사로 실패, 초안이 늘지 않음 | | | | |
@@ -628,8 +628,8 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 
 | # | 우선 | 시험 | 방법 | 기대 결과 | 결과 | 날짜 | 비고 |
 |---|---|---|---|---|---|---|---|
-| M-1 | 필수 | 테이블과 접근 설정 확인 | `list_tables`, `pg_policies`, `information_schema.role_table_grants`·`column_privileges` 조회 | DESIGN 4.2·4.4절과 같음. `correct_choice`에 anon·authenticated SELECT 없음 | | | |
-| M-2 | 필수 | 접근 설정 바꾸기 | 마이그레이션(P4-2, 또는 P9에서 찾은 허점 고침)을 클로드에게 시켜 Supabase MCP로 적용. 같은 SQL이 `supabase/migrations/`에 있음 | 적용 뒤 M-1을 다시 해 바뀐 것을 확인. 거절 여부는 4장 콘솔로 다시 시험 | | | |
+| M-1 | 필수 | 테이블과 접근 설정 확인 | `list_tables`, `pg_policies`, `information_schema.role_table_grants`·`column_privileges` 조회 | DESIGN 4.2·4.4절과 같음. `correct_choice`에 anon·authenticated SELECT 없음 | 통과 | 12/11, 12/13 | 12/11 세션 「온라인 퀴즈 대회 웹 앱 초기 설정」 P4 적용 직후(21:10 KST 무렵) `execute_sql` 6회(「Supabase 사용함 6회」). 12/13 밤 클로드가 캡처를 열어 확인: `p4_02c_mcp_query_raw.png` = MCP 조회 원본(Project ID, 「③ anon / authenticated의 테이블 단위 권한」 쿼리와 출력: anon은 `qz_contests` SELECT만, `qz_questions`의 authenticated 테이블 단위는 DELETE만). `p4_02a_mcp_check_rls.png` = 조회 뒤 클로드가 정리한 표(7개 테이블 RLS 모두 true, 정책 12개). `p4_02b_mcp_check_grants.png` = 정리한 권한 표(`qz_questions` 열 단위 SELECT에 `correct_choice` 없음). 02a·02b는 도구 출력이 아니라 클로드의 정리 글임. 보충(12/13 20:50 무렵 KST, 이 세션 MCP 읽기만): `information_schema.column_privileges`에서 `qz_questions.correct_choice`의 anon·authenticated 권한 = authenticated `INSERT`, `UPDATE` 2행뿐, SELECT 없음 |
+| M-2 | 필수 | 접근 설정 바꾸기 | 마이그레이션(P4-2, 또는 P9에서 찾은 허점 고침)을 클로드에게 시켜 Supabase MCP로 적용. 같은 SQL이 `supabase/migrations/`에 있음 | 적용 뒤 M-1을 다시 해 바뀐 것을 확인. 거절 여부는 4장 콘솔로 다시 시험 | 통과 | 12/11 | 12/11 세션 「온라인 퀴즈 대회 웹 앱 초기 설정」 P4, 클로드가 `apply_migration` 4회(`qz_tables`, `qz_private_triggers`, `qz_grants_rls`, `qz_rpc`). 12/13 밤 클로드가 캡처를 열어 확인: `p4_01b_mcp_apply_grant_rls.png` = `qz_grants_rls` 입력(「7개 테이블 모두 RLS 켜기」 `alter table public.qz_… enable row level security;` 7줄)과 출력 `"success": true`, 그 앞 `20261211180200_qz_grants_rls.sql` 읽음. `p4_01a_mcp_apply_tables.png` = `qz_tables` 입력(외래 키 인덱스)과 `"success": true`, 뒤이어 「Supabase 사용함 6회」(M-1 조회). 같은 SQL은 `supabase/migrations/20261211180000~180300_*.sql`에 있음. 적용 뒤 M-1 조회로 바뀐 것을 확인했고, 거절은 4장 콘솔(P9)로 시험함 |
 | M-3 | 권장 | 보안 권고 | `get_advisors`(security) | 경고 없음, 또는 남은 경고마다 까닭을 비고에 적음 | | | |
 
 - M-1~M-3의 결과로 "막혔다"고 판정하지 않음. 거절 판정은 4장(브라우저 콘솔)으로만 함
