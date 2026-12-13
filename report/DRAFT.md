@@ -153,6 +153,28 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 | **다.** 고친 커밋 번호 | 3d652c1(`next.config.ts`에서 `cacheComponents`·`partialPrefetching`을 빼고, 그것에만 필요했던 `instant = false`, `io()`, `/onboarding`의 Suspense를 뺌). 고치기 전 상태 커밋은 4ab2e0d |
 | **다.** 고친 뒤 다시 확인한 결과 | 클로드가 내장 브라우저로 배포 3d652c1을 로그아웃 상태로 열어 첫 화면 → `[시험] K1 문항용` 링크 → 새로 고침 없이 실행(링크 전에 심은 `window.__checkTid`가 남아 있어 같은 문서임을 확인): `① 이 화면에 있는 공고 표지 2개: build-sha, submitter`, `② 공고에 없는 이름(오타 의심) 0개: 없음`, `h1: [시험] K1 문항용`, `build-sha: 3d652c1`. 함께 바뀐 점: 로그아웃 상태의 `/contests/new`·`/onboarding`이 본문 속 이동이 아니라 307로 `/login?next=…`에 감, 없는 대회는 404. **학생이 직접 재시험(배포 3d652c1)**: 시크릿 창·로그아웃, 첫 화면 → `[시험] K1 문항용` 링크 → 새로 고침 없이 점검 코드 → `① 이 화면에 있는 공고 표지 2개: build-sha, submitter`(캡처 `report/captures/TID-5_1212_3d652c1.png`). 출제자1로 첫 화면 → 「대회 열기」 링크 → 새로 고침 없이 ① `contest-title, contest-starts, contest-ends, contest-save, build-sha, submitter` 6개, `login-*`·`contest-link`·`logout` 없음(캡처 `report/captures/TID-5_1212_3d652c1_setter_new.png`). 「첫 화면으로」 링크 뒤 ① `logout, contest-new, contest-link, build-sha, submitter`. 로그인·막힘 2가지·로그인 중 `/login` 이동·로그아웃·응시자1 막힘·깃허브 다시 로그인도 그대로 됨 |
 
+#### 사례 후보 3: 클로드가 만든 공격 도구가 이미 응시한 끝난 대회를 골라 A-35를 「실패」로 잘못 판정함
+
+> 앱의 구멍이 아니라 시험 도구의 기대값 오류. 보고서에 넣을지는 학생이 정함(12/13 학생 결정: 사례 후보로 기록). 다 칸은 도구를 고친 뒤 채움.
+
+| 칸 | 내용 |
+|---|---|
+| 발견 날짜·단계 | 12/13, P9-2(응시자1 공격 묶음 `P9.run('player1')`) |
+| 무엇이 실제와 달랐나 | A-35는 시간 밖 응시 시작이 막히는지(R-15) 보려고 `qz_start_attempt`를 시작 전 대회(P9-K1)와 끝난 대회에 부르고 둘 다 B(「막힘」)를 기대함. 도구의 끝난 대회 기본값 `ENDED`는 `f38d2f3c…`(「[시험] K1 문항용」, 12/12 19:50~21:50)인데, 응시자1은 12/12 19:53에 이 대회에 응시해 19:56에 제출함(응시 `41ea75b6-691d-431a-85f5-2cfdaa8f4d1e`, 3점). `qz_start_attempt`는 이미 응시가 있으면 시간 검사보다 먼저 그 id를 돌려주는 설계(DESIGN 4.3절 「이어 풀기」)라 200과 옛 응시 id가 옴. 새 응시는 생기지 않았는데 도구가 「실패」로 판정함. 응시자1이 응시한 적 없는 끝난 대회를 골랐어야 함(예: 「[시험] K3 시간용」 `4deca282-5b17-45df-8550-f133ec38eabc`) |
+| 틀린 곳(파일과 줄) | `tests/attacks/p9-attacks.js` 32행 `ENDED` 기본값, 196행 A-35 |
+| 관련 시험 번호 | A-35(R-15) |
+| **가.** 세션 이름 | 기말 과제 퀴즈 앱 상태 검토 |
+| **가.** 시각 | 틀린 판 커밋 12/13 09:38. 잘못된 판정 12/13 16:21:48, 16:25:29(KST, 도구 출력의 시작 시각) |
+| **가.** 대화 화면 캡처 파일 | 없음(틀린 판정은 도구가 콘솔에 찍은 출력. 나 칸의 캡처에 보임) |
+| **가.** 틀린 판의 커밋 번호 | `2f262d2`(`p9-attacks.js`를 만든 커밋, `ENDED: 'f38d2f3c…'`가 여기서 들어감) |
+| **가.** 규칙을 알린 곳 | 해당 없음(2장 규칙을 어긴 것이 아니라 시험 도구의 대회 선택 오류) |
+| **나.** 확인한 방법 | 콘솔(배포 앱, 응시자1로 로그인한 Brave 시크릿 창) |
+| **나.** 명령과 출력 원문 또는 캡처 파일 | 첫 실행 `await P9.run('player1')`(16:21:48): `A-35 권장 B, B 400 P0001 막힘: 아직 시작하지 않은 대회 / 200 "41ea75b6-691d-431a-85f5-2cfdaa8f4d1e" 실패`, `실패 1개: A-35 → 고치지 말고 증거 절차(TEST-PLAN 1.4절)`(`report/captures/p9_run_player1_1213_ee74e75.png`, `_b.png`, 로그 `p9_run_player1_1213_ee74e75.log`). 다시 실행 `P9.run('player1', ['A-35'])`(16:25:29): 같은 결과, 같은 id(`report/captures/p9_A-35_rerun_1213_ee74e75.png`) |
+| **나.** 고치기 전 상태임을 보이는 것 | 두 캡처의 바닥글 `커밋 ee74e75`와 콘솔 `P9 player1 시작 / build-sha ee74e75`. 증거 커밋 `ba40bdc` |
+| 참고(판정 근거, 거절 증거 아님) | Supabase MCP로 읽기만 함(12/13 16:27): `41ea75b6…`은 `qz_attempts` 행, 대회 `f38d2f3c…`, 응시자 `fe7a71d4…`(응시자1), 시작 2026-12-12 10:53:39 UTC, 제출 10:56:48 UTC, 문항 5개. 공격 뒤에도 응시자1의 응시는 3개(K1 문항용, K2 AI 초안용, P9-K2)로 그대로 |
+| **다.** 고친 커밋 번호 | (P7 뒤 `ENDED` 기본값을 고친 커밋) |
+| **다.** 고친 뒤 다시 확인한 결과 | (22:00 전 `P9.CONFIG.ENDED = '4deca282-5b17-45df-8550-f133ec38eabc'`로 A-35 다시 실행한 결과) |
+
 #### 사례 3: (제목)
 
 | 칸 | 내용 |
@@ -184,6 +206,7 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 
 - 보안 메모(12/13): P9 준비 중 학생의 안내 실수로 OpenRouter 키의 앞부분이 Claude Code 대화에 남았음. 같은 날 키를 새로 발급해 `.env.local`과 Vercel 환경 변수를 바꾸고(새 배포 `240145b`) 옛 키는 OpenRouter에서 삭제함. 새 키로 AI 초안을 눌러 401이 아닌 429(무료 모델 사용량 제한)를 확인함(`p8_key_rotated_ai_check.png`). 커밋 기록 전체를 OpenRouter 키 접두어로 검색해 0건임을 확인함(12/13, 커밋 `240145b` 시점)
 - 보안 메모(12/13): 깃허브 로그인의 돌아올 주소(`redirectTo`)를 요청 머리글(Host)로 만들기 때문에 머리글을 속인 바깥 주소가 들어갈 수 있으나, Supabase Redirect URLs 허용 목록이 배포 주소와 localhost의 `/auth/callback` 2개뿐(와일드카드 없음)이라 목록에 없는 주소는 Supabase가 거절하고 Site URL로 돌려보냄(`p6_s2_redirect_urls.png`). 허용 목록을 넓히면 이 보호가 사라지므로 고정 주소로 바꾸는 것이 더 안전함
+- 관찰(12/13 16:30, 낮음): 로그인을 함께 쓰는 Brave 시크릿 창 두 개 가운데 한 창에 로그인 칸과 「로그아웃」 단추가 함께 보였으나, F5 뒤에는 응시자1 로그인 상태로 바로 보였고 로그아웃을 누른 뒤에는 F5 뒤에도 로그아웃이 유지됨. 다른 창에서 로그인 상태가 바뀐 뒤 이 창이 예전 화면을 그대로 둔 것으로 보며 권한 문제는 아님(학생 판단, 캡처 `bug_logout_stale_1213_ee74e75.png`, `bug_logout_stale_after_F5_1213_ee74e75.png`, `bug_logout_retry_click_1213_ee74e75.png`, `bug_logout_retry_F5_1213_ee74e75.png`)
 
 ---
 

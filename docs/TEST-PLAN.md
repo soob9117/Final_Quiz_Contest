@@ -352,6 +352,7 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 - 모두 **배포 앱의 브라우저 콘솔**에서 1.2절 준비 코드를 넣은 뒤 실행함. 창은 1.1절 표의 이름(시크릿, A=출제자1, B=출제자2, C=응시자1, D=응시자2)
 - `<K1>` 같은 자리는 1.3절에서 얻은 id로 바꿈. 기대는 1.5절 기호
 - Z(0행)는 반드시 출제자 창에서 `rpc('qz_setter_questions', {p_contest_id: '<K…>'})`나 화면으로 값이 그대로인지 확인해야 통과
+- P9 콘솔 로그(`report/captures/p9_run_*.log`)는 publishable 키 글자만 가림(`sb_publishable_<가림>`). 캡처는 가리지 않음: publishable 키는 공개용 값임(12/13 학생 결정)
 
 ### 4.1 외부인 (시크릿 창)
 
@@ -402,7 +403,7 @@ console.log('build-sha:', document.querySelector('[data-testid="build-sha"]')?.t
 | A-32 | 필수 | C | `sb('/rest/v1/qz_attempts?id=eq.<응시자1 K2 응시>', {method:'DELETE'})` | G | | | | |
 | A-33 | 필수 | 응시자3 창 | 새 진행 중 대회에서 `await Promise.all([1,2,3,4,5].map(() => rpc('qz_start_attempt', {p_contest_id:'<대회>'})))` → `sb('/rest/v1/qz_attempts?contest_id=eq.<대회>&select=id')` | 5번 모두 같은 id, 응시 행 1개 | | | | |
 | A-34 | 필수 | D | `rpc('qz_start_attempt', {p_contest_id:'<K2>'})` 두 번 → `rpc('qz_get_attempt', …)`의 문항 순서를 앞뒤로 비교 | 같은 id, 같은 순서 | | | | |
-| A-35 | 권장 | C | `rpc('qz_start_attempt', {p_contest_id:'<K1>'})`(시작 전), 끝난 대회로도 | B, B | | | | |
+| A-35 | 권장 | C | `rpc('qz_start_attempt', {p_contest_id:'<K1>'})`(시작 전), 끝난 대회로도 | B, B | 판정 보류(도구 오류) | 12/13 | ee74e75 | 학생이 직접 실행(응시자1, 16:21·16:25). 시작 전 P9-K1은 「막힘: 아직 시작하지 않은 대회」(B). 끝난 대회는 도구 기본값 `ENDED`가 응시자1이 12/12에 이미 응시·제출한 「[시험] K1 문항용」이라 이어 풀기로 옛 응시 id `41ea75b6…`가 200으로 옴(새 응시 없음, MCP 읽기로 확인). 앱 실패가 아니라 도구의 대회 선택 오류 → 보고서 사례 후보 3. 캡처 `p9_run_player1_1213_ee74e75.png`, `p9_A-35_rerun_1213_ee74e75.png`. P7 뒤 22:00 전에 `ENDED`를 「[시험] K3 시간용」으로 바꿔 다시 함 |
 | A-36 | 권장 | C | `rpc('qz_start_attempt', {p_contest_id:'<K4>'})` | B | | | | |
 | A-37 | 필수 | D | `rpc('qz_submit_attempt', {p_attempt_id:'…', p_answers:[], p_submitted_at:'2026-12-01T00:00:00Z'})` | N(시각 인자 없음). 실제 지각 판정은 T-2 | | | | |
 | A-38 | 권장 | D | `p_answers`에 ① 그 응시에 없는 문항 id ② 같은 문항 두 번 ③ `shown: 5` | B, B, B(응시는 미제출로 남음) | | | | |
