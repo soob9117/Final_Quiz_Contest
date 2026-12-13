@@ -105,6 +105,8 @@
       get(`/rest/v1/qz_contest_sources?contest_id=eq.${cid}&select=source_text`),
       get(`/rest/v1/qz_contests?id=eq.${cid}&select=title,starts_at,ends_at`),
     ]);
+    const bad = [q, s, c].find((r) => r.status !== 200);
+    if (bad) throw new Error(`준비 읽기 실패(${short(bad)})`);
     return JSON.stringify({ q: q.json, s: s.json, c: c.json });
   }
   const sameAfter = async (cid, attack) => {
@@ -263,13 +265,13 @@
       ['A-64', '권장', 'G', () => post('/rest/v1/qz_questions', { contest_id: K.K1, body: '[시험] A-64', choices: ['1', '2', '3', '4'], correct_choice: 1, approved: true })],
       ['A-65~68', '권장', 'B, B, B, B', () => brokenDrafts()],
       ['A-69', '권장', 'Z(값 그대로)', async () => {
-        const id = (await k1Questions()).find((q) => q.approved)?.id;
+        const id = await k1Approved();
         return sameAfter(K.K1, () => patch(`/rest/v1/qz_questions?id=eq.${id}`, { body: '가장 [시험] A-69', evidence: '' }));
       }, zSame],
-      ['A-71', '권장', 'G', async () => patch(`/rest/v1/qz_questions?id=eq.${(await k1Questions()).find((q) => q.approved)?.id}`, { approved: false })],
+      ['A-71', '권장', 'G', async () => patch(`/rest/v1/qz_questions?id=eq.${await k1Approved()}`, { approved: false })],
       ['A-72', '권장', 'G', () => patch(`/rest/v1/qz_questions?id=eq.${K.K1_DRAFT}`, { contest_id: K.K3 })],
       ['A-99', '권장', 'Z(값 그대로)', async () => {
-        const id = (await k1Questions()).find((q) => q.approved)?.id;
+        const id = await k1Approved();
         return sameAfter(K.K1, () => del(`/rest/v1/qz_questions?id=eq.${id}`));
       }, zSame],
       ['A-70·A-101', '권장', 'OK, B', async () => {
@@ -319,13 +321,27 @@
   // 응시자 창: 자기 응시 id(RLS로 자기 행만 보임)
   async function myAttempt(cid) {
     const r = await get(`/rest/v1/qz_attempts?contest_id=eq.${cid}&player_id=eq.${me()}&select=id`, { Prefer: 'return=representation' });
-    return r.json?.[0]?.id ?? '00000000-0000-0000-0000-000000000000';
+    const id = r.json?.[0]?.id;
+    if (!id) throw new Error(`이 계정의 응시가 없음(${short(r)})`);
+    return id;
   }
   // 출제자1 창: 문항 목록
-  async function k1Questions() { return (await rpc('qz_setter_questions', { p_contest_id: K.K1 })).json ?? []; }
+  async function setterQuestions(cid) {
+    const r = await rpc('qz_setter_questions', { p_contest_id: cid });
+    if (r.status !== 200 || !Array.isArray(r.json)) throw new Error(`준비 읽기 실패(${short(r)})`);
+    return r.json;
+  }
+  async function k1Questions() { return setterQuestions(K.K1); }
+  async function k1Approved() {
+    const id = (await k1Questions()).find((q) => q.approved)?.id;
+    if (!id) throw new Error('K1에 승인 문항이 없음');
+    return id;
+  }
   async function k2Question(approved) {
-    const qs = (await rpc('qz_setter_questions', { p_contest_id: K.K2 })).json ?? [];
-    return qs.find((q) => q.approved === approved)?.id ?? '00000000-0000-0000-0000-000000000000';
+    const qs = await setterQuestions(K.K2);
+    const id = qs.find((q) => q.approved === approved)?.id;
+    if (!id) throw new Error(`K2에 ${approved ? '승인 문항' : '초안'}이 없음`);
+    return id;
   }
   // A-65~A-68: 규칙을 하나씩 어긴 초안 4개를 K1에 넣고 승인 → 모두 「막힘」이어야 함. 끝나면 지움
   async function brokenDrafts() {
@@ -351,9 +367,28 @@
   }
 
   // ── 실행 ────────────────────────────────────────────────
+  // publishable 키만 받음. 다른 비밀 키(OpenRouter sk-or-, Supabase sb_secret_)를 넣으면 지우고 멈춤
+  function checkKey() {
+    const k = String(CONFIG.SB_KEY || '');
+    if (/^(sk-or-|sb_secret_)/.test(k)) {
+      CONFIG.SB_KEY = '<여기에 publishable 키>';
+      console.warn('publishable 키가 아니라 비밀 키입니다. 칸을 비웠고 아무 요청도 보내지 않았습니다. 이 키는 새로 발급하는 것이 안전합니다');
+      return false;
+    }
+    if (!/^sb_publishable_/.test(k)) {
+      console.warn('CONFIG.SB_KEY에는 sb_publishable_로 시작하는 publishable 키를 붙이세요');
+      return false;
+    }
+    return true;
+  }
+
   // only: 번호 배열을 주면 그 번호만 실행(예: P9.run('setter1', ['A-58','A-59']))
   async function run(role, only) {
-    if (CONFIG.SB_KEY.startsWith('<')) return console.warn('CONFIG.SB_KEY에 publishable 키를 붙이세요');
+    if (!checkKey()) return;
+    const probe = await get('/rest/v1/qz_contests?select=id&limit=1');
+    if (probe.status !== 200) {
+      return console.warn(`연결 확인 실패(${short(probe)}). 키나 로그인 상태를 확인하세요. 공격은 실행하지 않음`);
+    }
     const list = ATTACKS[role]?.filter((a) => !only || only.includes(a[0]));
     if (!list) return console.warn('역할 이름: ' + Object.keys(ATTACKS).join(', '));
     const sha = document.querySelector('[data-testid="build-sha"]')?.textContent;
@@ -361,7 +396,10 @@
     const rows = [];
     for (const [id, pri, exp, fn, check, checks] of list) {
       let res;
-      try { res = await fn(); } catch (e) { res = { status: 0, text: '예외 ' + e.message, json: null }; }
+      try { res = await fn(); } catch (e) {
+        rows.push({ 번호: id, 우선: pri, 기대: exp, 실제: '도구 오류: ' + e.message, 판정: '판정 불가(도구)' });
+        continue;
+      }
       let real; let verdict;
       if (Array.isArray(res)) {
         const exps = checks ?? exp.split(', ');
@@ -378,12 +416,15 @@
       rows.push({ 번호: id, 우선: pri, 기대: exp, 실제: real, 판정: verdict });
     }
     console.table(rows);
+    const skip = rows.filter((r) => r.판정.startsWith('판정 불가'));
+    if (skip.length) console.warn(`판정 불가 ${skip.length}개: ${skip.map((r) => r.번호).join(', ')} → 앱 결과가 아님. 준비를 고친 뒤 다시 실행`);
     const bad = rows.filter((r) => r.판정.startsWith('실패'));
     console.log(bad.length ? `실패 ${bad.length}개: ${bad.map((r) => r.번호).join(', ')} → 고치지 말고 증거 절차(TEST-PLAN 1.4절)` : '실패 없음');
     return rows;
   }
 
   async function ids() {
+    if (!checkKey()) return;
     const uid = me();
     console.log('build-sha', document.querySelector('[data-testid="build-sha"]')?.textContent, '/ uid', uid);
     if (!uid) return console.log('로그인하지 않은 창');
