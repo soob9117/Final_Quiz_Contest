@@ -159,7 +159,7 @@ async function aiDraft(
 ): Promise<PanelState> {
   const values = questionValues(formData);
   const failed = (reason: string): PanelState => ({
-    message: `실패: ${reason}. 아래 칸에 손으로 문항을 넣어 주세요.`,
+    message: `실패: ${reason}. 위 칸에 손으로 문항을 넣어 주세요.`,
     values,
   });
 
