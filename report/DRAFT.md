@@ -179,6 +179,7 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 | | |
 
 - 보안 메모(12/13): P9 준비 중 학생의 안내 실수로 OpenRouter 키의 앞부분이 Claude Code 대화에 남았음. 같은 날 키를 새로 발급해 `.env.local`과 Vercel 환경 변수를 바꾸고(새 배포 `240145b`) 옛 키는 OpenRouter에서 삭제함. 새 키로 AI 초안을 눌러 401이 아닌 429(무료 모델 사용량 제한)를 확인함(`p8_key_rotated_ai_check.png`). 커밋 기록 전체를 OpenRouter 키 접두어로 검색해 0건임을 확인함(12/13, 커밋 `240145b` 시점)
+- 보안 메모(12/13): 깃허브 로그인의 돌아올 주소(`redirectTo`)를 요청 머리글(Host)로 만들기 때문에 머리글을 속인 바깥 주소가 들어갈 수 있으나, Supabase Redirect URLs 허용 목록이 배포 주소와 localhost의 `/auth/callback` 2개뿐(와일드카드 없음)이라 목록에 없는 주소는 Supabase가 거절하고 Site URL로 돌려보냄(`p6_s2_redirect_urls.png`). 허용 목록을 넓히면 이 보호가 사라지므로 고정 주소로 바꾸는 것이 더 안전함
 
 ---
 
