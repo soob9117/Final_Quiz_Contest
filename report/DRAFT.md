@@ -9,10 +9,16 @@
 
 ## 표지
 
+(표제지 항목은 「보고서 작성 지침」 3.1절: 제목, 과목명, 보고서 번호, 제출 기한, 제출 일자, 소속, 학번, 성명. 학번은 공고 4.1절 5번에 따라 끝 4자리만 적음)
+
 - 제목: 공정한 온라인 퀴즈 대회 웹 앱 만들기
-- 학번(끝 4자리): 1995
+- 과목명: (빈 칸: 학생이 적음)
+- 보고서 번호: 기말 과제
+- 제출 기한: 2026-12-14(월) 23:59
+- 제출 일자: 2026-12-14
+- 소속: (빈 칸: 학생이 적음)
+- 학번: 1995
 - 성명: 황수빈
-- 제출일: 2026-12-14
 
 ---
 
@@ -36,7 +42,9 @@
 
 배포 주소: https://quiz-contest-soob9117.vercel.app. 모든 화면 아래 바닥글에 `build-sha`(커밋 앞 7자리)와 `submitter`(「1995 황수빈」)가 있다. 로그인한 사용자에게는 모든 화면 위쪽에 「로그아웃」 단추가 하나 있다(12/13 R1 `6115c5d` 뒤. 그 전 캡처에는 위치가 다름).
 
-사용 순서: 외부인은 ①→⑤(순위표만), 출제자는 ①→(③)→④→⑤(출제자), 응시자는 ①→(③)→⑤(응시자)→⑥→⑤(내 답안).
+화면별 하는 일과 되돌아가는 방법을 표로 정리하였다({표:t-screens} 참조). 사용 순서: 외부인은 ①→⑤(순위표만), 출제자는 ①→(③)→④→⑤(출제자), 응시자는 ①→(③)→⑤(응시자)→⑥→⑤(내 답안).
+
+표: t-screens 앱 화면의 구성
 
 | 순서 | 화면(경로) | 사용자 | 하는 일과 안내 | 되돌아가는 방법 | 캡처 파일 |
 |---|---|---|---|---|---|
@@ -70,6 +78,10 @@ erDiagram
     QZ_ATTEMPT_QUESTIONS ||--o| QZ_RESPONSES : "(attempt_id, question_id)"
 ```
 
+테이블마다 주요 열과 하는 일, 테이블 사이의 관계를 표로 정리하였다({표:t-tables}, {표:t-rel} 참조).
+
+표: t-tables 테이블과 주요 열
+
 | 테이블 | 주요 열 | 하는 일 |
 |---|---|---|
 | `qz_profiles` | `user_id`(PK, `auth.users`), `display_name`, `role`(`setter`/`player`) | 역할. 처음 정한 뒤 트리거가 바꾸지 못하게 함. 이메일은 저장하지 않음 |
@@ -79,6 +91,8 @@ erDiagram
 | `qz_attempts` | `id`, `contest_id`, `player_id`, `started_at`, `submitted_at`, `score`, 더한 열 `is_late`, `leave_count` | 응시. unique `(contest_id, player_id)`로 한 대회 한 번 |
 | `qz_attempt_questions`(더함) | `attempt_id`, `question_id`, `position`, `choice_order` | 응시마다 섞은 문항·선택지 순서. 새로 고쳐도 같은 순서 |
 | `qz_responses` | `attempt_id`, `question_id`, `choice` | 답안. 그 응시에 나온 문항에만 답할 수 있게 FK를 `qz_attempt_questions`에 걺 |
+
+표: t-rel 테이블 사이의 관계
 
 | 관계 | 종류 | 설명 |
 |---|---|---|
@@ -97,9 +111,9 @@ erDiagram
 - `qz_attempt_questions`: 응시자마다 문항·선택지 순서를 섞고, 새로 고침·재입장에도 같은 순서를 보여야 하므로 섞은 결과를 저장
 - `is_late`, `leave_count`: 지각 제출(0점)과 화면 이탈 횟수 기록. `criterion`·`evidence`·`evidence_source`·`origin`: 승인 조건(판단 기준, 자료 속 근거 문장, 출처)과 AI 초안 구분
 
-![그림 2-1. DB ER 다이어그램](figures/er_diagram.png)
+![f-er|DB ER 다이어그램. 상자는 테이블, 선은 외래 키, 선 끝의 빨간 수는 관계 수](figures/er_diagram.png)
 
-그림 2-1은 PDF용 ER 다이어그램이다(`report/figures/er_diagram.png`, 만드는 스크립트 `report/figures/make_er.py`, 12/14 오전). 12/14 오전에 Supabase MCP 읽기(`information_schema.columns`)로 `qz_` 테이블 7개의 열을 뽑아 그림의 열과 하나씩 맞춤. 처음 그림에는 시각 열 5개(`qz_profiles`·`qz_contests`·`qz_questions`의 `created_at`, `qz_questions.approved_at`, `qz_contest_sources.updated_at`)가 빠져 있어 더함. 12/13 밤 `db/schema.sql`을 내보내며 실제 DB의 외래 키 11개와 대조함. 처음 그림에는 9개만 있어 빠진 2개(`qz_contest_sources.setter_id → qz_profiles`, `qz_questions.setter_id → qz_profiles`)를 넣었고, `qz_attempts`–`qz_attempt_questions`는 DB 제약대로 「0개 이상」(`o{`)으로 고침. 지금 그림의 관계 11개 = DB의 외래 키 11개
+PDF용 ER 다이어그램을 그렸다({그림:f-er} 참조. `report/figures/er_diagram.png`, 만드는 스크립트 `report/figures/make_er.py`, 12/14 오전). 12/14 오전에 Supabase MCP 읽기(`information_schema.columns`)로 `qz_` 테이블 7개의 열을 뽑아 그림의 열과 하나씩 맞춤. 처음 그림에는 시각 열 5개(`qz_profiles`·`qz_contests`·`qz_questions`의 `created_at`, `qz_questions.approved_at`, `qz_contest_sources.updated_at`)가 빠져 있어 더함. 12/13 밤 `db/schema.sql`을 내보내며 실제 DB의 외래 키 11개와 대조함. 처음 그림에는 9개만 있어 빠진 2개(`qz_contest_sources.setter_id → qz_profiles`, `qz_questions.setter_id → qz_profiles`)를 넣었고, `qz_attempts`–`qz_attempt_questions`는 DB 제약대로 「0개 이상」(`o{`)으로 고침. 지금 그림의 관계 11개 = DB의 외래 키 11개
 
 ### 2.3 접근 제한 방식 (강의 7장 방식 + 8장 방식)
 
@@ -116,9 +130,9 @@ erDiagram
 
 그림: 두 겹으로 막는 구조(12/13 밤 학생 결정으로 넣음)
 
-![그림 2-2. 두 겹으로 막는 구조](figures/layers.png)
+![f-layers|두 겹으로 막는 구조. 실선은 정상 경로, 빨간 점선은 공격 경로](figures/layers.png)
 
-(그림 2-2는 아래 mermaid 그림과 같은 내용을 PDF용 이미지로 그린 것. `report/figures/layers.png`, 만드는 스크립트 `report/figures/make_layers.py`)
+(아래 mermaid 그림과 같은 내용을 PDF용 이미지로 그린 것이다({그림:f-layers} 참조). `report/figures/layers.png`, 만드는 스크립트 `report/figures/make_layers.py`)
 
 ```mermaid
 flowchart LR
@@ -133,6 +147,10 @@ flowchart LR
 
 Client secret은 어느 캡처에도 보이지 않게 함. 12/13 밤 클로드가 `p3_02`, `p3_03`, `p3_05`를 열어 봄: `p3_02`에는 Client ID(공개 값)만 있고 secret은 만들기 전이라 없음, `p3_05`의 값은 모두 가려져 있음. 이어서 `p3_01`(secret을 만들기 전 등록 양식), `p3_04`(Site URL과 Redirect URL 2개)도 열어 봄: secret 없음. 학생도 12/13 밤 `p3_01`~`p3_05`를 직접 열어 Client secret, `sb_secret_`, OpenRouter 키 값이 보이지 않음을 확인함(가려짐 또는 없음). `p6_s2_redirect_urls.png`, `p6_s3_providers.png`, `p6_s3_providers_2.png`도 학생이 12/13 밤 직접 열어 비밀 값이 없음을 확인함.
 
+설정 단계와 캡처를 표로 정리하였다({표:t-github} 참조).
+
+표: t-github 깃허브 로그인 설정 단계
+
 | 단계 | 한 일 | 캡처 파일 |
 |---|---|---|
 | 1 | 깃허브 OAuth App 만들기(Homepage URL = 배포 주소, Callback URL = Supabase `…/auth/v1/callback`) | `p3_01_github_oauth_form.png`, `p3_02_github_oauth_created.png` |
@@ -144,6 +162,10 @@ Client secret은 어느 캡처에도 보이지 않게 함. 12/13 밤 클로드�
 | 7 | 깃허브 계정으로 로그인해 앱을 쓴 화면 | `github_use_1213_3a008bb.png`(12/13 밤, Edge InPrivate에서 깃허브로 다시 로그인. 역할 고르기 화면 없이 첫 화면 「soob9117님(출제자)으로 로그인했습니다」, 대회 목록과 로그아웃 단추, 바닥글 3a008bb). 역할 고르기가 없었다는 것은 학생 진술(캡처는 결과 화면 한 장). 앞선 화면 `c1_da_retest_by_me.png`(641fb43) |
 
 ### 2.5 MCP 대화 화면 3가지 (공고 3.3절 4번)
+
+공고가 요구한 대화 화면 3가지를 표로 정리하였다({표:t-mcp} 참조).
+
+표: t-mcp MCP 대화 화면 3가지
 
 | # | 대화 화면 | 세션 이름 | 시각 | 캡처 파일 |
 |---|---|---|---|---|
@@ -157,6 +179,10 @@ Client secret은 어느 캡처에도 보이지 않게 함. 12/13 밤 클로드�
 
 - 구별해 활용한 원칙(「만든 쪽과 판단하는 쪽을 나눈다」에 학생이 동의함, 12/13 밤): **서브에이전트**(`.claude/agents/`)는 클로드가 만든 결과를 다른 맥락에서 읽기만 하고 지적하는 리뷰어로 씀. 만든 쪽과 판단하는 쪽을 나누려는 것이며 고치지 않게 함. **스킬·명령어**(`.claude/skills/`, `.claude/commands/`)는 같은 세션에서 매번 같은 순서로 해야 하는 절차(표지 점검 코드, 증거 남기는 순서, 배포 판 확인, 공격 하나 꺼내기)를 적어 두고 따르게 하는 데 씀. 지적은 그대로 믿지 않고 직접 실행한 결과로 받아들일지 정함
 - 만든 커밋: 서브에이전트·스킬·명령어 모두 P2(12/11). 스킬 `62d13aa`, 명령어 `72ed6c9`
+
+서브에이전트·스킬·명령어마다 맡긴 일과 지적을 받아들였는지를 표로 정리하였다({표:t-agents} 참조).
+
+표: t-agents 서브에이전트·스킬·명령어와 지적을 받아들였는지
 
 | 종류 | 파일 | 맡긴 일 | 지적 내용 | 받아들였는지 | 그 근거(직접 실행한 결과) |
 |---|---|---|---|---|---|
@@ -179,6 +205,10 @@ Client secret은 어느 캡처에도 보이지 않게 함. 12/13 밤 클로드�
 - 나. 학생이 직접 확인한 증거: 명령 출력 원문, 콘솔, 앱 화면 캡처, MCP 대화 화면 가운데 하나. 고치기 전 상태임을 보임(배포 앱은 `build-sha`, 터미널은 같은 터미널의 `git log -1 --oneline`)
 - 다. 고친 증거: 고친 커밋 번호, 또는 고치지 않기로 한 근거가 된 확인 결과
 
+찾은 사례를 표로 정리하였다({표:t-cases} 참조).
+
+표: t-cases 클로드의 결과가 실제와 다른 사례
+
 | # | 사례 | 종류 | 고친 커밋 |
 |---|---|---|---|
 | 1 | 로그인 뒤 이동 주소 검사(`safeNext`)가 바깥 주소를 내보냄 | 앱 코드의 보안 허점, 클로드의 「막았다」 보고와 다름 | `fb6b1ab` |
@@ -188,9 +218,13 @@ Client secret은 어느 캡처에도 보이지 않게 함. 12/13 밤 클로드�
 - 12/13 밤 학생 결정: 사례 3은 넣음. 공격 도구가 출입증(JWT) 만료를 알아보지 못한 일(옛 사례 후보 4)은 거짓 「통과」가 없어 사례에서 빼고 2.8절 관찰·한계로 옮김. 후보 2는 맨 끝 「넣지 않은 후보」로 보류
 - 「클로드가 확인하지 않았다」는 문장(사례 1·2)은 12/13 밤 앞 세션 대화 기록 파일(로컬 `~/.claude/projects/C--Users-soob9-Final-Quiz-Contest/*.jsonl`, 세션 「기말 과제 퀴즈 앱 상태 검토」)의 도구 호출을 시각 순서로 뽑아 확인한 뒤에 남김(공고 3.3절 5번 주의)
 
-#### 사례 1: 로그인 뒤 이동 주소 검사(`safeNext`)가 `/.//evil.com`을 바깥 주소 `//evil.com`으로 내보냄
+#### 2.7.1 사례 1: 로그인 뒤 이동 주소 검사(`safeNext`)가 `/.//evil.com`을 바깥 주소 `//evil.com`으로 내보냄
 
 **개요**
+
+사례 1의 가·나·다 증거를 표로 정리하였다({표:t-case1} 참조).
+
+표: t-case1 사례 1의 증거
 
 | 칸 | 내용 |
 |---|---|
@@ -233,9 +267,13 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 - **학생이 직접 재시험(배포 641fb43)**: 깃허브 계정으로 로그인한 상태에서 `https://quiz-contest-soob9117.vercel.app/login?next=/.//example.com`을 열었더니 example.com으로 가지 않고 앱 첫 화면(「soob9117님(출제자)으로 로그인했습니다」, 바닥글 `커밋 641fb43`)에 머묾. 캡처 `report/captures/c1_da_retest_input.png`(주소창에 넣은 주소), `report/captures/c1_da_retest_by_me.png`(이동한 결과 화면)
 - 깃허브 복귀(`/auth/callback`) 성공 경로에 우회 `next`를 넣는 시험은 **실행하지 않음**
 
-#### 사례 2: 링크로 화면을 옮겨도 앞 화면의 채점용 표지가 숨은 채 문서에 남음(Cache Components의 Activity)
+#### 2.7.2 사례 2: 링크로 화면을 옮겨도 앞 화면의 채점용 표지가 숨은 채 문서에 남음(Cache Components의 Activity)
 
 **개요**
+
+사례 2의 가·나·다 증거를 표로 정리하였다({표:t-case2} 참조).
+
+표: t-case2 사례 2의 증거
 
 | 칸 | 내용 |
 |---|---|
@@ -269,11 +307,15 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 - **학생이 직접 재시험(배포 3d652c1)**: 시크릿 창·로그아웃, 첫 화면 → `[시험] K1 문항용` 링크 → 새로 고침 없이 점검 코드 → `① 이 화면에 있는 공고 표지 2개: build-sha, submitter`(캡처 `report/captures/TID-5_1212_3d652c1.png`). 출제자1로 첫 화면 → 「대회 열기」 링크 → 새로 고침 없이 ① `contest-title, contest-starts, contest-ends, contest-save, build-sha, submitter` 6개, `login-*`·`contest-link`·`logout` 없음(캡처 `report/captures/TID-5_1212_3d652c1_setter_new.png`). 「첫 화면으로」 링크 뒤 ① `logout, contest-new, contest-link, build-sha, submitter`. 로그인·막힘 2가지·로그인 중 `/login` 이동·로그아웃·응시자1 막힘·깃허브 다시 로그인도 그대로 됨
 - 12/13 다시 확인(배포 26f48bc): Edge InPrivate, `[시험] K3 시간용` 대회 화면 표지 `leaderboard-row, rank, name, score, elapsed, build-sha, submitter` 각 1(`TID-5_1213_26f48bc.png`). Playwright PW-1(c83622f)도 같음
 
-#### 사례 3: 클로드가 만든 공격 도구가 이미 응시한 끝난 대회를 골라 A-35를 「실패」로 잘못 판정함
+#### 2.7.3 사례 3: 클로드가 만든 공격 도구가 이미 응시한 끝난 대회를 골라 A-35를 「실패」로 잘못 판정함
 
 > 앱의 구멍이 아니라 시험 도구의 기대값 오류(공고 3.3절 5번 「클로드가 만든 … 시험 … 이 실제 동작과 다른 것」). 12/13 밤 학생 결정으로 보고서에 넣음.
 
 **개요**
+
+사례 3의 가·나·다 증거를 표로 정리하였다({표:t-case3} 참조).
+
+표: t-case3 사례 3의 증거
 
 | 칸 | 내용 |
 |---|---|
@@ -302,9 +344,13 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 - 고친 커밋: `1572e2d`(12/13, P7을 마친 뒤): `ENDED` 기본값을 `4deca282…`(「[시험] K3 시간용」, 끝남, 승인 5개, 응시자1 응시 없음)으로 바꿈. 공격 중간에 도구가 바뀌어 결과가 섞이지 않게 P7이 끝날 때까지 기다림(학생 결정)
 - 고친 뒤 다시 확인한 결과: 학생이 직접 실행(12/13 17:24:25, 응시자1, 배포 `2d38e64`). 커밋 전이라 콘솔에서 `P9.CONFIG.ENDED = '4deca282-5b17-45df-8550-f133ec38eabc'`(고친 기본값과 같은 값)로 바꾼 뒤 `P9.run('player1', ['A-35'])`: `400 P0001 막힘: 아직 시작하지 않은 대회 / 400 P0001 막힘: 끝난 대회` → 통과(`report/captures/p9_A-35_k3ended_1213_2d38e64.png`, `.log`). 앱 코드는 고치지 않음(앱은 처음부터 막고 있었음)
 
-#### 넣지 않은 후보(보류): 앞 대화의 「바로 앞 문장」을 실제 화면과 다른 표현으로 알려 줌
+#### 2.7.4 넣지 않은 후보(보류): 앞 대화의 「바로 앞 문장」을 실제 화면과 다른 표현으로 알려 줌
 
 > HANDOFF 4장: **약함**, 넣을지 학생이 나중에 정함. 있었던 일만 적어 둠.
+
+있었던 일만 표로 적어 둔다({표:t-cand} 참조).
+
+표: t-cand 넣지 않은 후보
 
 | 칸 | 내용 |
 |---|---|
@@ -316,6 +362,10 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 | 다. | 고칠 코드 없음. 앞으로 화면 문구를 물으면 캡처를 보고 답함 |
 
 ### 2.8 마감까지 해결하지 못한 문제 (공고 3.3절 8번)
+
+해결하지 못한 문제와 원인을 표로 정리하였다({표:t-limits} 참조).
+
+표: t-limits 마감까지 해결하지 못한 문제
 
 | 문제 | 원인(확인하지 못했으면 「확인하지 못함」) |
 |---|---|
@@ -354,12 +404,16 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 
 ---
 
-## 부록 1: 공고 3.3절 대조표 (마감 전 확인)
+## 부록: 공고 3.3절 대조표
+
+공고 3.3절의 요구와 이 보고서에서 다룬 곳을 표로 정리하였다({표:t-check} 참조).
+
+표: t-check 공고 3.3절 대조표
 
 | 공고 | 내용 | 보고서 위치 | 확인 |
 |---|---|---|---|
 | 3.3절 1번 | 보고서 작성 지침 형식 | 전체 | |
-| 3.3절 2번 | 단계별 문서 커밋(PRD, DESIGN, PLAN, TEST-PLAN) | 부록 1 아래 「단계별 문서 커밋」 표 | |
+| 3.3절 2번 | 단계별 문서 커밋(PRD, DESIGN, PLAN, TEST-PLAN) | 부록 {표:t-commits} | |
 | 3.3절 3번 | 서브에이전트·스킬 파일과 활용 원칙 | 2.6 | |
 | 3.3절 4번 | MCP 대화 화면 3가지 | 2.5 | |
 | 3.3절 5번 | 실제와 다른 곳의 가·나·다 증거 | 2.7 사례 1~3 | |
@@ -369,7 +423,9 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 | 3.2절 10번 | 표지에 학번·성명 | 표지 | |
 | 3.2절 13번 | 보고서에 적은 세션의 대화 기록 제출 | 2.5, 2.7(세션 「기말 과제 퀴즈 앱 상태 검토」, 「온라인 퀴즈 대회 웹 앱 초기 설정」) | |
 
-**단계별 문서 커밋** (`git log --follow --reverse -- <파일>`로 뽑음, 12/14 오전. 시각은 KST)
+단계별 문서를 커밋한 기록을 표로 정리하였다({표:t-commits} 참조. `git log --follow --reverse -- <파일>`로 뽑음, 12/14 오전. 시각은 KST).
+
+표: t-commits 단계별 문서 커밋
 
 | 단계 | 문서 | 그 단계를 마치며 한 커밋 | 뒤에 고친 커밋 수와 마지막 커밋 |
 |---|---|---|---|
