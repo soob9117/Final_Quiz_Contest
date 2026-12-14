@@ -97,7 +97,9 @@ erDiagram
 - `qz_attempt_questions`: 응시자마다 문항·선택지 순서를 섞고, 새로 고침·재입장에도 같은 순서를 보여야 하므로 섞은 결과를 저장
 - `is_late`, `leave_count`: 지각 제출(0점)과 화면 이탈 횟수 기록. `criterion`·`evidence`·`evidence_source`·`origin`: 승인 조건(판단 기준, 자료 속 근거 문장, 출처)과 AI 초안 구분
 
-(빈 칸: ER 그림을 PDF에 넣을 이미지로 그리기.) 12/13 밤 `db/schema.sql`을 내보내며 실제 DB의 외래 키 11개와 대조함. 처음 그림에는 9개만 있어 빠진 2개(`qz_contest_sources.setter_id → qz_profiles`, `qz_questions.setter_id → qz_profiles`)를 넣었고, `qz_attempts`–`qz_attempt_questions`는 DB 제약대로 「0개 이상」(`o{`)으로 고침. 지금 그림의 관계 11개 = DB의 외래 키 11개
+![그림 2-1. DB ER 다이어그램](figures/er_diagram.png)
+
+그림 2-1은 PDF용 ER 다이어그램이다(`report/figures/er_diagram.png`, 만드는 스크립트 `report/figures/make_er.py`, 12/14 오전). 12/14 오전에 Supabase MCP 읽기(`information_schema.columns`)로 `qz_` 테이블 7개의 열을 뽑아 그림의 열과 하나씩 맞춤. 처음 그림에는 시각 열 5개(`qz_profiles`·`qz_contests`·`qz_questions`의 `created_at`, `qz_questions.approved_at`, `qz_contest_sources.updated_at`)가 빠져 있어 더함. 12/13 밤 `db/schema.sql`을 내보내며 실제 DB의 외래 키 11개와 대조함. 처음 그림에는 9개만 있어 빠진 2개(`qz_contest_sources.setter_id → qz_profiles`, `qz_questions.setter_id → qz_profiles`)를 넣었고, `qz_attempts`–`qz_attempt_questions`는 DB 제약대로 「0개 이상」(`o{`)으로 고침. 지금 그림의 관계 11개 = DB의 외래 키 11개
 
 ### 2.3 접근 제한 방식 (강의 7장 방식 + 8장 방식)
 
@@ -387,7 +389,7 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 | 2 | 2.1 | (끝남) `TID-2`, `TID-8` 캡처로 채움(12/13 밤) | - |
 | 3 | 2.1 | (끝남) 제출 전 응시 화면에는 되돌아가는 링크가 없음을 코드로 확인(12/13 밤). 화면은 `p7_31_attempt_markers.png`, `TID-9_1213_ee74e75.png` | - |
 | 4 | 2.1 | 실을 캡처 고르기(R1 뒤 화면으로 다시 찍을지) | 학생 |
-| 5 | 2.2 | (일부 끝남) 실제 DB와 같은지 확인: DB 외래 키 11개 = ER 관계 11개(12/13 밤, Supabase MCP 읽기만). `db/schema.sql`은 `ba7db54`(파일과 DB를 md5로 비교해 같음). 남은 것: PDF에 넣을 ER 그림 이미지 | 12/14 보고서 PDF 만들 때 |
+| 5 | 2.2 | (끝남) DB 외래 키 11개 = ER 관계 11개(12/13 밤), `db/schema.sql`은 `ba7db54`(md5 같음). PDF용 그림 `report/figures/er_diagram.png`, 열 7개 테이블 모두 DB와 같음(12/14 오전, MCP 읽기만) | - |
 | 6 | 2.3 | (끝남) 8장은 강의 노트 8.4~8.6절(공고·12/11 대화 기록), 7장은 절 번호를 찾지 못해 장만 적음. 그림은 넣음(12/13 밤) | 학생(7장 절 번호를 알면 더함) |
 | 7 | 2.4 | (끝남) `p3_01`~`p3_05`는 학생·클로드, `p6_s2`, `p6_s3*`는 학생이 열어 비밀 값 없음을 확인(12/13 밤) | - |
 | 8 | 2.4 | (끝남) `github_use_1213_3a008bb.png`(첫 화면). 대회 화면도 실을지는 학생 결정 | 학생 |

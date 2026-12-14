@@ -1,0 +1,142 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1480' height='1010' viewBox='0 0 1480 1010'>
+<rect width='100%' height='100%' fill='white'/>
+<polyline points='160,106 160,300' fill='none' stroke='#333' stroke-width='1.6'/>
+<text x='166' y='126' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='start'>1</text>
+<text x='166' y='288' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='start'>0..1</text>
+<text x='170' y='210' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#225'>user_id</text>
+<polyline points='340,300 340,110 560,110' fill='none' stroke='#333' stroke-width='1.6'/>
+<text x='346' y='288' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='start'>1</text>
+<text x='546' y='104' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='end'>0..N</text>
+<text x='420' y='102' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#225'>setter_id</text>
+<polyline points='880,90 1100,90' fill='none' stroke='#333' stroke-width='1.6'/>
+<text x='894' y='84' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='start'>1</text>
+<text x='1086' y='84' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='end'>0..1</text>
+<text x='950' y='82' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#225'>contest_id</text>
+<polyline points='300,300 300,18 1260,18 1260,40' fill='none' stroke='#333' stroke-width='1.6'/>
+<text x='306' y='288' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='start'>1</text>
+<text x='1266' y='28' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='start'>0..N</text>
+<text x='700' y='12' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#225'>setter_id</text>
+<polyline points='880,170 1030,170 1030,400 1100,400' fill='none' stroke='#333' stroke-width='1.6'/>
+<text x='894' y='164' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='start'>1</text>
+<text x='1086' y='394' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='end'>0..N</text>
+<text x='1036' y='290' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#225'>contest_id</text>
+<polyline points='360,330 980,330 980,470 1100,470' fill='none' stroke='#333' stroke-width='1.6'/>
+<text x='374' y='324' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='start'>1</text>
+<text x='1086' y='464' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='end'>0..N</text>
+<text x='560' y='322' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#225'>setter_id</text>
+<polyline points='720,226 720,420' fill='none' stroke='#333' stroke-width='1.6'/>
+<text x='726' y='246' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='start'>1</text>
+<text x='726' y='408' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='start'>0..N</text>
+<text x='728' y='300' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#225'>contest_id</text>
+<polyline points='360,390 460,390 460,500 560,500' fill='none' stroke='#333' stroke-width='1.6'/>
+<text x='374' y='384' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='start'>1</text>
+<text x='546' y='494' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='end'>0..N</text>
+<text x='466' y='450' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#225'>player_id</text>
+<polyline points='880,600 1040,600 1040,800 1100,800' fill='none' stroke='#333' stroke-width='1.6'/>
+<text x='894' y='594' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='start'>1</text>
+<text x='1086' y='794' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='end'>0..N</text>
+<text x='1046' y='700' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#225'>attempt_id</text>
+<polyline points='1260,684 1260,760' fill='none' stroke='#333' stroke-width='1.6'/>
+<text x='1266' y='704' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='start'>1</text>
+<text x='1266' y='748' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='start'>0..N</text>
+<text x='1268' y='726' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#225'>question_id</text>
+<polyline points='1100,870 880,870' fill='none' stroke='#333' stroke-width='1.6'/>
+<text x='1086' y='864' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='end'>1</text>
+<text x='894' y='864' font-family='Malgun Gothic, sans-serif' font-size='13' font-weight='bold' fill='#b00' text-anchor='start'>0..1</text>
+<text x='905' y='890' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#225'>(attempt_id, question_id)</text>
+<rect x='40' y='40' width='240' height='66' fill='white' stroke='#333' stroke-width='1.6'/>
+<rect x='40' y='40' width='240' height='34' fill='#e8f0fb' stroke='#333' stroke-width='1.6'/>
+<text x='50' y='63' font-family='Malgun Gothic, sans-serif' font-size='15' font-weight='bold'>auth.users</text>
+<text x='50' y='92' font-family='Malgun Gothic, sans-serif' font-size='13'>id</text>
+<text x='270' y='92' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>PK</text>
+<rect x='40' y='300' width='320' height='138' fill='white' stroke='#333' stroke-width='1.6'/>
+<rect x='40' y='300' width='320' height='34' fill='#e8f0fb' stroke='#333' stroke-width='1.6'/>
+<text x='50' y='323' font-family='Malgun Gothic, sans-serif' font-size='15' font-weight='bold'>qz_profiles</text>
+<text x='50' y='352' font-family='Malgun Gothic, sans-serif' font-size='13'>user_id</text>
+<text x='350' y='352' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>PK, FK</text>
+<text x='50' y='376' font-family='Malgun Gothic, sans-serif' font-size='13'>display_name</text>
+<text x='50' y='400' font-family='Malgun Gothic, sans-serif' font-size='13'>role</text>
+<text x='50' y='424' font-family='Malgun Gothic, sans-serif' font-size='13'>created_at</text>
+<text x='350' y='424' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>+</text>
+<rect x='560' y='40' width='320' height='186' fill='white' stroke='#333' stroke-width='1.6'/>
+<rect x='560' y='40' width='320' height='34' fill='#e8f0fb' stroke='#333' stroke-width='1.6'/>
+<text x='570' y='63' font-family='Malgun Gothic, sans-serif' font-size='15' font-weight='bold'>qz_contests</text>
+<text x='570' y='92' font-family='Malgun Gothic, sans-serif' font-size='13'>id</text>
+<text x='870' y='92' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>PK</text>
+<text x='570' y='116' font-family='Malgun Gothic, sans-serif' font-size='13'>setter_id</text>
+<text x='870' y='116' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>FK</text>
+<text x='570' y='140' font-family='Malgun Gothic, sans-serif' font-size='13'>title</text>
+<text x='570' y='164' font-family='Malgun Gothic, sans-serif' font-size='13'>starts_at</text>
+<text x='570' y='188' font-family='Malgun Gothic, sans-serif' font-size='13'>ends_at</text>
+<text x='570' y='212' font-family='Malgun Gothic, sans-serif' font-size='13'>created_at</text>
+<text x='870' y='212' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>+</text>
+<rect x='1100' y='40' width='320' height='138' fill='white' stroke='#333' stroke-width='1.6'/>
+<rect x='1100' y='40' width='320' height='34' fill='#fff6dc' stroke='#333' stroke-width='1.6'/>
+<text x='1110' y='63' font-family='Malgun Gothic, sans-serif' font-size='15' font-weight='bold'>qz_contest_sources (+)</text>
+<text x='1110' y='92' font-family='Malgun Gothic, sans-serif' font-size='13'>contest_id</text>
+<text x='1410' y='92' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>PK, FK</text>
+<text x='1110' y='116' font-family='Malgun Gothic, sans-serif' font-size='13'>setter_id</text>
+<text x='1410' y='116' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>FK</text>
+<text x='1110' y='140' font-family='Malgun Gothic, sans-serif' font-size='13'>source_text</text>
+<text x='1110' y='164' font-family='Malgun Gothic, sans-serif' font-size='13'>updated_at</text>
+<rect x='1100' y='330' width='320' height='354' fill='white' stroke='#333' stroke-width='1.6'/>
+<rect x='1100' y='330' width='320' height='34' fill='#e8f0fb' stroke='#333' stroke-width='1.6'/>
+<text x='1110' y='353' font-family='Malgun Gothic, sans-serif' font-size='15' font-weight='bold'>qz_questions</text>
+<text x='1110' y='382' font-family='Malgun Gothic, sans-serif' font-size='13'>id</text>
+<text x='1410' y='382' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>PK</text>
+<text x='1110' y='406' font-family='Malgun Gothic, sans-serif' font-size='13'>contest_id</text>
+<text x='1410' y='406' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>FK</text>
+<text x='1110' y='430' font-family='Malgun Gothic, sans-serif' font-size='13'>setter_id</text>
+<text x='1410' y='430' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>FK +</text>
+<text x='1110' y='454' font-family='Malgun Gothic, sans-serif' font-size='13'>body</text>
+<text x='1110' y='478' font-family='Malgun Gothic, sans-serif' font-size='13'>choices</text>
+<text x='1110' y='502' font-family='Malgun Gothic, sans-serif' font-size='13'>correct_choice</text>
+<text x='1110' y='526' font-family='Malgun Gothic, sans-serif' font-size='13'>approved</text>
+<text x='1110' y='550' font-family='Malgun Gothic, sans-serif' font-size='13'>criterion</text>
+<text x='1410' y='550' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>+</text>
+<text x='1110' y='574' font-family='Malgun Gothic, sans-serif' font-size='13'>evidence</text>
+<text x='1410' y='574' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>+</text>
+<text x='1110' y='598' font-family='Malgun Gothic, sans-serif' font-size='13'>evidence_source</text>
+<text x='1410' y='598' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>+</text>
+<text x='1110' y='622' font-family='Malgun Gothic, sans-serif' font-size='13'>origin</text>
+<text x='1410' y='622' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>+</text>
+<text x='1110' y='646' font-family='Malgun Gothic, sans-serif' font-size='13'>created_at</text>
+<text x='1410' y='646' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>+</text>
+<text x='1110' y='670' font-family='Malgun Gothic, sans-serif' font-size='13'>approved_at</text>
+<text x='1410' y='670' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>+</text>
+<rect x='560' y='420' width='320' height='234' fill='white' stroke='#333' stroke-width='1.6'/>
+<rect x='560' y='420' width='320' height='34' fill='#e8f0fb' stroke='#333' stroke-width='1.6'/>
+<text x='570' y='443' font-family='Malgun Gothic, sans-serif' font-size='15' font-weight='bold'>qz_attempts</text>
+<text x='570' y='472' font-family='Malgun Gothic, sans-serif' font-size='13'>id</text>
+<text x='870' y='472' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>PK</text>
+<text x='570' y='496' font-family='Malgun Gothic, sans-serif' font-size='13'>contest_id</text>
+<text x='870' y='496' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>FK</text>
+<text x='570' y='520' font-family='Malgun Gothic, sans-serif' font-size='13'>player_id</text>
+<text x='870' y='520' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>FK</text>
+<text x='570' y='544' font-family='Malgun Gothic, sans-serif' font-size='13'>started_at</text>
+<text x='570' y='568' font-family='Malgun Gothic, sans-serif' font-size='13'>submitted_at</text>
+<text x='570' y='592' font-family='Malgun Gothic, sans-serif' font-size='13'>score</text>
+<text x='570' y='616' font-family='Malgun Gothic, sans-serif' font-size='13'>is_late</text>
+<text x='870' y='616' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>+</text>
+<text x='570' y='640' font-family='Malgun Gothic, sans-serif' font-size='13'>leave_count</text>
+<text x='870' y='640' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>+</text>
+<rect x='1100' y='760' width='320' height='138' fill='white' stroke='#333' stroke-width='1.6'/>
+<rect x='1100' y='760' width='320' height='34' fill='#fff6dc' stroke='#333' stroke-width='1.6'/>
+<text x='1110' y='783' font-family='Malgun Gothic, sans-serif' font-size='15' font-weight='bold'>qz_attempt_questions (+)</text>
+<text x='1110' y='812' font-family='Malgun Gothic, sans-serif' font-size='13'>attempt_id</text>
+<text x='1410' y='812' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>PK, FK</text>
+<text x='1110' y='836' font-family='Malgun Gothic, sans-serif' font-size='13'>question_id</text>
+<text x='1410' y='836' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>PK, FK</text>
+<text x='1110' y='860' font-family='Malgun Gothic, sans-serif' font-size='13'>position</text>
+<text x='1110' y='884' font-family='Malgun Gothic, sans-serif' font-size='13'>choice_order</text>
+<rect x='560' y='820' width='320' height='114' fill='white' stroke='#333' stroke-width='1.6'/>
+<rect x='560' y='820' width='320' height='34' fill='#e8f0fb' stroke='#333' stroke-width='1.6'/>
+<text x='570' y='843' font-family='Malgun Gothic, sans-serif' font-size='15' font-weight='bold'>qz_responses</text>
+<text x='570' y='872' font-family='Malgun Gothic, sans-serif' font-size='13'>attempt_id</text>
+<text x='870' y='872' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>PK, FK</text>
+<text x='570' y='896' font-family='Malgun Gothic, sans-serif' font-size='13'>question_id</text>
+<text x='870' y='896' font-family='Malgun Gothic, sans-serif' font-size='12' fill='#555' text-anchor='end'>PK, FK</text>
+<text x='570' y='920' font-family='Malgun Gothic, sans-serif' font-size='13'>choice</text>
+<text x='40' y='965' font-family='Malgun Gothic, sans-serif' font-size='13' fill='#333'>PK 기본 키, FK 외래 키. (+)·+ 는 공고 2.7.3항 목록에 더한 테이블·열</text>
+<text x='40' y='985' font-family='Malgun Gothic, sans-serif' font-size='13' fill='#333'>선 끝의 빨간 수는 관계 수(1, 0..1, 0..N). 선 가운데 글은 외래 키 열. 외래 키 11개(db/schema.sql)</text>
+</svg>
