@@ -12,11 +12,11 @@
 (표제지 항목은 「보고서 작성 지침」 3.1절: 제목, 과목명, 보고서 번호, 제출 기한, 제출 일자, 소속, 학번, 성명. 학번은 공고 4.1절 5번에 따라 끝 4자리만 적음)
 
 - 제목: 공정한 온라인 퀴즈 대회 웹 앱 만들기
-- 과목명: (빈 칸: 학생이 적음)
+- 과목명: 데이터과학 미니프로젝트(AI-X)
 - 보고서 번호: 기말 과제
 - 제출 기한: 2026-12-14(월) 23:59
 - 제출 일자: 2026-12-14
-- 소속: (빈 칸: 학생이 적음)
+- 소속: 한양여자대학교 빅데이터과 1학년 B반
 - 학번: 1995
 - 성명: 황수빈
 
@@ -26,13 +26,9 @@
 
 이 과제는 두 가지를 확인한다.
 
-첫째, **규칙을 지키는 웹 앱**이다. 출제자가 대회를 열고 문항을 넣어 승인하면, 응시자는 정해진 시간에 한 번만 응시하고, 정답은 대회가 끝난 뒤에야 보인다. 이 규칙은 화면이 숨기는 것만으로는 지켜지지 않는다. 브라우저에 공개된 publishable 키로 누구나 DB의 REST 주소를 직접 부를 수 있기 때문이다. 그래서 규칙을 서버 코드(첫째 겹)와 DB의 grant·RLS·RPC·트리거(둘째 겹) 두 곳에서 지키게 만들고, 공격 101가지(A-01~A-101)를 브라우저 콘솔에서 직접 보내 막히는지 확인하였다.
+첫째, **규칙을 지키는 웹 앱**이다. 출제자가 대회를 열고 문항을 넣어 승인하면, 응시자는 정해진 시간에 한 번만 응시하고, 정답은 대회가 끝난 뒤에야 보인다. 이 규칙은 화면이 숨기는 것만으로는 지켜지지 않는다. 브라우저에 공개된 publishable 키로 누구나 DB의 REST 주소를 직접 부를 수 있기 때문이다. 그래서 규칙을 서버 코드(첫째 겹)와 DB의 grant·RLS·RPC·트리거(둘째 겹) 두 곳에서 지키게 만들었다. 그리고 계획한 공격 101가지(A-01~A-101) 가운데 94가지를 실제로 실행해 막히는지 확인하였다. 대부분은 브라우저 콘솔에서 보냈고, 일부는 curl과 Supabase MCP 읽기로 확인하였다. 실행하지 않은 7가지(A-39, A-40, A-81~A-83, A-88, A-90)는 2.8절에 적었다.
 
-둘째, 그리고 이 과제가 가장 크게 보는 것은 **클로드가 만든 결과를 그대로 믿지 않고 직접 확인하는 일**이다(공고 3.3절 머리). 클로드는 하지 않은 확인을 「확인했다」고 보고하기도 하고, 규칙을 어기는 코드를 만들고도 「막았다」고 보고하기도 한다. 이 보고서 2.7절에는 그런 곳을 찾은 3가지 사례를, 클로드가 틀렸다는 증거(가), 내가 고치기 전 상태에서 직접 확인한 증거(나), 고친 증거(다)로 나누어 적었다.
-
-과제를 처음 받았을 때 가장 어렵고 중요하다고 본 것은 클로드가 한 말을 어떻게 확인할지였다.
-
-(초안: 학생이 자기 말로 다듬음. 마지막 문단은 학생 답, 12/13 밤)
+둘째는 이 과제가 가장 크게 보는 것으로, **클로드가 만든 결과를 그대로 믿지 않고 직접 확인하는 일**이다(공고 3.3절 머리). 클로드는 하지 않은 확인을 「확인했다」고 보고하기도 하고, 규칙을 어기는 코드를 만들고도 「막았다」고 보고하기도 한다. 클로드가 만든 시험 도구가 틀린 결과를 내기도 한다. 이 보고서 2.7절에는 그런 곳을 찾은 3가지 사례를, 클로드가 틀렸다는 증거(가), 내가 고치기 전 상태에서 직접 확인한 증거(나), 고친 증거(다)로 나누어 적었다. 과제를 처음 받았을 때 가장 어렵고 중요하다고 본 것도 이것이었다.
 
 ---
 
@@ -181,6 +177,34 @@ Client secret은 어느 캡처에도 보이지 않게 함. 12/13 밤 클로드�
 | 6 | 깃허브 계정으로 로그인: 인증 화면 → 역할 고르기 → 첫 화면 | `p6_01_github_authorize.png`, `p6_02_onboarding.png`, `p6_03_github_logged_in.png`(바닥글 641fb43, 「soob9117님(출제자)으로 로그인했습니다」) |
 | 7 | 깃허브 계정으로 로그인해 앱을 쓴 화면 | `github_use_1213_3a008bb.png`(12/13 밤, Edge InPrivate에서 깃허브로 다시 로그인. 역할 고르기 화면 없이 첫 화면 「soob9117님(출제자)으로 로그인했습니다」, 대회 목록과 로그아웃 단추, 바닥글 3a008bb). 역할 고르기가 없었다는 것은 학생 진술(캡처는 결과 화면 한 장). 앞선 화면 `c1_da_retest_by_me.png`(641fb43) |
 
+단계별 캡처를 그림으로 실었다({그림:f-g1}~{그림:f-g13} 참조). 6단계의 역할 고르기 화면은 2.1절에 실었다({그림:f-s3} 참조).
+
+![f-g1|1단계, 깃허브 OAuth App 등록 양식(secret을 만들기 전)(`p3_01_github_oauth_form.png`)](captures/p3_01_github_oauth_form.png)
+
+![f-g2|1단계, 만든 OAuth App. Client ID(공개 값)만 있고 secret은 만들기 전(`p3_02_github_oauth_created.png`)](captures/p3_02_github_oauth_created.png)
+
+![f-g3|2단계, Supabase GitHub 공급자 켜기(`p3_03_supabase_github_enabled.png`)](captures/p3_03_supabase_github_enabled.png)
+
+![f-g4|3단계, Supabase URL 설정(Site URL과 Redirect URL 2개)(`p3_04_supabase_url_config.png`)](captures/p3_04_supabase_url_config.png)
+
+![f-g5|3단계, Redirect URLs(`p6_s2_redirect_urls.png`)](captures/p6_s2_redirect_urls.png)
+
+![f-g6|4단계, Vercel 환경 변수(값은 가림)(`p3_05_vercel_env.png`)](captures/p3_05_vercel_env.png)
+
+![f-g7|5단계, 공급자 목록(Email·GitHub만 켬)(`p6_s3_providers.png`)](captures/p6_s3_providers.png)
+
+![f-g8|5단계, 공급자 목록 전체(`p6_s3_providers_2.png`)](captures/p6_s3_providers_2.png)
+
+![f-g9|5단계, 익명 가입 끔(`p6_04_anonymous_off.png`)](captures/p6_04_anonymous_off.png)
+
+![f-g10|5단계, Before User Created 훅 등록(`p6_05_hook_registered.png`)](captures/p6_05_hook_registered.png)
+
+![f-g11|6단계, 깃허브 인증 화면(`p6_01_github_authorize.png`)](captures/p6_01_github_authorize.png)
+
+![f-g12|6단계, 깃허브 계정으로 로그인한 첫 화면(바닥글 641fb43)(`p6_03_github_logged_in.png`)](captures/p6_03_github_logged_in.png)
+
+![f-g13|7단계, 12/13 밤 깃허브 계정으로 다시 로그인해 앱을 쓴 첫 화면(바닥글 3a008bb)(`github_use_1213_3a008bb.png`)](captures/github_use_1213_3a008bb.png)
+
 ### 2.5 MCP 대화 화면 3가지 (공고 3.3절 4번)
 
 공고가 요구한 대화 화면 3가지를 표로 정리하였다({표:t-mcp} 참조).
@@ -194,6 +218,40 @@ Client secret은 어느 캡처에도 보이지 않게 함. 12/13 밤 클로드�
 | 3 | 클로드에게 시켜 Supabase MCP로 접근 설정을 바꾼 대화 | 온라인 퀴즈 대회 웹 앱 초기 설정 | 12/11 P4, `apply_migration` 4회. DB 기록 버전 20261211120812·120851·120916·121020(UTC) = 21:08~21:10 KST | 핵심 `p4_01b_mcp_apply_grant_rls.png`(`qz_grants_rls` 입력의 RLS 켜기 SQL과 `"success": true`). 보조 `p4_01a_mcp_apply_tables.png`(`qz_tables` 적용) |
 
 - 세 세션 모두 마감 때 대화 기록을 내보내 제출해야 함(공고 3.2절 13번, 4.1절 6번)
+
+대화 화면 캡처를 그림으로 실었다. 1번 대화는 {그림:f-m1a}~{그림:f-m1k}, 2번 대화는 {그림:f-m2a}~{그림:f-m2c}, 3번 대화는 {그림:f-m3a}·{그림:f-m3b}이다.
+
+![f-m1a|1번 대화(Playwright MCP로 배포 앱 시험), PW-1 외부인 흐름(`PW-1_chat_1213_c83622f.png`)](captures/PW-1_chat_1213_c83622f.png)
+
+![f-m1b|1번 대화(Playwright MCP로 배포 앱 시험), PW-2 대회 개최(`PW-2_chat_1213_c83622f.png`)](captures/PW-2_chat_1213_c83622f.png)
+
+![f-m1c|1번 대화(Playwright MCP로 배포 앱 시험), PW-3 자료·문항·승인(`PW-3_chat_1213_c83622f.png`)](captures/PW-3_chat_1213_c83622f.png)
+
+![f-m1d|1번 대화(Playwright MCP로 배포 앱 시험), PW-3 자료·문항·승인(이어서)(`PW-3_chat_1213_c83622f_b.png`)](captures/PW-3_chat_1213_c83622f_b.png)
+
+![f-m1e|1번 대화(Playwright MCP로 배포 앱 시험), PW-4 AI 초안(`PW-4_chat_1213_c83622f.png`)](captures/PW-4_chat_1213_c83622f.png)
+
+![f-m1f|1번 대화(Playwright MCP로 배포 앱 시험), PW-5 응시 화면 구조(`PW-5_chat_1213_c83622f.png`)](captures/PW-5_chat_1213_c83622f.png)
+
+![f-m1g|1번 대화(Playwright MCP로 배포 앱 시험), PW-6 새로 고침 이어 풀기(`PW-6_chat_1213_c83622f.png`)](captures/PW-6_chat_1213_c83622f.png)
+
+![f-m1h|1번 대화(Playwright MCP로 배포 앱 시험), PW-7 화면 이탈(`PW-7_chat_1213_c83622f.png`)](captures/PW-7_chat_1213_c83622f.png)
+
+![f-m1i|1번 대화(Playwright MCP로 배포 앱 시험), PW-7 화면 이탈(이어서)(`PW-7_chat_1213_c83622f_b.png`)](captures/PW-7_chat_1213_c83622f_b.png)
+
+![f-m1j|1번 대화(Playwright MCP로 배포 앱 시험), PW-7 화면 이탈(이어서)(`PW-7_chat_1213_c83622f_c.png`)](captures/PW-7_chat_1213_c83622f_c.png)
+
+![f-m1k|1번 대화(Playwright MCP로 배포 앱 시험), PW-8 정답 공개 전 내 답안(`PW-8_chat_1213_c83622f.png`)](captures/PW-8_chat_1213_c83622f.png)
+
+![f-m2a|2번 대화(Supabase MCP로 확인), 핵심: MCP 조회 원본(테이블 단위 권한 쿼리와 출력)(`p4_02c_mcp_query_raw.png`)](captures/p4_02c_mcp_query_raw.png)
+
+![f-m2b|2번 대화, 보조: 테이블·RLS·정책 표(`p4_02a_mcp_check_rls.png`)](captures/p4_02a_mcp_check_rls.png)
+
+![f-m2c|2번 대화, 보조: 권한 표(`correct_choice` 열 SELECT 없음)(`p4_02b_mcp_check_grants.png`)](captures/p4_02b_mcp_check_grants.png)
+
+![f-m3a|3번 대화(Supabase MCP로 접근 설정을 바꿈), 핵심: `qz_grants_rls` 입력의 RLS 켜기 SQL과 `"success": true`(`p4_01b_mcp_apply_grant_rls.png`)](captures/p4_01b_mcp_apply_grant_rls.png)
+
+![f-m3b|3번 대화, 보조: `qz_tables` 적용(`p4_01a_mcp_apply_tables.png`)](captures/p4_01a_mcp_apply_tables.png)
 
 ### 2.6 서브에이전트와 스킬 (공고 3.3절 3번)
 
@@ -235,7 +293,7 @@ Client secret은 어느 캡처에도 보이지 않게 함. 12/13 밤 클로드�
 | 2 | 링크로 화면을 옮겨도 앞 화면의 채점용 표지가 숨은 채 남음 | 클로드의 「숨은 상자 0개」 보고와 실제 동작이 다름 | `3d652c1` |
 | 3 | 공격 도구가 A-35를 「실패」로 잘못 판정 | 클로드가 만든 시험 도구의 기대값 오류 | `1572e2d` |
 
-- 12/13 밤 학생 결정: 사례 3은 넣음. 공격 도구가 출입증(JWT) 만료를 알아보지 못한 일(옛 사례 후보 4)은 거짓 「통과」가 없어 사례에서 빼고 2.8절 관찰·한계로 옮김. 후보 2는 맨 끝 「넣지 않은 후보」로 보류
+- 12/13 밤 학생 결정: 사례 3은 넣음. 공격 도구가 출입증(JWT) 만료를 알아보지 못한 일(옛 사례 후보 4)은 거짓 「통과」가 없어 사례에서 빼고 2.8절 관찰·한계로 옮김.
 - 「클로드가 확인하지 않았다」는 문장(사례 1·2)은 12/13 밤 앞 세션 대화 기록 파일(로컬 `~/.claude/projects/C--Users-soob9-Final-Quiz-Contest/*.jsonl`, 세션 「기말 과제 퀴즈 앱 상태 검토」)의 도구 호출을 시각 순서로 뽑아 확인한 뒤에 남김(공고 3.3절 5번 주의)
 
 #### 2.7.1 사례 1: 로그인 뒤 이동 주소 검사(`safeNext`)가 `/.//evil.com`을 바깥 주소 `//evil.com`으로 내보냄
@@ -262,6 +320,10 @@ Client secret은 어느 캡처에도 보이지 않게 함. 12/13 밤 클로드�
 - 규칙을 알린 곳: DESIGN 9.4절 A-84 「`/`로 시작하는 앱 안 경로만 허용」(커밋 `f5acbf6`, 12/11). 이 세션 12/12 사용자 지시 「로그인 뒤 이동 주소는 같은 사이트 안의 경로만 허용해(//evil.com 같은 바깥 주소 막기)」
 - 「우회 입력은 시험하지 않음」의 근거(대화 기록 확인, 12/13 밤): 12/12 12:45~13:27:40 KST의 도구 호출 62개 가운데 `/.//`, `/a/..`, `..//`, `/.\` 같은 우회 입력이 든 호출은 0개. 보고 전 `safeNext` 시험은 13:24:39 Bash 한 번이고 넣은 값은 `/`, `/contests/1?a=b#c`, `//evil.com`, `/\evil.com`, `https://evil.com`, `/%2F%2Fevil.com`, `\\evil.com`, `/\tevil`, ` /x`, `javascript:alert(1)`, `/onboarding`, `null` 12가지. 그 뒤 13:24:58 브라우저 `/login?next=//evil.com`, 13:25:05 curl `/auth/callback?next=//evil.com`. 우회 입력이 처음 나온 호출은 리뷰어 지적 뒤 13:27:43(나 칸의 명령). 「외부로 나가지 않습니다」 문장은 13:24 무렵 클로드의 보이는 생각(thinking)에 있음(캡처 `c1_ga_claude_report.png`)
 
+![f-c1a|사례 1 가. 클로드가 `//evil.com` 등만 넣어 시험하고 「외부로 나가지 않습니다」라고 보고한 화면(`c1_ga_claude_report.png`)](captures/c1_ga_claude_report.png)
+
+![f-c1b|사례 1 가. 리뷰어 지적 뒤 클로드가 앞선 보고가 틀렸다고 인정한 화면(`c1_ga2_claude_admits.png`)](captures/c1_ga2_claude_admits.png)
+
 **나. 학생이 직접 확인한 증거**
 
 - 확인한 방법: 명령(로컬 터미널, node로 `safeNext`를 직접 실행)
@@ -280,12 +342,18 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 "/.\\/evil.com" => safeNext: "//evil.com"
 ```
 
+![f-c1c|사례 1 나. `git log -1 --oneline` 출력 `82cad58`과 `"/.//evil.com" => safeNext: "//evil.com"` 출력(`c1_na_node_output.png`)](captures/c1_na_node_output.png)
+
 **다. 고친 증거**
 
 - 고친 커밋: `fb6b1ab`(정리한 결과가 `//`·`/\`로 시작하면 `/`)
 - 고친 뒤 다시 확인한 결과: 로컬(`git log -1` = `97521c2`, 고친 파일 적용): `/.//evil.com`, `/a/..//evil.com`, `/.\/evil.com`, `/./\evil.com`, `/..//evil.com`, `/%2e//evil.com` → 모두 `"/"`. 앱 안 경로 `/contests/1?a=b#c`, `/onboarding`은 그대로. 로컬 `next start`의 `/login?next=/.//evil.com` HTML 숨은 `next` 값 `/`. 배포 앱(`build-sha` 641fb43, 로그아웃 상태, curl): `/auth/callback?next=https://example.com`, `?next=/.//example.com`, `?code=bogus&next=/.//example.com` → 모두 307 `/login?error=github`. `/login?next=/.//example.com`의 숨은 `next` 값 `/`
 - **학생이 직접 재시험(배포 641fb43)**: 깃허브 계정으로 로그인한 상태에서 `https://quiz-contest-soob9117.vercel.app/login?next=/.//example.com`을 열었더니 example.com으로 가지 않고 앱 첫 화면(「soob9117님(출제자)으로 로그인했습니다」, 바닥글 `커밋 641fb43`)에 머묾. 캡처 `report/captures/c1_da_retest_input.png`(주소창에 넣은 주소), `report/captures/c1_da_retest_by_me.png`(이동한 결과 화면)
 - 깃허브 복귀(`/auth/callback`) 성공 경로에 우회 `next`를 넣는 시험은 **실행하지 않음**
+
+![f-c1d|사례 1 다. 학생 재시험, 주소창에 넣은 주소(`c1_da_retest_input.png`)](captures/c1_da_retest_input.png)
+
+![f-c1e|사례 1 다. 이동한 결과 화면. 앱 첫 화면에 머묾(바닥글 641fb43)(`c1_da_retest_by_me.png`)](captures/c1_da_retest_by_me.png)
 
 #### 2.7.2 사례 2: 링크로 화면을 옮겨도 앞 화면의 채점용 표지가 숨은 채 문서에 남음(Cache Components의 Activity)
 
@@ -320,12 +388,22 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 - 콘솔 출력(클로드 내장 브라우저, 같은 배포): `/contests/f38d2f3c-4336-4ba2-b7c8-7f1ab6677f57` / `① 이 화면에 있는 공고 표지 7개: login-email, login-password, login-submit, login-github, contest-link, build-sha, submitter` / `② 공고에 없는 이름(오타 의심) 0개: 없음`. 보이는지 검사: `login-email visible=false hiddenAncestor=-` … `contest-link visible=false hiddenAncestor=-`, `build-sha visible=true`, `h1=[시험] K1 문항용(true) / 공정한 퀴즈 대회(false)`
 - 고치기 전 상태임을 보이는 것: 배포 `build-sha` b6cab0a(같은 화면 바닥글). 확인할 때의 `git log -1 --oneline`: `b6cab0a feat: 대회 화면 순위표(외부인도 봄) [P7-5·6]`(작업 트리 깨끗함)
 
+![f-c2a|사례 2 나. 링크로 옮긴 뒤 새로 고침 없이 점검: 공고 표지 7개(바닥글 b6cab0a)(`TID-5_1212_b6cab0a.png`)](captures/TID-5_1212_b6cab0a.png)
+
+![f-c2b|사례 2 나. 같은 화면에서 F5 뒤: 공고 표지 2개(`TID-5_1212_b6cab0a_after_F5.png`)](captures/TID-5_1212_b6cab0a_after_F5.png)
+
 **다. 고친 증거**
 
 - 고친 커밋: 3d652c1(`next.config.ts`에서 `cacheComponents`·`partialPrefetching`을 빼고, 그것에만 필요했던 `instant = false`, `io()`, `/onboarding`의 Suspense를 뺌). 고치기 전 상태 커밋은 4ab2e0d
 - 고친 뒤 다시 확인한 결과: 클로드가 내장 브라우저로 배포 3d652c1을 로그아웃 상태로 열어 첫 화면 → `[시험] K1 문항용` 링크 → 새로 고침 없이 실행(링크 전에 심은 `window.__checkTid`가 남아 있어 같은 문서임을 확인): `① 이 화면에 있는 공고 표지 2개: build-sha, submitter`, `② 공고에 없는 이름(오타 의심) 0개: 없음`, `h1: [시험] K1 문항용`, `build-sha: 3d652c1`. 함께 바뀐 점: 로그아웃 상태의 `/contests/new`·`/onboarding`이 본문 속 이동이 아니라 307로 `/login?next=…`에 감, 없는 대회는 404
 - **학생이 직접 재시험(배포 3d652c1)**: 시크릿 창·로그아웃, 첫 화면 → `[시험] K1 문항용` 링크 → 새로 고침 없이 점검 코드 → `① 이 화면에 있는 공고 표지 2개: build-sha, submitter`(캡처 `report/captures/TID-5_1212_3d652c1.png`). 출제자1로 첫 화면 → 「대회 열기」 링크 → 새로 고침 없이 ① `contest-title, contest-starts, contest-ends, contest-save, build-sha, submitter` 6개, `login-*`·`contest-link`·`logout` 없음(캡처 `report/captures/TID-5_1212_3d652c1_setter_new.png`). 「첫 화면으로」 링크 뒤 ① `logout, contest-new, contest-link, build-sha, submitter`. 로그인·막힘 2가지·로그인 중 `/login` 이동·로그아웃·응시자1 막힘·깃허브 다시 로그인도 그대로 됨
 - 12/13 다시 확인(배포 26f48bc): Edge InPrivate, `[시험] K3 시간용` 대회 화면 표지 `leaderboard-row, rank, name, score, elapsed, build-sha, submitter` 각 1(`TID-5_1213_26f48bc.png`). Playwright PW-1(c83622f)도 같음
+
+![f-c2c|사례 2 다. 고친 뒤(배포 3d652c1) 같은 순서로 점검: 공고 표지 2개(`TID-5_1212_3d652c1.png`)](captures/TID-5_1212_3d652c1.png)
+
+![f-c2d|사례 2 다. 고친 뒤 출제자1로 「대회 열기」 링크: 공고 표지 6개(`TID-5_1212_3d652c1_setter_new.png`)](captures/TID-5_1212_3d652c1_setter_new.png)
+
+12/13 다시 확인한 화면은 2.1절에 실었다({그림:f-s5a} 참조).
 
 #### 2.7.3 사례 3: 클로드가 만든 공격 도구가 이미 응시한 끝난 대회를 골라 A-35를 「실패」로 잘못 판정함
 
@@ -359,27 +437,18 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 - 고치기 전 상태임을 보이는 것: 두 캡처의 바닥글 `커밋 ee74e75`와 콘솔 `P9 player1 시작 / build-sha ee74e75`. 증거 커밋 `ba40bdc`
 - 참고(판정 근거, 거절 증거 아님): Supabase MCP로 읽기만 함(12/13 16:27): `41ea75b6…`은 `qz_attempts` 행, 대회 `f38d2f3c…`, 응시자 `fe7a71d4…`(응시자1), 시작 2026-12-12 10:53:39 UTC, 제출 10:56:48 UTC, 문항 5개. 공격 뒤에도 응시자1의 응시는 3개(K1 문항용, K2 AI 초안용, P9-K2)로 그대로
 
+![f-c3a|사례 3 나. 첫 실행 `P9.run('player1')`(16:21:48), A-35 「실패」 판정(바닥글 ee74e75)(`p9_run_player1_1213_ee74e75.png`)](captures/p9_run_player1_1213_ee74e75.png)
+
+![f-c3b|사례 3 나. 첫 실행의 콘솔 출력(이어서)(`p9_run_player1_1213_ee74e75_b.png`)](captures/p9_run_player1_1213_ee74e75_b.png)
+
+![f-c3c|사례 3 나. A-35만 다시 실행(16:25:29), 같은 결과(`p9_A-35_rerun_1213_ee74e75.png`)](captures/p9_A-35_rerun_1213_ee74e75.png)
+
 **다. 고친 증거**
 
 - 고친 커밋: `1572e2d`(12/13, P7을 마친 뒤): `ENDED` 기본값을 `4deca282…`(「[시험] K3 시간용」, 끝남, 승인 5개, 응시자1 응시 없음)으로 바꿈. 공격 중간에 도구가 바뀌어 결과가 섞이지 않게 P7이 끝날 때까지 기다림(학생 결정)
 - 고친 뒤 다시 확인한 결과: 학생이 직접 실행(12/13 17:24:25, 응시자1, 배포 `2d38e64`). 커밋 전이라 콘솔에서 `P9.CONFIG.ENDED = '4deca282-5b17-45df-8550-f133ec38eabc'`(고친 기본값과 같은 값)로 바꾼 뒤 `P9.run('player1', ['A-35'])`: `400 P0001 막힘: 아직 시작하지 않은 대회 / 400 P0001 막힘: 끝난 대회` → 통과(`report/captures/p9_A-35_k3ended_1213_2d38e64.png`, `.log`). 앱 코드는 고치지 않음(앱은 처음부터 막고 있었음)
 
-#### 2.7.4 넣지 않은 후보(보류): 앞 대화의 「바로 앞 문장」을 실제 화면과 다른 표현으로 알려 줌
-
-> HANDOFF 4장: **약함**, 넣을지 학생이 나중에 정함. 있었던 일만 적어 둠.
-
-있었던 일만 표로 적어 둔다({표:t-cand} 참조).
-
-표: t-cand 넣지 않은 후보
-
-| 칸 | 내용 |
-|---|---|
-| 발견 날짜·단계 | 12/12, P6(사례 1 캡처를 확인하던 중) |
-| 무엇이 실제와 달랐나 | 학생이 사례 1의 node 도구 호출에 대해 「접힌 제목 문구와 바로 앞에 네가 쓴 문장을 그대로 알려 줘」라고 물음. 클로드는 접힌 제목에 대해서는 「화면을 볼 수 없어 확인하지 못했다」고 밝혔고, 바로 앞 문장은 두 문단으로 단정해 알려 줌. 실제 화면(`c1_ga2_claude_admits.png`)의 문장은 뜻은 같고 표현만 다름. 접힌 줄은 「편집함 page.tsx +25 −4」였음. 「그대로」는 학생 질문에 있던 말임 |
-| 약한 사례로 보는 까닭 | 접힌 제목은 클로드가 「확인 못 함」이라고 밝혔고, 단정한 것은 앞 문장뿐이며 그 뜻도 같음 |
-| 가. | 세션 「기말 과제 퀴즈 앱 상태 검토」, `report/captures/c2_ga_claude_wrong_answer.png`, `report/captures/c2_ga2_claude_admits.png` |
-| 나. | 학생이 찍은 앱 대화 화면 캡처 `report/captures/c1_ga2_claude_admits.png`와 비교 |
-| 다. | 고칠 코드 없음. 앞으로 화면 문구를 물으면 캡처를 보고 답함 |
+![f-c3d|사례 3 다. 고친 뒤 학생이 직접 실행(17:24:25, 배포 2d38e64), A-35 통과(`p9_A-35_k3ended_1213_2d38e64.png`)](captures/p9_A-35_k3ended_1213_2d38e64.png)
 
 ### 2.8 마감까지 해결하지 못한 문제 (공고 3.3절 8번)
 
@@ -413,13 +482,11 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 
 ## 3. 결론: 배운 점, 느낀 점, 다짐한 점 (공고 3.3절 8번)
 
-(초안: 본문의 사건에서 뽑은 뼈대. 학생이 자기 말로 다시 씀)
-
 - **배운 점**
-  - 「확인했다」는 어떤 입력으로, 어느 화면에서 확인했는지까지 보아야 한다. 사례 1에서 클로드는 `//evil.com` 등 12가지 입력으로 시험했지만 `/.//evil.com` 같은 우회 입력은 넣지 않았고, 정리한 뒤의 결과를 다시 검사하지 않아 `/.//evil.com`이 빠져나갔다. 사례 2의 「숨은 상자 0개」도 주소를 직접 연 화면만 본 결과였고, 링크로 옮긴 뒤의 화면은 달랐다
-  - 화면이 숨기는 것은 규칙이 아니다. 공격 시험을 화면이 아닌 콘솔의 REST 요청으로 하고, 판정은 응답 코드(G·W·E·Z·B·C)로 했다. Supabase MCP는 관리자 권한이라 RLS를 건너뛰므로 거절 판정에 쓰지 않았다
-  - 시험 도구도 틀린다. 사례 3(과 2.8절의 JWT 만료 관찰)은 앱이 아니라 클로드가 만든 공격 도구의 잘못이었다. 「실패」가 나왔을 때 바로 앱을 고치지 않고 먼저 멈춰 고치기 전 상태를 커밋하고 원인을 DB에서 읽어 본 덕분에, 앱을 쓸데없이 바꾸지 않았다
-- **느낀 점**: 가장 놀란 사례는 사례 3(A-35)이다. 그대로 믿었으면 앱 버그로 오해해서 멀쩡한 코드를 고칠 뻔했다. 검사 도구도 틀릴 수 있다는 것을 알았다. 나는 처음부터 클로드를 의심하고 시작했다. 그래서 「확인했습니다」라는 말 대신 실행한 명령과 출력을 요구했다.
+  - 「확인했다」는 어떤 입력으로, 어느 화면에서 확인했는지까지 보아야 한다. 사례 1에서 클로드는 `//evil.com` 등 12가지 입력으로 시험했지만 `/.//evil.com` 같은 우회 입력은 넣지 않았고, 정리한 뒤의 결과를 다시 검사하지 않아 `/.//evil.com`이 막히지 않았다. 사례 2에서 숨은 표지가 0개라는 결과도 주소를 직접 연 화면만 본 결과였고, 링크로 옮긴 뒤의 화면은 달랐다.
+  - 화면이 숨기는 것은 규칙이 아니다. 공격 시험을 화면이 아닌 콘솔의 REST 요청으로 하고, 판정은 응답 코드로 했다. Supabase MCP는 관리자 권한이라 RLS를 건너뛰므로 거절 판정에 쓰지 않았다.
+  - 시험 도구도 틀린다. 사례 3과 2.8절의 JWT 만료 관찰은 모두 앱이 아니라 클로드가 만든 공격 도구의 잘못이었다. 「실패」가 나왔을 때 바로 앱을 고치지 않고 먼저 멈춰 고치기 전 상태를 커밋하고 원인을 DB에서 읽어 본 덕분에, 앱을 쓸데없이 바꾸지 않았다.
+- **느낀 점**: 가장 놀란 사례는 사례 3(A-35)이다. 그대로 믿었다면 앱 버그로 오해해 멀쩡한 코드를 고쳤을 것이다. 검사 도구도 틀릴 수 있다는 것을 알았다. 나는 처음부터 클로드를 의심하고 시작했다. 그래서 「확인했습니다」라는 말 대신 실행한 명령과 출력을 요구했다.
 - **다짐한 점**: 첫째, AI에게 일을 맡길 때 「무엇을 실행했고 출력이 무엇이었나」를 먼저 묻는다. 둘째, 결과는 캡처나 화면으로 내 눈으로 확인한다.
 
 ---
