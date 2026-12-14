@@ -30,9 +30,13 @@
 
 둘째는 이 과제가 가장 크게 보는 것으로, **클로드가 만든 결과를 그대로 믿지 않고 직접 확인하는 일**이다(공고 3.3절 머리). 클로드는 하지 않은 확인을 「확인했다」고 보고하기도 하고, 규칙을 어기는 코드를 만들고도 「막았다」고 보고하기도 한다. 클로드가 만든 시험 도구가 틀린 결과를 내기도 한다. 이 보고서 2.7절에는 그런 곳을 찾은 3가지 사례를, 클로드가 틀렸다는 증거(가), 내가 고치기 전 상태에서 직접 확인한 증거(나), 고친 증거(다)로 나누어 적었다. 과제를 처음 받았을 때 가장 어렵고 중요하다고 본 것도 이것이었다.
 
+2장에서는 앱 화면의 구성, DB 설계, 접근 제한 방식, 깃허브 로그인 설정 과정, MCP 대화 화면, 서브에이전트와 스킬을 차례로 설명하고, 클로드의 결과가 실제와 다른 사례와 마감까지 해결하지 못한 문제를 적는다. 3장에서는 이 과제에서 배운 점, 느낀 점, 다짐한 점을 적는다.
+
 ---
 
 ## 2. 본문
+
+이 장에서는 먼저 만든 앱의 화면과 DB 설계, 규칙을 지키는 두 겹의 접근 제한을 설명한다(2.1~2.3절). 이어서 공고가 요구한 깃허브 로그인 설정 과정, MCP 대화 화면, 서브에이전트와 스킬의 활용을 보이고(2.4~2.6절), 클로드의 결과가 실제와 달랐던 사례와 해결하지 못한 문제를 적는다(2.7~2.8절).
 
 ### 2.1 앱 화면의 구성 (사용 순서, 안내, 되돌아가는 방법)
 
@@ -181,7 +185,7 @@ Client secret은 어느 캡처에도 보이지 않게 함. 12/13 밤 클로드�
 
 ![f-g1|1단계, 깃허브 OAuth App 등록 양식(secret을 만들기 전)(`p3_01_github_oauth_form.png`)](captures/p3_01_github_oauth_form.png)
 
-![f-g2|1단계, 만든 OAuth App. Client ID(공개 값)만 있고 secret은 만들기 전(`p3_02_github_oauth_created.png`)](captures/p3_02_github_oauth_created.png)
+![f-g2|1단계, 만든 OAuth App. Client ID(공개 값)만 있고 secret은 만들기 전(`p3_02_github_oauth_created.png`) (글자가 작아 내용은 위 표에 적음)](captures/p3_02_github_oauth_created.png)
 
 ![f-g3|2단계, Supabase GitHub 공급자 켜기(`p3_03_supabase_github_enabled.png`)](captures/p3_03_supabase_github_enabled.png)
 
@@ -193,7 +197,7 @@ Client secret은 어느 캡처에도 보이지 않게 함. 12/13 밤 클로드�
 
 ![f-g7|5단계, 공급자 목록(Email·GitHub만 켬)(`p6_s3_providers.png`)](captures/p6_s3_providers.png)
 
-![f-g8|5단계, 공급자 목록 전체(`p6_s3_providers_2.png`)](captures/p6_s3_providers_2.png)
+![f-g8|5단계, 공급자 목록 전체(`p6_s3_providers_2.png`) (글자가 작아 내용은 위 표에 적음)](captures/p6_s3_providers_2.png)
 
 ![f-g9|5단계, 익명 가입 끔(`p6_04_anonymous_off.png`)](captures/p6_04_anonymous_off.png)
 
@@ -245,9 +249,9 @@ Client secret은 어느 캡처에도 보이지 않게 함. 12/13 밤 클로드�
 
 ![f-m2a|2번 대화(Supabase MCP로 확인), 핵심: MCP 조회 원본(테이블 단위 권한 쿼리와 출력)(`p4_02c_mcp_query_raw.png`)](captures/p4_02c_mcp_query_raw.png)
 
-![f-m2b|2번 대화, 보조: 테이블·RLS·정책 표(`p4_02a_mcp_check_rls.png`)](captures/p4_02a_mcp_check_rls.png)
+![f-m2b|2번 대화, 보조: 테이블·RLS·정책 표(`p4_02a_mcp_check_rls.png`) (글자가 작아 내용은 위 표에 적음)](captures/p4_02a_mcp_check_rls.png)
 
-![f-m2c|2번 대화, 보조: 권한 표(`correct_choice` 열 SELECT 없음)(`p4_02b_mcp_check_grants.png`)](captures/p4_02b_mcp_check_grants.png)
+![f-m2c|2번 대화, 보조: 권한 표(`correct_choice` 열 SELECT 없음)(`p4_02b_mcp_check_grants.png`) (글자가 작아 내용은 위 표에 적음)](captures/p4_02b_mcp_check_grants.png)
 
 ![f-m3a|3번 대화(Supabase MCP로 접근 설정을 바꿈), 핵심: `qz_grants_rls` 입력의 RLS 켜기 SQL과 `"success": true`(`p4_01b_mcp_apply_grant_rls.png`)](captures/p4_01b_mcp_apply_grant_rls.png)
 
@@ -377,7 +381,6 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 - 시각: 틀린 보고 2026-12-12 16:27(KST, P7-0 보고). 발견: 같은 날 17:15 무렵(P7-5·6 배포 확인 중)
 - 클로드의 보고 문장: P7-0 보고(12/12 16:27:08 KST) 「로컬에서 원본 HTML을 curl로 확인했습니다. `/`: 숨은 상자 0개, 「로그인」 제목 1개. `/login`: 숨은 상자 0개, 「로그인」 제목 1개.」
 - 「링크로 이동한 뒤의 화면은 확인하지 않음」의 근거(대화 기록 확인, 12/13 밤): 보고 직전 브라우저 도구 호출은 16:25:47(로컬 `/login`을 주소로 직접 열고 JS 실행), 16:26:41(배포 `/`를 직접 열고 표지 점검 JS)뿐이고, P7-1(16:43~16:44)에도 로컬 `/contests/new`와 배포 `/`를 주소로 직접 연 호출뿐임. 이 프로젝트의 모든 대화 기록에서 12/11 09:00~12/12 17:13 KST의 도구 호출 528개 가운데 브라우저 도구 26개, 그 가운데 클릭은 13:24:54 로그인 칸 입력 1번뿐(대회 링크 클릭 아님). 대회 링크를 누른 첫 호출은 17:13:37(`[시험] K1 문항용` 클릭, 이 사례를 찾은 확인). 곧 클로드는 curl 원본 HTML과 주소를 직접 연 화면은 봤으나, 링크로 화면을 옮긴 뒤의 문서는 보지 않고 「숨은 상자 0개」라고 보고함
-- 대화 화면 캡처: (빈 칸: 학생이 P7-0 보고 화면을 캡처하면 적음)
 - 틀린 판의 커밋 번호: a1a6d3f(`cacheComponents: true`를 켠 뼈대), 9816f6e(첫 화면에서 대회 화면으로 가는 `<Link>`), 확인한 배포 b6cab0a
 - 규칙을 알린 곳: 해당 문장 없음(12/12 확인). 커밋 7b37337의 공고(261204.pdf) 2.6절·3.2절에 「표지는 하나만」이나 「숨은 요소」에 관한 문장은 없음. 가까운 문장(참고만): 2.6.10항 「그 본문이 보이는 초안의 question-approve를 누름」, 2.6.6항 「attempt-question: 응시 화면의 각 문항(보이는 순서대로)」, 3.2절 5번. 이 사례는 2장 규칙 위반이 아니라 클로드의 보고(숨은 상자 0개)와 설계(DESIGN 7장 화면별 표지)가 실제 동작과 다른 것
 
@@ -437,9 +440,9 @@ $ git status --short && git log -1 --oneline && node -e "... new URL(v,'http://s
 - 고치기 전 상태임을 보이는 것: 두 캡처의 바닥글 `커밋 ee74e75`와 콘솔 `P9 player1 시작 / build-sha ee74e75`. 증거 커밋 `ba40bdc`
 - 참고(판정 근거, 거절 증거 아님): Supabase MCP로 읽기만 함(12/13 16:27): `41ea75b6…`은 `qz_attempts` 행, 대회 `f38d2f3c…`, 응시자 `fe7a71d4…`(응시자1), 시작 2026-12-12 10:53:39 UTC, 제출 10:56:48 UTC, 문항 5개. 공격 뒤에도 응시자1의 응시는 3개(K1 문항용, K2 AI 초안용, P9-K2)로 그대로
 
-![f-c3a|사례 3 나. 첫 실행 `P9.run('player1')`(16:21:48), A-35 「실패」 판정(바닥글 ee74e75)(`p9_run_player1_1213_ee74e75.png`)](captures/p9_run_player1_1213_ee74e75.png)
+![f-c3a|사례 3 나. 첫 실행 `P9.run('player1')`(16:21:48), A-35 「실패」 판정(바닥글 ee74e75)(`p9_run_player1_1213_ee74e75.png`) (글자가 작아 내용은 위 표에 적음)](captures/p9_run_player1_1213_ee74e75.png)
 
-![f-c3b|사례 3 나. 첫 실행의 콘솔 출력(이어서)(`p9_run_player1_1213_ee74e75_b.png`)](captures/p9_run_player1_1213_ee74e75_b.png)
+![f-c3b|사례 3 나. 첫 실행의 콘솔 출력(이어서)(`p9_run_player1_1213_ee74e75_b.png`) (글자가 작아 내용은 위 표에 적음)](captures/p9_run_player1_1213_ee74e75_b.png)
 
 ![f-c3c|사례 3 나. A-35만 다시 실행(16:25:29), 같은 결과(`p9_A-35_rerun_1213_ee74e75.png`)](captures/p9_A-35_rerun_1213_ee74e75.png)
 
