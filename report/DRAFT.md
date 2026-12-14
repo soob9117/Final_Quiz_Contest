@@ -116,6 +116,10 @@ erDiagram
 
 그림: 두 겹으로 막는 구조(12/13 밤 학생 결정으로 넣음)
 
+![그림 2-2. 두 겹으로 막는 구조](figures/layers.png)
+
+(그림 2-2는 아래 mermaid 그림과 같은 내용을 PDF용 이미지로 그린 것. `report/figures/layers.png`, 만드는 스크립트 `report/figures/make_layers.py`)
+
 ```mermaid
 flowchart LR
     B["브라우저<br/>(로그인 쿠키, publishable 키)"] -->|화면 요청, 서버 액션| S["첫째 겹: Next.js 서버<br/>로그인·역할·입력 검사,<br/>필요한 값만 골라 보냄"]
